@@ -11,11 +11,22 @@ This repository contains all firmware sources for the Retronic Design's USB Joys
 - **ColecoVision Flashback controller**: brought over from v3.2.
 - **Single copy of V-USB**: all devices now share the same `usbdrv` folder.
 
+# Latency Test Results on [GAMEPADLA](https://gamepadla.com/)
+
+- **Minimal latency:** 0.85 ms
+- **Average latency:** 5.1 ms
+- **Maximum Latency:** 9.88 ms
+- **Jitter:** 2.3 ms
+
+<img width="2462" height="1406" alt="latency_results_comparison_1798396672405" src="https://github.com/user-attachments/assets/99ac54b2-96a0-4f28-8517-262d0d4e7ee2" />
+- Tested on Windows 10.0.19041
+- Test Type: Button
+- Connexion: Cable
+
 # Schematic of the USB Joystick Adapter v3.3.2
 The v3.4 firmware uses the same hardware.
 
 <img width="3300" height="2550" alt="image" src="https://github.com/user-attachments/assets/71ca956a-f3fe-4dfa-907f-7d6b2b8ba664" />
-
 
 # Supported devices
 Compiled code (.HEX) to flash your adapters will be published in the [releases section](https://github.com/retronicdesign/USBJoystickAdapter_v3.4/releases).
