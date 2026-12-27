@@ -5,7 +5,7 @@
     <ProjectVersion>7.0</ProjectVersion>
     <ToolchainName>com.Atmel.AVRGCC8.C</ToolchainName>
     <ProjectGuid>2ecb08b0-5d78-4090-8a25-52b9bc25ad2b</ProjectGuid>
-    <Name>X68000_CrazyClimber_HATSW_v3.4</Name>
+    <Name>X68000_CrazyClimber_v3.4</Name>
     <avrdevice>atmega328p</avrdevice>
     <avrdeviceseries>none</avrdeviceseries>
     <AvrProjectType>Importer</AvrProjectType>
@@ -88,7 +88,7 @@
     </ToolchainSettings>
     <BuildTarget>all</BuildTarget>
     <CleanTarget>clean</CleanTarget>
-    <OutputFileName>X68000_CrazyClimber_HATSW_v3.4</OutputFileName>
+    <OutputFileName>X68000_CrazyClimber_v3.4</OutputFileName>
     <OutputFileExtension>.elf</OutputFileExtension>
   </PropertyGroup>
   <Import Project="$(AVRSTUDIO_EXE_PATH)\\Vs\\Compiler.targets" />
