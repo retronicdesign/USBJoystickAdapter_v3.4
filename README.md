@@ -11,11 +11,11 @@ This repository contains all firmware sources for the Retronic Design's USB Joys
 - **ColecoVision Flashback controller**: brought over from v3.2.
 - **Single copy of V-USB**: all devices now share the same `usbdrv` folder.
 
-# Schematic of the USB Joystick Adapter v3.2
+# Schematic of the USB Joystick Adapter v3.3.2
 The v3.4 firmware uses the same hardware.
 
-![USBJoystickAdapterSchematic_v3 2](https://user-images.githubusercontent.com/18539931/209212455-df1dc9a4-5eb0-40f1-a42c-67fb9a5d5afb.png)
-[USBJoystickAdapter_v3.2.pdf](https://github.com/retronicdesign/USBJoystickAdapter_v3.2/files/10289845/USBJoystickAdapter_v3.0.pdf)
+<img width="3300" height="2550" alt="image" src="https://github.com/user-attachments/assets/71ca956a-f3fe-4dfa-907f-7d6b2b8ba664" />
+
 
 # Supported devices
 Compiled code (.HEX) to flash your adapters will be published in the [releases section](https://github.com/retronicdesign/USBJoystickAdapter_v3.4/releases).
