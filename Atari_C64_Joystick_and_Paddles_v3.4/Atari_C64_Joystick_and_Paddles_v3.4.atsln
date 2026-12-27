@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Atmel Studio Solution File, Format Version 11.00
+VisualStudioVersion = 14.0.23107.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{54F91283-7BC4-4236-8FF9-10F437C3AD48}") = "Atari_C64_Joystick_and_Paddles_v3.4", "Atari_C64_Joystick_and_Paddles_v3.4.cproj", "{5B0C7D3E-92A4-4F61-8E0D-3A7C41D9B602}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Atari|AVR = Atari|AVR
+		Commodore|AVR = Commodore|AVR
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5B0C7D3E-92A4-4F61-8E0D-3A7C41D9B602}.Atari|AVR.ActiveCfg = Atari|AVR
+		{5B0C7D3E-92A4-4F61-8E0D-3A7C41D9B602}.Atari|AVR.Build.0 = Atari|AVR
+		{5B0C7D3E-92A4-4F61-8E0D-3A7C41D9B602}.Atari|AVR.Deploy.0 = Atari|AVR
+		{5B0C7D3E-92A4-4F61-8E0D-3A7C41D9B602}.Commodore|AVR.ActiveCfg = C64|AVR
+		{5B0C7D3E-92A4-4F61-8E0D-3A7C41D9B602}.Commodore|AVR.Build.0 = C64|AVR
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
