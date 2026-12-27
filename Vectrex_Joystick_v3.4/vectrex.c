@@ -41,6 +41,91 @@ static unsigned char channel[2];
 static unsigned char old_channel[2];
 static unsigned char currentchannel;
 
+#define DIVIDER 4	/* conversion 10 bits -> position 0-255 */
+static unsigned char pot_valid[2] = {0, 0};		/* 0 = aucune position precedente */
+
+/* ---- Filtre des potentiometres (v3.4.1) ------------------------------------
+ * La mesure d'un paddle n'est jamais parfaitement stable: piste usee, parasites
+ * du secteur captes par la haute impedance, interruption USB au moment ou la
+ * broche remonte. La position sautillait donc meme sans toucher au bouton.
+ *  - un grand saut (JUMP) doit etre confirme par la mesure suivante: une mesure
+ *    isolee aberrante est ignoree;
+ *  - pot_trend est la moyenne SIGNEE des ecarts recents. Un tremblement va et
+ *    vient: il s'annule et n'est presque pas suivi. Un vrai mouvement va
+ *    toujours du meme cote: il s'accumule et est suivi completement a partir
+ *    de FOLLOW;
+ *  - la position envoyee ne change qu'apres avoir depasse sa limite de HOLD.
+ * Encore trop nerveux: augmenter FOLLOW (4 -> 6). Trop mou: le diminuer.
+ */
+#define POT_UNIT	(DIVIDER*16U)		/* un pas (1/256) en 1/16 de tick de timer */
+#define POT_FULL	(256U*DIVIDER-1)
+#define POT_FOLLOW	(4*POT_UNIT)
+#define POT_JUMP	(14*POT_UNIT)
+#define POT_HOLD	(POT_UNIT+POT_UNIT/2)
+
+static unsigned int pot_filt[2];		/* position filtree, 1/16 de tick */
+static int pot_trend[2];				/* moyenne signee des ecarts, 1/16 de tick */
+static unsigned char pot_pos[2];		/* 0-255, avant inversion */
+static signed char pot_far[2];		/* sens du dernier grand saut */
+
+static unsigned char potFilter(unsigned char axis, unsigned int v)
+{
+	unsigned int f = pot_filt[axis], mag, trend, low;
+	unsigned char pos = pot_pos[axis];
+	signed char side;
+
+	if (v > POT_FULL)
+		v = POT_FULL;
+	v *= 16;
+
+	if (!pot_valid[axis])		/* premiere mesure */
+	{
+		pot_valid[axis] = 1;
+		pot_far[axis] = 0;
+		pot_trend[axis] = 0;
+		pot_filt[axis] = v;
+		return pot_pos[axis] = v/POT_UNIT;
+	}
+
+	if (v > f) { side = 1; mag = v-f; }
+	else { side = -1; mag = f-v; }
+
+	if (mag >= POT_JUMP)
+	{
+		if (pot_far[axis] != side)
+		{
+			pot_far[axis] = side;		/* a confirmer */
+			return pos;
+		}
+		pot_trend[axis] = 0;
+		f = v;
+	}
+	else
+	{
+		pot_far[axis] = 0;
+		pot_trend[axis] += (((side > 0) ? (int)mag : -(int)mag) - pot_trend[axis])/8;
+		trend = (pot_trend[axis] < 0) ? -pot_trend[axis] : pot_trend[axis];
+
+		low = mag/16;			/* suivi minimal */
+		if (trend < POT_FOLLOW)
+			mag = (unsigned long)mag*trend/POT_FOLLOW;
+		if (mag < low)
+			mag = low;
+		f = (side > 0) ? f+mag : f-mag;
+	}
+	pot_filt[axis] = f;
+
+	low = pos*POT_UNIT;
+	if (f < POT_UNIT)
+		pos = 0;
+	else if (f >= 255U*POT_UNIT)
+		pos = 255;
+	else if (f + POT_HOLD < low || f >= low + POT_UNIT + POT_HOLD)
+		pos = f/POT_UNIT;
+
+	return pot_pos[axis] = pos;
+}
+
 static unsigned char button_state;
 static unsigned char button_reported_state;
 
@@ -256,8 +341,13 @@ static void VectrexSelectAxis(unsigned char axis)
 
 static void VectrexReadAxis(void)
 {
+	unsigned int v;
+
 	ADCSRA |= (1<<ADSC);	// Initialize the conversion
 	while(!(ADCSRA&(1<<ADIF)));	// Wait for conversion to complete
 	ADCSRA |= (1<<ADIF); // Initialize for the next conversion
-	channel[currentchannel]=ADCH; // Read analog value
+	/* v3.4.1: lecture sur 10 bits (ADCL d'abord), puis filtre */
+	v = ADCL >> 6;
+	v |= (unsigned int)ADCH << 2;
+	channel[currentchannel] = potFilter(currentchannel, v);
 }

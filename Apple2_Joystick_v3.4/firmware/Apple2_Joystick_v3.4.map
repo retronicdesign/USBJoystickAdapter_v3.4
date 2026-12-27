@@ -2,12 +2,18 @@ Archive member included to satisfy reference by file (symbol)
 
 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
                               apple2joy.o (__udivmodhi4)
+d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
+                              apple2joy.o (__udivmodsi4)
 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
                               d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o (exit)
 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
                               usbdrv.o (__do_copy_data)
 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
                               usbdrv.o (__do_clear_bss)
+d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+                              apple2joy.o (__usmulhisi3)
+d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
+                              d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o) (__umulhisi3)
 
 Allocating common symbols
 Common symbol       size              file
@@ -154,7 +160,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000      0xe08
+.text           0x00000000     0x1002
  *(.vectors)
  .vectors       0x00000000       0x68 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o
                 0x00000000                __vector_default
@@ -264,9 +270,12 @@ END GROUP
  .text          0x000003fe        0x0 main.o
  .text          0x000003fe        0x0 apple2joy.o
  .text          0x000003fe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+ .text          0x000003fe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
  .text          0x000003fe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  .text          0x000003fe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
  .text          0x000003fe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .text          0x000003fe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .text          0x000003fe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
                 0x000003fe                . = ALIGN (0x2)
  *(.text.*)
  .text.usbSetInterrupt
@@ -300,76 +309,119 @@ END GROUP
  .text.apple2StartPot
                 0x00000ae4       0x64 apple2joy.o
  .text.apple2Tick
-                0x00000b48      0x146 apple2joy.o
+                0x00000b48      0x2d0 apple2joy.o
  .text.apple2Init
-                0x00000c8e       0x7e apple2joy.o
+                0x00000e18       0x7e apple2joy.o
  .text.apple2GetGamepad
-                0x00000d0c       0x18 apple2joy.o
-                0x00000d0c                apple2GetGamepad
+                0x00000e96       0x18 apple2joy.o
+                0x00000e96                apple2GetGamepad
  .text.__vector_4
-                0x00000d24       0x5c apple2joy.o
-                0x00000d24                __vector_4
+                0x00000eae       0x5c apple2joy.o
+                0x00000eae                __vector_4
  .text.__vector_5
-                0x00000d80       0x5c apple2joy.o
-                0x00000d80                __vector_5
+                0x00000f0a       0x5c apple2joy.o
+                0x00000f0a                __vector_5
  .text.libgcc.mul
-                0x00000ddc        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00000f66        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.div
-                0x00000ddc       0x28 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
-                0x00000ddc                __udivmodhi4
- .text.libgcc   0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00000f66       0x28 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00000f66                __udivmodhi4
+ .text.libgcc   0x00000f8e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.prologue
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00000f8e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.builtins
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00000f8e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.fmul
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00000f8e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.fixed
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00000f8e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
  .text.libgcc.mul
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+                0x00000f8e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.div
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
- .text.libgcc   0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+                0x00000f8e       0x44 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
+                0x00000f8e                __udivmodsi4
+ .text.libgcc   0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.prologue
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.builtins
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.fmul
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.fixed
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
  .text.libgcc.mul
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.div
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
- .text.libgcc   0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+ .text.libgcc   0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.prologue
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.builtins
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.fmul
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.fixed
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  .text.libgcc.mul
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.div
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
- .text.libgcc   0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+ .text.libgcc   0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.prologue
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.builtins
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.fmul
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
  .text.libgcc.fixed
-                0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
-                0x00000e04                . = ALIGN (0x2)
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+ .text.libgcc.mul
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .text.libgcc.div
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .text.libgcc   0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .text.libgcc.prologue
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .text.libgcc.builtins
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .text.libgcc.fmul
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .text.libgcc.fixed
+                0x00000fd2        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .text.libgcc.mul
+                0x00000fd2        0xe d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+                0x00000fd2                __usmulhisi3
+                0x00000fd6                __usmulhisi3_tail
+ .text.libgcc.div
+                0x00000fe0        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .text.libgcc   0x00000fe0        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .text.libgcc.prologue
+                0x00000fe0        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .text.libgcc.builtins
+                0x00000fe0        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .text.libgcc.fmul
+                0x00000fe0        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .text.libgcc.fixed
+                0x00000fe0        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .text.libgcc.mul
+                0x00000fe0       0x1e d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
+                0x00000fe0                __umulhisi3
+ .text.libgcc.div
+                0x00000ffe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
+ .text.libgcc   0x00000ffe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
+ .text.libgcc.prologue
+                0x00000ffe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
+ .text.libgcc.builtins
+                0x00000ffe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
+ .text.libgcc.fmul
+                0x00000ffe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
+ .text.libgcc.fixed
+                0x00000ffe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
+                0x00000ffe                . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x00000e04        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
-                0x00000e04                _exit
-                0x00000e04                exit
+ .fini9         0x00000ffe        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+                0x00000ffe                _exit
+                0x00000ffe                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
@@ -388,11 +440,11 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x00000e04        0x4 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+ .fini0         0x00000ffe        0x4 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  *(.fini0)
-                0x00000e08                _etext = .
+                0x00001002                _etext = .
 
-.data           0x00800100       0x3e load address 0x00000e08
+.data           0x00800100       0x3a load address 0x00001002
                 0x00800100                PROVIDE (__data_start, .)
  *(.data)
  .data          0x00800100        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o
@@ -402,9 +454,12 @@ END GROUP
  .data          0x00800100        0x0 main.o
  .data          0x00800100        0x0 apple2joy.o
  .data          0x00800100        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+ .data          0x00800100        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
  .data          0x00800100        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  .data          0x00800100        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
  .data          0x00800100        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .data          0x00800100        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .data          0x00800100        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
  *(.data*)
  .data.usbMsgLen
                 0x00800100        0x1 usbdrv.o
@@ -417,93 +472,102 @@ END GROUP
  .data.apple2Joy
                 0x00800124       0x14 apple2joy.o
                 0x00800124                apple2Joy
- .data.pot_raw  0x00800138        0x4 apple2joy.o
  .data.pot_value
-                0x0080013c        0x2 apple2joy.o
+                0x00800138        0x2 apple2joy.o
  *(.gnu.linkonce.d*)
  *(.rodata)
  *(.rodata*)
  *(.gnu.linkonce.r*)
-                0x0080013e                . = ALIGN (0x2)
-                0x0080013e                _edata = .
-                0x0080013e                PROVIDE (__data_end, .)
+                0x0080013a                . = ALIGN (0x2)
+                0x0080013a                _edata = .
+                0x0080013a                PROVIDE (__data_end, .)
 
-.bss            0x0080013e       0x6d
-                0x0080013e                PROVIDE (__bss_start, .)
+.bss            0x0080013a       0x7b
+                0x0080013a                PROVIDE (__bss_start, .)
  *(.bss)
- .bss           0x0080013e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o
- .bss           0x0080013e        0x0 usbdrv.o
- .bss           0x0080013e        0x0 usbdrvasm.o
- .bss           0x0080013e        0x0 devdesc.o
- .bss           0x0080013e        0x0 main.o
- .bss           0x0080013e        0x0 apple2joy.o
- .bss           0x0080013e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
- .bss           0x0080013e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
- .bss           0x0080013e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
- .bss           0x0080013e        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .bss           0x0080013a        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o
+ .bss           0x0080013a        0x0 usbdrv.o
+ .bss           0x0080013a        0x0 usbdrvasm.o
+ .bss           0x0080013a        0x0 devdesc.o
+ .bss           0x0080013a        0x0 main.o
+ .bss           0x0080013a        0x0 apple2joy.o
+ .bss           0x0080013a        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+ .bss           0x0080013a        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
+ .bss           0x0080013a        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+ .bss           0x0080013a        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+ .bss           0x0080013a        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .bss           0x0080013a        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .bss           0x0080013a        0x0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
  *(.bss*)
  .bss.usbMsgFlags
-                0x0080013e        0x1 usbdrv.o
+                0x0080013a        0x1 usbdrv.o
  .bss.setupBuffer
-                0x0080013f        0x6 main.o
+                0x0080013b        0x6 main.o
  .bss.idleRates
-                0x00800145        0x8 main.o
+                0x00800141        0x8 main.o
  .bss.reportBuffer
-                0x0080014d        0x6 main.o
+                0x00800149        0x6 main.o
  .bss.curGamepad
-                0x00800153        0x2 main.o
+                0x0080014f        0x2 main.o
  .bss.usbDescriptorConfiguration
-                0x00800155        0x1 main.o
-                0x00800155                usbDescriptorConfiguration
+                0x00800151        0x1 main.o
+                0x00800151                usbDescriptorConfiguration
  .bss.rt_usbDeviceDescriptorSize
-                0x00800156        0x1 main.o
+                0x00800152        0x1 main.o
  .bss.rt_usbDeviceDescriptor
-                0x00800157        0x2 main.o
+                0x00800153        0x2 main.o
  .bss.rt_usbHidReportDescriptorSize
-                0x00800159        0x1 main.o
+                0x00800155        0x1 main.o
  .bss.rt_usbHidReportDescriptor
-                0x0080015a        0x2 main.o
+                0x00800156        0x2 main.o
+ .bss.pot_far   0x00800158        0x2 apple2joy.o
+ .bss.pot_pos   0x0080015a        0x2 apple2joy.o
+ .bss.pot_trend
+                0x0080015c        0x4 apple2joy.o
+ .bss.pot_filt  0x00800160        0x4 apple2joy.o
+ .bss.pot_valid
+                0x00800164        0x2 apple2joy.o
  .bss.pot_reported
-                0x0080015c        0x2 apple2joy.o
+                0x00800166        0x2 apple2joy.o
  .bss.pot_ticks
-                0x0080015e        0x4 apple2joy.o
+                0x00800168        0x4 apple2joy.o
  .bss.pot_width
-                0x00800162        0x4 apple2joy.o
+                0x0080016c        0x4 apple2joy.o
  .bss.pot_start
-                0x00800166        0x4 apple2joy.o
+                0x00800170        0x4 apple2joy.o
  .bss.pot_pending
-                0x0080016a        0x1 apple2joy.o
- .bss.lock_cnt  0x0080016b        0x6 apple2joy.o
+                0x00800174        0x1 apple2joy.o
+ .bss.lock_cnt  0x00800175        0x6 apple2joy.o
  .bss.lock_mask
-                0x00800171        0x1 apple2joy.o
+                0x0080017b        0x1 apple2joy.o
  .bss.button_reported_state
-                0x00800172        0x1 apple2joy.o
+                0x0080017c        0x1 apple2joy.o
  .bss.button_state
-                0x00800173        0x1 apple2joy.o
+                0x0080017d        0x1 apple2joy.o
  *(COMMON)
- COMMON         0x00800174       0x36 usbdrv.o
-                0x00800174                usbTxBuf
-                0x0080017f                usbTxStatus1
-                0x0080018b                usbDeviceAddr
-                0x0080018c                usbRxToken
-                0x0080018d                usbInputBufOffset
-                0x0080018e                usbMsgPtr
-                0x00800190                usbRxLen
-                0x00800191                usbNewDeviceAddr
-                0x00800192                usbCurrentTok
-                0x00800193                usbConfiguration
-                0x00800194                usbRxBuf
- COMMON         0x008001aa        0x1 main.o
-                0x008001aa                jumptobootloader
-                0x008001ab                PROVIDE (__bss_end, .)
-                0x00000e08                __data_load_start = LOADADDR (.data)
-                0x00000e46                __data_load_end = (__data_load_start + SIZEOF (.data))
+ COMMON         0x0080017e       0x36 usbdrv.o
+                0x0080017e                usbTxBuf
+                0x00800189                usbTxStatus1
+                0x00800195                usbDeviceAddr
+                0x00800196                usbRxToken
+                0x00800197                usbInputBufOffset
+                0x00800198                usbMsgPtr
+                0x0080019a                usbRxLen
+                0x0080019b                usbNewDeviceAddr
+                0x0080019c                usbCurrentTok
+                0x0080019d                usbConfiguration
+                0x0080019e                usbRxBuf
+ COMMON         0x008001b4        0x1 main.o
+                0x008001b4                jumptobootloader
+                0x008001b5                PROVIDE (__bss_end, .)
+                0x00001002                __data_load_start = LOADADDR (.data)
+                0x0000103c                __data_load_end = (__data_load_start + SIZEOF (.data))
 
-.noinit         0x008001ab        0x0
+.noinit         0x008001b5        0x0
                 [!provide]                PROVIDE (__noinit_start, .)
  *(.noinit*)
                 [!provide]                PROVIDE (__noinit_end, .)
-                0x008001ab                _end = .
+                0x008001b5                _end = .
                 [!provide]                PROVIDE (__heap_start, .)
 
 .eeprom         0x00810000        0x0
@@ -577,7 +641,7 @@ END GROUP
 .debug_sfnames
  *(.debug_sfnames)
 
-.debug_aranges  0x00000000      0x188
+.debug_aranges  0x00000000      0x1e8
  *(.debug_aranges)
  .debug_aranges
                 0x00000000       0x30 usbdrv.o
@@ -592,62 +656,77 @@ END GROUP
  .debug_aranges
                 0x00000108       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
  .debug_aranges
-                0x00000128       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+                0x00000128       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
  .debug_aranges
-                0x00000148       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+                0x00000148       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
  .debug_aranges
-                0x00000168       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+                0x00000168       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+ .debug_aranges
+                0x00000188       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .debug_aranges
+                0x000001a8       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .debug_aranges
+                0x000001c8       0x20 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
 
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000     0x22d5
+.debug_info     0x00000000     0x2626
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000      0x5f4 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o
  .debug_info    0x000005f4      0x959 usbdrv.o
  .debug_info    0x00000f4d       0x80 usbdrvasm.o
  .debug_info    0x00000fcd      0x1cc devdesc.o
  .debug_info    0x00001199      0x85a main.o
- .debug_info    0x000019f3      0x5f6 apple2joy.o
- .debug_info    0x00001fe9       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
- .debug_info    0x000020a4       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
- .debug_info    0x0000215f       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
- .debug_info    0x0000221a       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .debug_info    0x000019f3      0x716 apple2joy.o
+ .debug_info    0x00002109       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+ .debug_info    0x000021c4       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
+ .debug_info    0x0000227f       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+ .debug_info    0x0000233a       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+ .debug_info    0x000023f5       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .debug_info    0x000024b0       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .debug_info    0x0000256b       0xbb d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
 
-.debug_abbrev   0x00000000      0xfdf
+.debug_abbrev   0x00000000     0x108f
  *(.debug_abbrev)
  .debug_abbrev  0x00000000      0x5a2 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o
  .debug_abbrev  0x000005a2      0x34a usbdrv.o
  .debug_abbrev  0x000008ec       0x14 usbdrvasm.o
  .debug_abbrev  0x00000900       0xdd devdesc.o
  .debug_abbrev  0x000009dd      0x353 main.o
- .debug_abbrev  0x00000d30      0x25f apple2joy.o
- .debug_abbrev  0x00000f8f       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
- .debug_abbrev  0x00000fa3       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
- .debug_abbrev  0x00000fb7       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
- .debug_abbrev  0x00000fcb       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .debug_abbrev  0x00000d30      0x2d3 apple2joy.o
+ .debug_abbrev  0x00001003       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+ .debug_abbrev  0x00001017       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
+ .debug_abbrev  0x0000102b       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+ .debug_abbrev  0x0000103f       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+ .debug_abbrev  0x00001053       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .debug_abbrev  0x00001067       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .debug_abbrev  0x0000107b       0x14 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
 
-.debug_line     0x00000000     0x181e
+.debug_line     0x00000000     0x1b33
  *(.debug_line .debug_line.* .debug_line_end)
  .debug_line    0x00000000       0x1a d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o
  .debug_line    0x0000001a      0x3a0 usbdrv.o
  .debug_line    0x000003ba      0x7d6 usbdrvasm.o
  .debug_line    0x00000b90       0x6a devdesc.o
  .debug_line    0x00000bfa      0x541 main.o
- .debug_line    0x0000113b      0x495 apple2joy.o
- .debug_line    0x000015d0       0xce d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
- .debug_line    0x0000169e       0x62 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
- .debug_line    0x00001700       0x98 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
- .debug_line    0x00001798       0x86 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .debug_line    0x0000113b      0x55e apple2joy.o
+ .debug_line    0x00001699       0xce d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodhi4.o)
+ .debug_line    0x00001767      0x122 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_udivmodsi4.o)
+ .debug_line    0x00001889       0x62 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_exit.o)
+ .debug_line    0x000018eb       0x98 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_copy_data.o)
+ .debug_line    0x00001983       0x86 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_clear_bss.o)
+ .debug_line    0x00001a09       0x7a d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_usmulhisi3.o)
+ .debug_line    0x00001a83       0xb0 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/avr5\libgcc.a(_umulhisi3.o)
 
-.debug_frame    0x00000000      0x200
+.debug_frame    0x00000000      0x21c
  *(.debug_frame)
  .debug_frame   0x00000000       0x58 usbdrv.o
  .debug_frame   0x00000058       0x24 devdesc.o
  .debug_frame   0x0000007c       0x5c main.o
- .debug_frame   0x000000d8      0x128 apple2joy.o
+ .debug_frame   0x000000d8      0x144 apple2joy.o
 
-.debug_str      0x00000000      0xa6f
+.debug_str      0x00000000      0xaa3
  *(.debug_str)
  .debug_str     0x00000000      0x208 d:/users/francis/documents/arduinodata/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o
  .debug_str     0x00000208      0x4a9 usbdrv.o
@@ -656,14 +735,14 @@ END GROUP
                                 0x2a3 (size before relaxing)
  .debug_str     0x000006d7      0x241 main.o
                                 0x5b3 (size before relaxing)
- .debug_str     0x00000918      0x157 apple2joy.o
-                                0x3bb (size before relaxing)
+ .debug_str     0x00000918      0x18b apple2joy.o
+                                0x3f5 (size before relaxing)
 
-.debug_loc      0x00000000     0x1038
+.debug_loc      0x00000000     0x1305
  *(.debug_loc)
  .debug_loc     0x00000000      0x974 usbdrv.o
  .debug_loc     0x00000974      0x280 main.o
- .debug_loc     0x00000bf4      0x444 apple2joy.o
+ .debug_loc     0x00000bf4      0x711 apple2joy.o
 
 .debug_macinfo
  *(.debug_macinfo)
