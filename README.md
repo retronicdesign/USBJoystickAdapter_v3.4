@@ -59,8 +59,7 @@ Compiled code (.HEX) to flash your adapters will be published in the [releases s
 
 # Known issues
 - Most devices have been checked in simulation only and still need testing on real hardware. Please open an issue if something does not work.
-- Atari CX22 trackball: the pointer may move in only one direction on each axis.
-- Joystick and paddles combined: on Windows, the current version of Mr.Switcher may not be able to switch this firmware back to the bootloader.
+- Joystick and paddles combined: on Windows, the current version of Mr.Switcher may not be able to switch this firmware back to the bootloader. Use alternative method to force bootloader.
 
 # Compiling
 Open the `.cproj` file of the device in Atmel Studio 7. Keep the `usbdrv` and `bootloader` folders beside the device folders, since all projects use them. The paddle projects have two configurations, `Atari` and `C64`.
