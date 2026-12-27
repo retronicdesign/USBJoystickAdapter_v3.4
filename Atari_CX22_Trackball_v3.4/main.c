@@ -249,19 +249,32 @@ static void AtariC22TrackballInit(void)
 	old_mouse = mouse = ~PINB;	// Initial read
 }
 
-ISR(PCINT0_vect) // Trigged whenever a bit change on trackball displacement
+/* v3.4.1: ISR_NOBLOCK. V-USB must never wait more than 25 cycles (see usbdrv.h),
+ * much less than this routine takes: each movement could make the host lose a
+ * request. The USB interrupt can now cut in. Only the pin change interrupt is
+ * turned off meanwhile, so that it can't cut itself; an edge arriving in between
+ * stays pending (PCIFx) and is processed right after. */
+ISR(PCINT0_vect, ISR_NOBLOCK) // Trigged whenever a bit change on trackball displacement
 {
+	PCICR &= ~(1<<PCIE0);
+
 	mouse = ~PINB;	// Read port
+
+	/* v3.4.1: the STATE of the direction pins is tested (it was their number, a
+	 * constant: the pointer always went the same way). "mouse" is inverted:
+	 * direction pin high = right / down, low = left / up. */
 
 	// Falling edge of state changing Xmov pin, update mouse movement accordingly
 	if((mouse & (1<<MOUSE_Xmov))!=(old_mouse & (1<<MOUSE_Xmov))&&(!(mouse & (1<<MOUSE_Xmov))))
-		mouse_dx+=(MOUSE_Xdir?1:-1);
+		mouse_dx+=((mouse & (1<<MOUSE_Xdir))?-1:1);
 	
 	// Falling edge of state changing Ymov pin, update mouse movement accordingly
 	if((mouse & (1<<MOUSE_Ymov))!=(old_mouse & (1<<MOUSE_Ymov))&&(!(mouse & (1<<MOUSE_Ymov))))
-		mouse_dy+=(MOUSE_Ydir?1:-1);
+		mouse_dy+=((mouse & (1<<MOUSE_Ydir))?-1:1);
 
 	old_mouse = mouse;	// Keep previous value of the port for quadrature calculation.
+
+	PCICR |= (1<<PCIE0);
 }
 
 /* Appelee a chaque tick du timer 2 */

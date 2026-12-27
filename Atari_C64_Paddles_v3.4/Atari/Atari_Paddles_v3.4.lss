@@ -1,0 +1,3307 @@
+
+Atari_Paddles_v3.4.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         0000003e  00800100  00000dc6  00000eda  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .bootloader   0000075a  00007000  00007000  00000f18  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  2 .text         00000dc6  00000000  00000000  00000114  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  3 .bss          0000006b  0080013e  0080013e  00001672  2**0
+                  ALLOC
+  4 .fuse         00000003  00820000  00820000  00001672  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  5 .lock         00000001  00830000  00830000  00001675  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .signature    00000003  00840000  00840000  00001676  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .comment      00000011  00000000  00000000  00001679  2**0
+                  CONTENTS, READONLY
+  8 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  0000168c  2**2
+                  CONTENTS, READONLY
+  9 .debug_aranges 00000180  00000000  00000000  000016d0  2**3
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_info   000022af  00000000  00000000  00001850  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_abbrev 00000fe1  00000000  00000000  00003aff  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_line   00001803  00000000  00000000  00004ae0  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 13 .debug_frame  000001d8  00000000  00000000  000062e4  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 14 .debug_str    00000aa2  00000000  00000000  000064bc  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 15 .debug_loc    00000fce  00000000  00000000  00006f5e  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 16 .debug_ranges 00000240  00000000  00000000  00007f2c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 8b 00 	jmp	0x116	; 0x116 <__ctors_end>
+   4:	0c 94 c3 00 	jmp	0x186	; 0x186 <__vector_1>
+   8:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+   c:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  10:	0c 94 85 06 	jmp	0xd0a	; 0xd0a <__vector_4>
+  14:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  18:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  1c:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  20:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  24:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  28:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  2c:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  30:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  34:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  38:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  3c:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  40:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  44:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  48:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  4c:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  50:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  54:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  58:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  5c:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  60:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+  64:	0c 94 a8 00 	jmp	0x150	; 0x150 <__bad_interrupt>
+
+00000068 <__trampolines_end>:
+  68:	26 03       	mulsu	r18, r22
+  6a:	41 00       	.word	0x0041	; ????
+  6c:	74 00       	.word	0x0074	; ????
+  6e:	61 00       	.word	0x0061	; ????
+  70:	72 00       	.word	0x0072	; ????
+  72:	69 00       	.word	0x0069	; ????
+  74:	20 00       	.word	0x0020	; ????
+  76:	50 00       	.word	0x0050	; ????
+  78:	61 00       	.word	0x0061	; ????
+  7a:	64 00       	.word	0x0064	; ????
+  7c:	64 00       	.word	0x0064	; ????
+  7e:	6c 00       	.word	0x006c	; ????
+  80:	65 00       	.word	0x0065	; ????
+  82:	73 00       	.word	0x0073	; ????
+  84:	20 00       	.word	0x0020	; ????
+  86:	76 00       	.word	0x0076	; ????
+  88:	33 00       	.word	0x0033	; ????
+  8a:	2e 00       	.word	0x002e	; ????
+  8c:	34 00       	.word	0x0034	; ????
+
+0000008e <usbDescriptorStringVendor>:
+  8e:	26 03 72 00 65 00 74 00 72 00 6f 00 6e 00 69 00     &.r.e.t.r.o.n.i.
+  9e:	63 00 64 00 65 00 73 00 69 00 67 00 6e 00 2e 00     c.d.e.s.i.g.n...
+  ae:	63 00 6f 00 6d 00                                   c.o.m.
+
+000000b4 <usbDescriptorString0>:
+  b4:	04 03 09 04                                         ....
+
+000000b8 <usbDescrDevice>:
+  b8:	12 01 01 01 00 00 00 08 c0 16 dc 27 06 01 01 02     ...........'....
+  c8:	00 01                                               ..
+
+000000ca <atariPaddles_usbDescrDevice>:
+  ca:	12 01 01 01 00 00 00 08 c0 16 dc 27 06 01 01 02     ...........'....
+  da:	00 01                                               ..
+
+000000dc <atariPaddles_usbHidReportDescriptor>:
+  dc:	05 01 09 05 a1 01 a1 00 05 01 09 30 09 31 15 00     ...........0.1..
+  ec:	26 ff 00 75 08 95 02 81 02 05 09 19 01 29 02 15     &..u.........)..
+  fc:	00 25 01 95 08 75 01 81 02 09 00 15 00 26 ff 00     .%...u.......&..
+ 10c:	75 08 95 01 b2 02 01 c0 c0 00                       u.........
+
+00000116 <__ctors_end>:
+ 116:	11 24       	eor	r1, r1
+ 118:	1f be       	out	0x3f, r1	; 63
+ 11a:	cf ef       	ldi	r28, 0xFF	; 255
+ 11c:	d8 e0       	ldi	r29, 0x08	; 8
+ 11e:	de bf       	out	0x3e, r29	; 62
+ 120:	cd bf       	out	0x3d, r28	; 61
+
+00000122 <__do_copy_data>:
+ 122:	11 e0       	ldi	r17, 0x01	; 1
+ 124:	a0 e0       	ldi	r26, 0x00	; 0
+ 126:	b1 e0       	ldi	r27, 0x01	; 1
+ 128:	e6 ec       	ldi	r30, 0xC6	; 198
+ 12a:	fd e0       	ldi	r31, 0x0D	; 13
+ 12c:	02 c0       	rjmp	.+4      	; 0x132 <__do_copy_data+0x10>
+ 12e:	05 90       	lpm	r0, Z+
+ 130:	0d 92       	st	X+, r0
+ 132:	ae 33       	cpi	r26, 0x3E	; 62
+ 134:	b1 07       	cpc	r27, r17
+ 136:	d9 f7       	brne	.-10     	; 0x12e <__do_copy_data+0xc>
+
+00000138 <__do_clear_bss>:
+ 138:	21 e0       	ldi	r18, 0x01	; 1
+ 13a:	ae e3       	ldi	r26, 0x3E	; 62
+ 13c:	b1 e0       	ldi	r27, 0x01	; 1
+ 13e:	01 c0       	rjmp	.+2      	; 0x142 <.do_clear_bss_start>
+
+00000140 <.do_clear_bss_loop>:
+ 140:	1d 92       	st	X+, r1
+
+00000142 <.do_clear_bss_start>:
+ 142:	a9 3a       	cpi	r26, 0xA9	; 169
+ 144:	b2 07       	cpc	r27, r18
+ 146:	e1 f7       	brne	.-8      	; 0x140 <.do_clear_bss_loop>
+ 148:	0e 94 c8 03 	call	0x790	; 0x790 <main>
+ 14c:	0c 94 e1 06 	jmp	0xdc2	; 0xdc2 <_exit>
+
+00000150 <__bad_interrupt>:
+ 150:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000154 <usbCrc16>:
+;   poly    r20+r21
+;   scratch r23
+;   resCrc  r24+r25 / r16+r17
+;   ptr     X / Z
+usbCrc16:
+    mov     ptrL, argPtrL
+ 154:	a8 2f       	mov	r26, r24
+    mov     ptrH, argPtrH
+ 156:	b9 2f       	mov	r27, r25
+    ldi     resCrcL, 0
+ 158:	80 e0       	ldi	r24, 0x00	; 0
+    ldi     resCrcH, 0
+ 15a:	90 e0       	ldi	r25, 0x00	; 0
+    ldi     polyL, lo8(0xa001)
+ 15c:	41 e0       	ldi	r20, 0x01	; 1
+    ldi     polyH, hi8(0xa001)
+ 15e:	50 ea       	ldi	r21, 0xA0	; 160
+    com     argLen      ; argLen = -argLen - 1: modified loop to ensure that carry is set
+ 160:	60 95       	com	r22
+    ldi     bitCnt, 0   ; loop counter with starnd condition = end condition
+ 162:	30 e0       	ldi	r19, 0x00	; 0
+    rjmp    usbCrcLoopEntry
+ 164:	09 c0       	rjmp	.+18     	; 0x178 <usbCrcLoopEntry>
+
+00000166 <usbCrcByteLoop>:
+usbCrcByteLoop:
+    ld      byte, ptr+
+ 166:	2d 91       	ld	r18, X+
+    eor     resCrcL, byte
+ 168:	82 27       	eor	r24, r18
+
+0000016a <usbCrcBitLoop>:
+usbCrcBitLoop:
+    ror     resCrcH     ; carry is always set here (see brcs jumps to here)
+ 16a:	97 95       	ror	r25
+    ror     resCrcL
+ 16c:	87 95       	ror	r24
+    brcs    usbCrcNoXor
+ 16e:	10 f0       	brcs	.+4      	; 0x174 <usbCrcNoXor>
+    eor     resCrcL, polyL
+ 170:	84 27       	eor	r24, r20
+    eor     resCrcH, polyH
+ 172:	95 27       	eor	r25, r21
+
+00000174 <usbCrcNoXor>:
+usbCrcNoXor:
+    subi    bitCnt, 224 ; (8 * 224) % 256 = 0; this loop iterates 8 times
+ 174:	30 5e       	subi	r19, 0xE0	; 224
+    brcs    usbCrcBitLoop
+ 176:	c8 f3       	brcs	.-14     	; 0x16a <usbCrcBitLoop>
+
+00000178 <usbCrcLoopEntry>:
+usbCrcLoopEntry:
+    subi    argLen, -1
+ 178:	6f 5f       	subi	r22, 0xFF	; 255
+    brcs    usbCrcByteLoop
+ 17a:	a8 f3       	brcs	.-22     	; 0x166 <usbCrcByteLoop>
+
+0000017c <usbCrcReady>:
+usbCrcReady:
+    ret
+ 17c:	08 95       	ret
+
+0000017e <usbCrc16Append>:
+
+#endif /* USB_USE_FAST_CRC */
+
+; extern unsigned usbCrc16Append(unsigned char *data, unsigned char len);
+usbCrc16Append:
+    rcall   usbCrc16
+ 17e:	ea df       	rcall	.-44     	; 0x154 <usbCrc16>
+    st      ptr+, resCrcL
+ 180:	8d 93       	st	X+, r24
+    st      ptr+, resCrcH
+ 182:	9d 93       	st	X+, r25
+    ret
+ 184:	08 95       	ret
+
+00000186 <__vector_1>:
+;max allowable interrupt latency: 34 cycles -> max 25 cycles interrupt disable
+;max stack usage: [ret(2), YL, SREG, YH, shift, x1, x2, x3, cnt, x4] = 11 bytes
+;Numbers in brackets are maximum cycles since SOF.
+USB_INTR_VECTOR:
+;order of registers pushed: YL, SREG [sofError], YH, shift, x1, x2, x3, cnt
+    push    YL              ;2 [35] push only what is necessary to sync with edge ASAP
+ 186:	cf 93       	push	r28
+    in      YL, SREG        ;1 [37]
+ 188:	cf b7       	in	r28, 0x3f	; 63
+    push    YL              ;2 [39]
+ 18a:	cf 93       	push	r28
+
+0000018c <waitForJ>:
+;sync up with J to K edge during sync pattern -- use fastest possible loops
+;The first part waits at most 1 bit long since we must be in sync pattern.
+;YL is guarenteed to be < 0x80 because I flag is clear. When we jump to
+;waitForJ, ensure that this prerequisite is met.
+waitForJ:
+    inc     YL
+ 18c:	c3 95       	inc	r28
+    sbis    USBIN, USBMINUS
+ 18e:	48 9b       	sbis	0x09, 0	; 9
+    brne    waitForJ        ; just make sure we have ANY timeout
+ 190:	e9 f7       	brne	.-6      	; 0x18c <waitForJ>
+
+00000192 <waitForK>:
+waitForK:
+;The following code results in a sampling window of 1/4 bit which meets the spec.
+    sbis    USBIN, USBMINUS
+ 192:	48 9b       	sbis	0x09, 0	; 9
+    rjmp    foundK
+ 194:	09 c0       	rjmp	.+18     	; 0x1a8 <foundK>
+    sbis    USBIN, USBMINUS
+ 196:	48 9b       	sbis	0x09, 0	; 9
+    rjmp    foundK
+ 198:	07 c0       	rjmp	.+14     	; 0x1a8 <foundK>
+    sbis    USBIN, USBMINUS
+ 19a:	48 9b       	sbis	0x09, 0	; 9
+    rjmp    foundK
+ 19c:	05 c0       	rjmp	.+10     	; 0x1a8 <foundK>
+    sbis    USBIN, USBMINUS
+ 19e:	48 9b       	sbis	0x09, 0	; 9
+    rjmp    foundK
+ 1a0:	03 c0       	rjmp	.+6      	; 0x1a8 <foundK>
+    sbis    USBIN, USBMINUS
+ 1a2:	48 9b       	sbis	0x09, 0	; 9
+    rjmp    foundK
+ 1a4:	01 c0       	rjmp	.+2      	; 0x1a8 <foundK>
+    sts     usbSofCount, YL
+#endif  /* USB_COUNT_SOF */
+#ifdef USB_SOF_HOOK
+    USB_SOF_HOOK
+#endif
+    rjmp    sofError
+ 1a6:	a3 c0       	rjmp	.+326    	; 0x2ee <sofError>
+
+000001a8 <foundK>:
+foundK:
+;{3, 5} after falling D- edge, average delay: 4 cycles [we want 4 for center sampling]
+;we have 1 bit time for setup purposes, then sample again. Numbers in brackets
+;are cycles from center of first sync (double K) bit after the instruction
+    push    YH                  ;2 [2]
+ 1a8:	df 93       	push	r29
+    lds     YL, usbInputBufOffset;2 [4]
+ 1aa:	c0 91 8b 01 	lds	r28, 0x018B	; 0x80018b <usbInputBufOffset>
+    clr     YH                  ;1 [5]
+ 1ae:	dd 27       	eor	r29, r29
+    subi    YL, lo8(-(usbRxBuf));1 [6]
+ 1b0:	ce 56       	subi	r28, 0x6E	; 110
+    sbci    YH, hi8(-(usbRxBuf));1 [7]
+ 1b2:	de 4f       	sbci	r29, 0xFE	; 254
+
+    sbis    USBIN, USBMINUS ;1 [8] we want two bits K [sample 1 cycle too early]
+ 1b4:	48 9b       	sbis	0x09, 0	; 9
+    rjmp    haveTwoBitsK    ;2 [10]
+ 1b6:	02 c0       	rjmp	.+4      	; 0x1bc <haveTwoBitsK>
+    pop     YH              ;2 [11] undo the push from before
+ 1b8:	df 91       	pop	r29
+    rjmp    waitForK        ;2 [13] this was not the end of sync, retry
+ 1ba:	eb cf       	rjmp	.-42     	; 0x192 <waitForK>
+
+000001bc <haveTwoBitsK>:
+haveTwoBitsK:
+;----------------------------------------------------------------------------
+; push more registers and initialize values while we sample the first bits:
+;----------------------------------------------------------------------------
+    push    shift           ;2 [16]
+ 1bc:	2f 93       	push	r18
+    push    x1              ;2 [12]
+ 1be:	0f 93       	push	r16
+    push    x2              ;2 [14]
+ 1c0:	1f 93       	push	r17
+
+    in      x1, USBIN       ;1 [17] <-- sample bit 0
+ 1c2:	09 b1       	in	r16, 0x09	; 9
+    ldi     shift, 0xff     ;1 [18]
+ 1c4:	2f ef       	ldi	r18, 0xFF	; 255
+    bst     x1, USBMINUS    ;1 [19]
+ 1c6:	00 fb       	bst	r16, 0
+    bld     shift, 0        ;1 [20]
+ 1c8:	20 f9       	bld	r18, 0
+    push    x3              ;2 [22]
+ 1ca:	4f 93       	push	r20
+    push    cnt             ;2 [24]
+ 1cc:	3f 93       	push	r19
+    
+    in      x2, USBIN       ;1 [25] <-- sample bit 1
+ 1ce:	19 b1       	in	r17, 0x09	; 9
+    ser     x3              ;1 [26] [inserted init instruction]
+ 1d0:	4f ef       	ldi	r20, 0xFF	; 255
+    eor     x1, x2          ;1 [27]
+ 1d2:	01 27       	eor	r16, r17
+    bst     x1, USBMINUS    ;1 [28]
+ 1d4:	00 fb       	bst	r16, 0
+    bld     shift, 1        ;1 [29]
+ 1d6:	21 f9       	bld	r18, 1
+    ldi     cnt, USB_BUFSIZE;1 [30] [inserted init instruction]
+ 1d8:	3b e0       	ldi	r19, 0x0B	; 11
+    rjmp    rxbit2          ;2 [32]
+ 1da:	31 c0       	rjmp	.+98     	; 0x23e <rxbit2>
+
+000001dc <unstuff0>:
+;----------------------------------------------------------------------------
+; Receiver loop (numbers in brackets are cycles within byte after instr)
+;----------------------------------------------------------------------------
+
+unstuff0:               ;1 (branch taken)
+    andi    x3, ~0x01   ;1 [15]
+ 1dc:	4e 7f       	andi	r20, 0xFE	; 254
+    mov     x1, x2      ;1 [16] x2 contains last sampled (stuffed) bit
+ 1de:	01 2f       	mov	r16, r17
+    in      x2, USBIN   ;1 [17] <-- sample bit 1 again
+ 1e0:	19 b1       	in	r17, 0x09	; 9
+    ori     shift, 0x01 ;1 [18]
+ 1e2:	21 60       	ori	r18, 0x01	; 1
+    rjmp    didUnstuff0 ;2 [20]
+ 1e4:	28 c0       	rjmp	.+80     	; 0x236 <didUnstuff0>
+
+000001e6 <unstuff1>:
+
+unstuff1:               ;1 (branch taken)
+    mov     x2, x1      ;1 [21] x1 contains last sampled (stuffed) bit
+ 1e6:	10 2f       	mov	r17, r16
+    andi    x3, ~0x02   ;1 [22]
+ 1e8:	4d 7f       	andi	r20, 0xFD	; 253
+    ori     shift, 0x02 ;1 [23]
+ 1ea:	22 60       	ori	r18, 0x02	; 2
+    nop                 ;1 [24]
+ 1ec:	00 00       	nop
+    in      x1, USBIN   ;1 [25] <-- sample bit 2 again
+ 1ee:	09 b1       	in	r16, 0x09	; 9
+    rjmp    didUnstuff1 ;2 [27]
+ 1f0:	29 c0       	rjmp	.+82     	; 0x244 <didUnstuff1>
+
+000001f2 <unstuff2>:
+
+unstuff2:               ;1 (branch taken)
+    andi    x3, ~0x04   ;1 [29]
+ 1f2:	4b 7f       	andi	r20, 0xFB	; 251
+    ori     shift, 0x04 ;1 [30]
+ 1f4:	24 60       	ori	r18, 0x04	; 4
+    mov     x1, x2      ;1 [31] x2 contains last sampled (stuffed) bit
+ 1f6:	01 2f       	mov	r16, r17
+    nop                 ;1 [32]
+ 1f8:	00 00       	nop
+    in      x2, USBIN   ;1 [33] <-- sample bit 3
+ 1fa:	19 b1       	in	r17, 0x09	; 9
+    rjmp    didUnstuff2 ;2 [35]
+ 1fc:	2b c0       	rjmp	.+86     	; 0x254 <didUnstuff2>
+
+000001fe <unstuff3>:
+
+unstuff3:               ;1 (branch taken)
+    in      x2, USBIN   ;1 [34] <-- sample stuffed bit 3 [one cycle too late]
+ 1fe:	19 b1       	in	r17, 0x09	; 9
+    andi    x3, ~0x08   ;1 [35]
+ 200:	47 7f       	andi	r20, 0xF7	; 247
+    ori     shift, 0x08 ;1 [36]
+ 202:	28 60       	ori	r18, 0x08	; 8
+    rjmp    didUnstuff3 ;2 [38]
+ 204:	2a c0       	rjmp	.+84     	; 0x25a <didUnstuff3>
+
+00000206 <unstuff4>:
+
+unstuff4:               ;1 (branch taken)
+    andi    x3, ~0x10   ;1 [40]
+ 206:	4f 7e       	andi	r20, 0xEF	; 239
+    in      x1, USBIN   ;1 [41] <-- sample stuffed bit 4
+ 208:	09 b1       	in	r16, 0x09	; 9
+    ori     shift, 0x10 ;1 [42]
+ 20a:	20 61       	ori	r18, 0x10	; 16
+    rjmp    didUnstuff4 ;2 [44]
+ 20c:	2c c0       	rjmp	.+88     	; 0x266 <didUnstuff4>
+
+0000020e <unstuff5>:
+
+unstuff5:               ;1 (branch taken)
+    andi    x3, ~0x20   ;1 [48]
+ 20e:	4f 7d       	andi	r20, 0xDF	; 223
+    in      x2, USBIN   ;1 [49] <-- sample stuffed bit 5
+ 210:	19 b1       	in	r17, 0x09	; 9
+    ori     shift, 0x20 ;1 [50]
+ 212:	20 62       	ori	r18, 0x20	; 32
+    rjmp    didUnstuff5 ;2 [52]
+ 214:	2f c0       	rjmp	.+94     	; 0x274 <didUnstuff5>
+
+00000216 <unstuff6>:
+
+unstuff6:               ;1 (branch taken)
+    andi    x3, ~0x40   ;1 [56]
+ 216:	4f 7b       	andi	r20, 0xBF	; 191
+    in      x1, USBIN   ;1 [57] <-- sample stuffed bit 6
+ 218:	09 b1       	in	r16, 0x09	; 9
+    ori     shift, 0x40 ;1 [58]
+ 21a:	20 64       	ori	r18, 0x40	; 64
+    rjmp    didUnstuff6 ;2 [60]
+ 21c:	32 c0       	rjmp	.+100    	; 0x282 <didUnstuff6>
+
+0000021e <rxLoop>:
+; bit 4:    none
+; bit 5:    none
+; bit 6:    none
+; bit 7:    jump, eor
+rxLoop:
+    eor     x3, shift   ;1 [0] reconstruct: x3 is 0 at bit locations we changed, 1 at others
+ 21e:	42 27       	eor	r20, r18
+    in      x1, USBIN   ;1 [1] <-- sample bit 0
+ 220:	09 b1       	in	r16, 0x09	; 9
+    st      y+, x3      ;2 [3] store data
+ 222:	49 93       	st	Y+, r20
+    ser     x3          ;1 [4]
+ 224:	4f ef       	ldi	r20, 0xFF	; 255
+    nop                 ;1 [5]
+ 226:	00 00       	nop
+    eor     x2, x1      ;1 [6]
+ 228:	10 27       	eor	r17, r16
+    bst     x2, USBMINUS;1 [7]
+ 22a:	10 fb       	bst	r17, 0
+    bld     shift, 0    ;1 [8]
+ 22c:	20 f9       	bld	r18, 0
+    in      x2, USBIN   ;1 [9] <-- sample bit 1 (or possibly bit 0 stuffed)
+ 22e:	19 b1       	in	r17, 0x09	; 9
+    andi    x2, USBMASK ;1 [10]
+ 230:	15 70       	andi	r17, 0x05	; 5
+    breq    se0         ;1 [11] SE0 check for bit 1
+ 232:	c9 f1       	breq	.+114    	; 0x2a6 <se0>
+    andi    shift, 0xf9 ;1 [12]
+ 234:	29 7f       	andi	r18, 0xF9	; 249
+
+00000236 <didUnstuff0>:
+didUnstuff0:
+    breq    unstuff0    ;1 [13]
+ 236:	91 f2       	breq	.-92     	; 0x1dc <unstuff0>
+    eor     x1, x2      ;1 [14]
+ 238:	01 27       	eor	r16, r17
+    bst     x1, USBMINUS;1 [15]
+ 23a:	00 fb       	bst	r16, 0
+    bld     shift, 1    ;1 [16]
+ 23c:	21 f9       	bld	r18, 1
+
+0000023e <rxbit2>:
+rxbit2:
+    in      x1, USBIN   ;1 [17] <-- sample bit 2 (or possibly bit 1 stuffed)
+ 23e:	09 b1       	in	r16, 0x09	; 9
+    andi    shift, 0xf3 ;1 [18]
+ 240:	23 7f       	andi	r18, 0xF3	; 243
+    breq    unstuff1    ;1 [19] do remaining work for bit 1
+ 242:	89 f2       	breq	.-94     	; 0x1e6 <unstuff1>
+
+00000244 <didUnstuff1>:
+didUnstuff1:
+    subi    cnt, 1      ;1 [20]
+ 244:	31 50       	subi	r19, 0x01	; 1
+    brcs    overflow    ;1 [21] loop control
+ 246:	58 f1       	brcs	.+86     	; 0x29e <overflow>
+    eor     x2, x1      ;1 [22]
+ 248:	10 27       	eor	r17, r16
+    bst     x2, USBMINUS;1 [23]
+ 24a:	10 fb       	bst	r17, 0
+    bld     shift, 2    ;1 [24]
+ 24c:	22 f9       	bld	r18, 2
+    in      x2, USBIN   ;1 [25] <-- sample bit 3 (or possibly bit 2 stuffed)
+ 24e:	19 b1       	in	r17, 0x09	; 9
+    andi    shift, 0xe7 ;1 [26]
+ 250:	27 7e       	andi	r18, 0xE7	; 231
+    breq    unstuff2    ;1 [27]
+ 252:	79 f2       	breq	.-98     	; 0x1f2 <unstuff2>
+
+00000254 <didUnstuff2>:
+didUnstuff2:
+    eor     x1, x2      ;1 [28]
+ 254:	01 27       	eor	r16, r17
+    bst     x1, USBMINUS;1 [29]
+ 256:	00 fb       	bst	r16, 0
+    bld     shift, 3    ;1 [30]
+ 258:	23 f9       	bld	r18, 3
+
+0000025a <didUnstuff3>:
+didUnstuff3:
+    andi    shift, 0xcf ;1 [31]
+ 25a:	2f 7c       	andi	r18, 0xCF	; 207
+    breq    unstuff3    ;1 [32]
+ 25c:	81 f2       	breq	.-96     	; 0x1fe <unstuff3>
+    in      x1, USBIN   ;1 [33] <-- sample bit 4
+ 25e:	09 b1       	in	r16, 0x09	; 9
+    eor     x2, x1      ;1 [34]
+ 260:	10 27       	eor	r17, r16
+    bst     x2, USBMINUS;1 [35]
+ 262:	10 fb       	bst	r17, 0
+    bld     shift, 4    ;1 [36]
+ 264:	24 f9       	bld	r18, 4
+
+00000266 <didUnstuff4>:
+didUnstuff4:
+    andi    shift, 0x9f ;1 [37]
+ 266:	2f 79       	andi	r18, 0x9F	; 159
+    breq    unstuff4    ;1 [38]
+ 268:	71 f2       	breq	.-100    	; 0x206 <unstuff4>
+    nop2                ;2 [40]
+ 26a:	00 c0       	rjmp	.+0      	; 0x26c <didUnstuff4+0x6>
+    in      x2, USBIN   ;1 [41] <-- sample bit 5
+ 26c:	19 b1       	in	r17, 0x09	; 9
+    eor     x1, x2      ;1 [42]
+ 26e:	01 27       	eor	r16, r17
+    bst     x1, USBMINUS;1 [43]
+ 270:	00 fb       	bst	r16, 0
+    bld     shift, 5    ;1 [44]
+ 272:	25 f9       	bld	r18, 5
+
+00000274 <didUnstuff5>:
+didUnstuff5:
+    andi    shift, 0x3f ;1 [45]
+ 274:	2f 73       	andi	r18, 0x3F	; 63
+    breq    unstuff5    ;1 [46]
+ 276:	59 f2       	breq	.-106    	; 0x20e <unstuff5>
+    nop2                ;2 [48]
+ 278:	00 c0       	rjmp	.+0      	; 0x27a <didUnstuff5+0x6>
+    in      x1, USBIN   ;1 [49] <-- sample bit 6
+ 27a:	09 b1       	in	r16, 0x09	; 9
+    eor     x2, x1      ;1 [50]
+ 27c:	10 27       	eor	r17, r16
+    bst     x2, USBMINUS;1 [51]
+ 27e:	10 fb       	bst	r17, 0
+    bld     shift, 6    ;1 [52]
+ 280:	26 f9       	bld	r18, 6
+
+00000282 <didUnstuff6>:
+didUnstuff6:
+    cpi     shift, 0x02 ;1 [53]
+ 282:	22 30       	cpi	r18, 0x02	; 2
+    brlo    unstuff6    ;1 [54]
+ 284:	40 f2       	brcs	.-112    	; 0x216 <unstuff6>
+    nop2                ;2 [56]
+ 286:	00 c0       	rjmp	.+0      	; 0x288 <didUnstuff6+0x6>
+    in      x2, USBIN   ;1 [57] <-- sample bit 7
+ 288:	19 b1       	in	r17, 0x09	; 9
+    eor     x1, x2      ;1 [58]
+ 28a:	01 27       	eor	r16, r17
+    bst     x1, USBMINUS;1 [59]
+ 28c:	00 fb       	bst	r16, 0
+    bld     shift, 7    ;1 [60]
+ 28e:	27 f9       	bld	r18, 7
+
+00000290 <didUnstuff7>:
+didUnstuff7:
+    cpi     shift, 0x04 ;1 [61]
+ 290:	24 30       	cpi	r18, 0x04	; 4
+    brsh    rxLoop      ;2 [63] loop control
+ 292:	28 f6       	brcc	.-118    	; 0x21e <rxLoop>
+
+00000294 <unstuff7>:
+unstuff7:
+    andi    x3, ~0x80   ;1 [63]
+ 294:	4f 77       	andi	r20, 0x7F	; 127
+    ori     shift, 0x80 ;1 [64]
+ 296:	20 68       	ori	r18, 0x80	; 128
+    in      x2, USBIN   ;1 [65] <-- sample stuffed bit 7
+ 298:	19 b1       	in	r17, 0x09	; 9
+    nop                 ;1 [66]
+ 29a:	00 00       	nop
+    rjmp    didUnstuff7 ;2 [68]
+ 29c:	f9 cf       	rjmp	.-14     	; 0x290 <didUnstuff7>
+
+0000029e <overflow>:
+*/
+
+#define token   x1
+
+overflow:
+    ldi     x2, 1<<USB_INTR_PENDING_BIT
+ 29e:	11 e0       	ldi	r17, 0x01	; 1
+    USB_STORE_PENDING(x2)       ; clear any pending interrupts
+ 2a0:	1c bb       	out	0x1c, r17	; 28
+
+000002a2 <ignorePacket>:
+ignorePacket:
+    clr     token
+ 2a2:	00 27       	eor	r16, r16
+    rjmp    storeTokenAndReturn
+ 2a4:	19 c0       	rjmp	.+50     	; 0x2d8 <handleSetupOrOut>
+
+000002a6 <se0>:
+; Processing of received packet (numbers in brackets are cycles after center of SE0)
+;----------------------------------------------------------------------------
+;This is the only non-error exit point for the software receiver loop
+;we don't check any CRCs here because there is no time left.
+se0:
+    subi    cnt, USB_BUFSIZE    ;[5]
+ 2a6:	3b 50       	subi	r19, 0x0B	; 11
+    neg     cnt                 ;[6]
+ 2a8:	31 95       	neg	r19
+    sub     YL, cnt             ;[7]
+ 2aa:	c3 1b       	sub	r28, r19
+    sbci    YH, 0               ;[8]
+ 2ac:	d0 40       	sbci	r29, 0x00	; 0
+    ldi     x2, 1<<USB_INTR_PENDING_BIT ;[9]
+ 2ae:	11 e0       	ldi	r17, 0x01	; 1
+    USB_STORE_PENDING(x2)       ;[10] clear pending intr and check flag later. SE0 should be over.
+ 2b0:	1c bb       	out	0x1c, r17	; 28
+    ld      token, y            ;[11]
+ 2b2:	08 81       	ld	r16, Y
+    cpi     token, USBPID_DATA0 ;[13]
+ 2b4:	03 3c       	cpi	r16, 0xC3	; 195
+    breq    handleData          ;[14]
+ 2b6:	f9 f0       	breq	.+62     	; 0x2f6 <handleData>
+    cpi     token, USBPID_DATA1 ;[15]
+ 2b8:	0b 34       	cpi	r16, 0x4B	; 75
+    breq    handleData          ;[16]
+ 2ba:	e9 f0       	breq	.+58     	; 0x2f6 <handleData>
+    lds     shift, usbDeviceAddr;[17]
+ 2bc:	20 91 89 01 	lds	r18, 0x0189	; 0x800189 <usbDeviceAddr>
+    ldd     x2, y+1             ;[19] ADDR and 1 bit endpoint number
+ 2c0:	19 81       	ldd	r17, Y+1	; 0x01
+    lsl     x2                  ;[21] shift out 1 bit endpoint number
+ 2c2:	11 0f       	add	r17, r17
+    cpse    x2, shift           ;[22]
+ 2c4:	12 13       	cpse	r17, r18
+    rjmp    ignorePacket        ;[23]
+ 2c6:	ed cf       	rjmp	.-38     	; 0x2a2 <ignorePacket>
+/* only compute endpoint number in x3 if required later */
+#if USB_CFG_HAVE_INTRIN_ENDPOINT || USB_CFG_IMPLEMENT_FN_WRITEOUT
+    ldd     x3, y+2             ;[24] endpoint number + crc
+ 2c8:	4a 81       	ldd	r20, Y+2	; 0x02
+    rol     x3                  ;[26] shift in LSB of endpoint
+ 2ca:	44 1f       	adc	r20, r20
+#endif
+    cpi     token, USBPID_IN    ;[27]
+ 2cc:	09 36       	cpi	r16, 0x69	; 105
+    breq    handleIn            ;[28]
+ 2ce:	41 f1       	breq	.+80     	; 0x320 <handleIn>
+    cpi     token, USBPID_SETUP ;[29]
+ 2d0:	0d 32       	cpi	r16, 0x2D	; 45
+    breq    handleSetupOrOut    ;[30]
+ 2d2:	11 f0       	breq	.+4      	; 0x2d8 <handleSetupOrOut>
+    cpi     token, USBPID_OUT   ;[31]
+ 2d4:	01 3e       	cpi	r16, 0xE1	; 225
+    brne    ignorePacket        ;[32] must be ack, nak or whatever
+ 2d6:	29 f7       	brne	.-54     	; 0x2a2 <ignorePacket>
+
+000002d8 <handleSetupOrOut>:
+    andi    x3, 0xf             ;[32]
+    breq    storeTokenAndReturn ;[33]
+    mov     token, x3           ;[34] indicate that this is endpoint x OUT
+#endif
+storeTokenAndReturn:
+    sts     usbCurrentTok, token;[35]
+ 2d8:	00 93 90 01 	sts	0x0190, r16	; 0x800190 <usbCurrentTok>
+
+000002dc <doReturn>:
+doReturn:
+    POP_STANDARD                ;[37] 12...16 cycles
+ 2dc:	3f 91       	pop	r19
+ 2de:	4f 91       	pop	r20
+ 2e0:	1f 91       	pop	r17
+ 2e2:	0f 91       	pop	r16
+ 2e4:	2f 91       	pop	r18
+ 2e6:	df 91       	pop	r29
+    USB_LOAD_PENDING(YL)        ;[49]
+ 2e8:	cc b3       	in	r28, 0x1c	; 28
+    sbrc    YL, USB_INTR_PENDING_BIT;[50] check whether data is already arriving
+ 2ea:	c0 fd       	sbrc	r28, 0
+    rjmp    waitForJ            ;[51] save the pops and pushes -- a new interrupt is already pending
+ 2ec:	4f cf       	rjmp	.-354    	; 0x18c <waitForJ>
+
+000002ee <sofError>:
+sofError:
+    POP_RETI                    ;macro call
+ 2ee:	cf 91       	pop	r28
+ 2f0:	cf bf       	out	0x3f, r28	; 63
+ 2f2:	cf 91       	pop	r28
+    reti
+ 2f4:	18 95       	reti
+
+000002f6 <handleData>:
+
+handleData:
+#if USB_CFG_CHECK_CRC
+    CRC_CLEANUP_AND_CHECK       ; jumps to ignorePacket if CRC error
+#endif
+    lds     shift, usbCurrentTok;[18]
+ 2f6:	20 91 90 01 	lds	r18, 0x0190	; 0x800190 <usbCurrentTok>
+    tst     shift               ;[20]
+ 2fa:	22 23       	and	r18, r18
+    breq    doReturn            ;[21]
+ 2fc:	79 f3       	breq	.-34     	; 0x2dc <doReturn>
+    lds     x2, usbRxLen        ;[22]
+ 2fe:	10 91 8e 01 	lds	r17, 0x018E	; 0x80018e <usbRxLen>
+    tst     x2                  ;[24]
+ 302:	11 23       	and	r17, r17
+    brne    sendNakAndReti      ;[25]
+ 304:	69 f5       	brne	.+90     	; 0x360 <sendNakAndReti>
+; 2006-03-11: The following two lines fix a problem where the device was not
+; recognized if usbPoll() was called less frequently than once every 4 ms.
+    cpi     cnt, 4              ;[26] zero sized data packets are status phase only -- ignore and ack
+ 306:	34 30       	cpi	r19, 0x04	; 4
+    brmi    sendAckAndReti      ;[27] keep rx buffer clean -- we must not NAK next SETUP
+ 308:	6a f1       	brmi	.+90     	; 0x364 <sendAckAndReti>
+#if USB_CFG_CHECK_DATA_TOGGLING
+    sts     usbCurrentDataToken, token  ; store for checking by C code
+#endif
+    sts     usbRxLen, cnt       ;[28] store received data, swap buffers
+ 30a:	30 93 8e 01 	sts	0x018E, r19	; 0x80018e <usbRxLen>
+    sts     usbRxToken, shift   ;[30]
+ 30e:	20 93 8a 01 	sts	0x018A, r18	; 0x80018a <usbRxToken>
+    lds     x2, usbInputBufOffset;[32] swap buffers
+ 312:	10 91 8b 01 	lds	r17, 0x018B	; 0x80018b <usbInputBufOffset>
+    ldi     cnt, USB_BUFSIZE    ;[34]
+ 316:	3b e0       	ldi	r19, 0x0B	; 11
+    sub     cnt, x2             ;[35]
+ 318:	31 1b       	sub	r19, r17
+    sts     usbInputBufOffset, cnt;[36] buffers now swapped
+ 31a:	30 93 8b 01 	sts	0x018B, r19	; 0x80018b <usbInputBufOffset>
+    rjmp    sendAckAndReti      ;[38] 40 + 17 = 57 until SOP
+ 31e:	22 c0       	rjmp	.+68     	; 0x364 <sendAckAndReti>
+
+00000320 <handleIn>:
+
+handleIn:
+;We don't send any data as long as the C code has not processed the current
+;input data and potentially updated the output data. That's more efficient
+;in terms of code size than clearing the tx buffers when a packet is received.
+    lds     x1, usbRxLen        ;[30]
+ 320:	00 91 8e 01 	lds	r16, 0x018E	; 0x80018e <usbRxLen>
+    cpi     x1, 1               ;[32] negative values are flow control, 0 means "buffer free"
+ 324:	01 30       	cpi	r16, 0x01	; 1
+    brge    sendNakAndReti      ;[33] unprocessed input packet?
+ 326:	e4 f4       	brge	.+56     	; 0x360 <sendNakAndReti>
+    ldi     x1, USBPID_NAK      ;[34] prepare value for usbTxLen
+ 328:	0a e5       	ldi	r16, 0x5A	; 90
+#if USB_CFG_HAVE_INTRIN_ENDPOINT
+    andi    x3, 0xf             ;[35] x3 contains endpoint
+ 32a:	4f 70       	andi	r20, 0x0F	; 15
+#if USB_CFG_SUPPRESS_INTR_CODE
+    brne    sendNakAndReti      ;[36]
+#else
+    brne    handleIn1           ;[36]
+ 32c:	49 f4       	brne	.+18     	; 0x340 <handleIn1>
+#endif
+#endif
+    lds     cnt, usbTxLen       ;[37]
+ 32e:	30 91 01 01 	lds	r19, 0x0101	; 0x800101 <usbTxLen>
+    sbrc    cnt, 4              ;[39] all handshake tokens have bit 4 set
+ 332:	34 fd       	sbrc	r19, 4
+    rjmp    sendCntAndReti      ;[40] 42 + 16 = 58 until SOP
+ 334:	19 c0       	rjmp	.+50     	; 0x368 <sendCntAndReti>
+    sts     usbTxLen, x1        ;[41] x1 == USBPID_NAK from above
+ 336:	00 93 01 01 	sts	0x0101, r16	; 0x800101 <usbTxLen>
+    ldi     YL, lo8(usbTxBuf)   ;[43]
+ 33a:	c2 e7       	ldi	r28, 0x72	; 114
+    ldi     YH, hi8(usbTxBuf)   ;[44]
+ 33c:	d1 e0       	ldi	r29, 0x01	; 1
+    rjmp    usbSendAndReti      ;[45] 57 + 12 = 59 until SOP
+ 33e:	18 c0       	rjmp	.+48     	; 0x370 <usbSendAndReti>
+
+00000340 <handleIn1>:
+#if USB_CFG_HAVE_INTRIN_ENDPOINT3
+; 2006-06-10 as suggested by O.Tamura: support second INTR IN / BULK IN endpoint
+    cpi     x3, USB_CFG_EP3_NUMBER;[38]
+    breq    handleIn3           ;[39]
+#endif
+    lds     cnt, usbTxLen1      ;[40]
+ 340:	30 91 7d 01 	lds	r19, 0x017D	; 0x80017d <usbTxStatus1>
+    sbrc    cnt, 4              ;[42] all handshake tokens have bit 4 set
+ 344:	34 fd       	sbrc	r19, 4
+    rjmp    sendCntAndReti      ;[43] 47 + 16 = 63 until SOP
+ 346:	10 c0       	rjmp	.+32     	; 0x368 <sendCntAndReti>
+    sts     usbTxLen1, x1       ;[44] x1 == USBPID_NAK from above
+ 348:	00 93 7d 01 	sts	0x017D, r16	; 0x80017d <usbTxStatus1>
+    ldi     YL, lo8(usbTxBuf1)  ;[46]
+ 34c:	ce e7       	ldi	r28, 0x7E	; 126
+    ldi     YH, hi8(usbTxBuf1)  ;[47]
+ 34e:	d1 e0       	ldi	r29, 0x01	; 1
+    rjmp    usbSendAndReti      ;[48] 50 + 12 = 62 until SOP
+ 350:	0f c0       	rjmp	.+30     	; 0x370 <usbSendAndReti>
+
+00000352 <stuffN1Delay>:
+;----------------------------------------------------------------------------
+
+txByteLoop:
+txBitloop:
+stuffN1Delay:                   ;     [03]
+    ror     shift               ;[-5] [11] [59]
+ 352:	27 95       	ror	r18
+    brcc    doExorN1            ;[-4]      [60]
+ 354:	a8 f4       	brcc	.+42     	; 0x380 <doExorN1>
+    subi    x4, 1               ;[-3]
+ 356:	51 50       	subi	r21, 0x01	; 1
+    brne    commonN1            ;[-2]
+ 358:	a9 f4       	brne	.+42     	; 0x384 <commonN1>
+    lsl     shift               ;[-1] compensate ror after rjmp stuffDelay
+ 35a:	22 0f       	add	r18, r18
+    nop                         ;[00] stuffing consists of just waiting 8 cycles
+ 35c:	00 00       	nop
+    rjmp    stuffN1Delay        ;[01] after ror, C bit is reliably clear
+ 35e:	f9 cf       	rjmp	.-14     	; 0x352 <stuffN1Delay>
+
+00000360 <sendNakAndReti>:
+
+sendNakAndReti:                 ;0 [-19] 19 cycles until SOP
+    ldi     x3, USBPID_NAK      ;1 [-18]
+ 360:	4a e5       	ldi	r20, 0x5A	; 90
+    rjmp    usbSendX3           ;2 [-16]
+ 362:	03 c0       	rjmp	.+6      	; 0x36a <usbSendX3>
+
+00000364 <sendAckAndReti>:
+sendAckAndReti:                 ;0 [-19] 19 cycles until SOP
+    ldi     x3, USBPID_ACK      ;1 [-18]
+ 364:	42 ed       	ldi	r20, 0xD2	; 210
+    rjmp    usbSendX3           ;2 [-16]
+ 366:	01 c0       	rjmp	.+2      	; 0x36a <usbSendX3>
+
+00000368 <sendCntAndReti>:
+sendCntAndReti:                 ;0 [-17] 17 cycles until SOP
+    mov     x3, cnt             ;1 [-16]
+ 368:	43 2f       	mov	r20, r19
+
+0000036a <usbSendX3>:
+usbSendX3:                      ;0 [-16]
+    ldi     YL, 20              ;1 [-15] 'x3' is R20
+ 36a:	c4 e1       	ldi	r28, 0x14	; 20
+    ldi     YH, 0               ;1 [-14]
+ 36c:	d0 e0       	ldi	r29, 0x00	; 0
+    ldi     cnt, 2              ;1 [-13]
+ 36e:	32 e0       	ldi	r19, 0x02	; 2
+
+00000370 <usbSendAndReti>:
+;pointer to data in 'Y'
+;number of bytes in 'cnt' -- including sync byte
+;uses: x1...x2, x4, shift, cnt, Y [x1 = mirror USBOUT, x2 = USBMASK, x4 = bitstuff cnt]
+;Numbers in brackets are time since first bit of sync pattern is sent (start of instruction)
+usbSendAndReti:
+    in      x2, USBDDR          ;[-12] 12 cycles until SOP
+ 370:	1a b1       	in	r17, 0x0a	; 10
+    ori     x2, USBMASK         ;[-11]
+ 372:	15 60       	ori	r17, 0x05	; 5
+    sbi     USBOUT, USBMINUS    ;[-10] prepare idle state; D+ and D- must have been 0 (no pullups)
+ 374:	58 9a       	sbi	0x0b, 0	; 11
+    out     USBDDR, x2          ;[-8] <--- acquire bus
+ 376:	1a b9       	out	0x0a, r17	; 10
+    in      x1, USBOUT          ;[-7] port mirror for tx loop
+ 378:	0b b1       	in	r16, 0x0b	; 11
+    ldi     shift, 0x40         ;[-6] sync byte is first byte sent (we enter loop after ror)
+ 37a:	20 e4       	ldi	r18, 0x40	; 64
+    ldi     x2, USBMASK         ;[-5]
+ 37c:	15 e0       	ldi	r17, 0x05	; 5
+    push    x4                  ;[-4]
+ 37e:	5f 93       	push	r21
+
+00000380 <doExorN1>:
+doExorN1:
+    eor     x1, x2              ;[-2] [06] [62]
+ 380:	01 27       	eor	r16, r17
+    ldi     x4, 6               ;[-1] [07] [63]
+ 382:	56 e0       	ldi	r21, 0x06	; 6
+
+00000384 <commonN1>:
+commonN1:
+stuffN2Delay:
+    out     USBOUT, x1          ;[00] [08] [64] <--- set bit
+ 384:	0b b9       	out	0x0b, r16	; 11
+    ror     shift               ;[01]
+ 386:	27 95       	ror	r18
+    brcc    doExorN2            ;[02]
+ 388:	20 f4       	brcc	.+8      	; 0x392 <doExorN2>
+    subi    x4, 1               ;[03]
+ 38a:	51 50       	subi	r21, 0x01	; 1
+    brne    commonN2            ;[04]
+ 38c:	21 f4       	brne	.+8      	; 0x396 <commonN2>
+    lsl     shift               ;[05] compensate ror after rjmp stuffDelay
+ 38e:	22 0f       	add	r18, r18
+    rjmp    stuffN2Delay        ;[06] after ror, C bit is reliably clear
+ 390:	f9 cf       	rjmp	.-14     	; 0x384 <commonN1>
+
+00000392 <doExorN2>:
+doExorN2:
+    eor     x1, x2              ;[04] [12]
+ 392:	01 27       	eor	r16, r17
+    ldi     x4, 6               ;[05] [13]
+ 394:	56 e0       	ldi	r21, 0x06	; 6
+
+00000396 <commonN2>:
+commonN2:
+    nop                         ;[06] [14]
+ 396:	00 00       	nop
+    subi    cnt, 171            ;[07] [15] trick: (3 * 171) & 0xff = 1
+ 398:	3b 5a       	subi	r19, 0xAB	; 171
+    out     USBOUT, x1          ;[08] [16] <--- set bit
+ 39a:	0b b9       	out	0x0b, r16	; 11
+    brcs    txBitloop           ;[09]      [25] [41]
+ 39c:	d0 f2       	brcs	.-76     	; 0x352 <stuffN1Delay>
+
+0000039e <stuff6Delay>:
+
+stuff6Delay:
+    ror     shift               ;[42] [50]
+ 39e:	27 95       	ror	r18
+    brcc    doExor6             ;[43]
+ 3a0:	28 f4       	brcc	.+10     	; 0x3ac <doExor6>
+    subi    x4, 1               ;[44]
+ 3a2:	51 50       	subi	r21, 0x01	; 1
+    brne    common6             ;[45]
+ 3a4:	29 f4       	brne	.+10     	; 0x3b0 <common6>
+    lsl     shift               ;[46] compensate ror after rjmp stuffDelay
+ 3a6:	22 0f       	add	r18, r18
+    nop                         ;[47] stuffing consists of just waiting 8 cycles
+ 3a8:	00 00       	nop
+    rjmp    stuff6Delay         ;[48] after ror, C bit is reliably clear
+ 3aa:	f9 cf       	rjmp	.-14     	; 0x39e <stuff6Delay>
+
+000003ac <doExor6>:
+doExor6:
+    eor     x1, x2              ;[45] [53]
+ 3ac:	01 27       	eor	r16, r17
+    ldi     x4, 6               ;[46]
+ 3ae:	56 e0       	ldi	r21, 0x06	; 6
+
+000003b0 <common6>:
+common6:
+stuff7Delay:
+    ror     shift               ;[47] [55]
+ 3b0:	27 95       	ror	r18
+    out     USBOUT, x1          ;[48] <--- set bit
+ 3b2:	0b b9       	out	0x0b, r16	; 11
+    brcc    doExor7             ;[49]
+ 3b4:	20 f4       	brcc	.+8      	; 0x3be <doExor7>
+    subi    x4, 1               ;[50]
+ 3b6:	51 50       	subi	r21, 0x01	; 1
+    brne    common7             ;[51]
+ 3b8:	21 f4       	brne	.+8      	; 0x3c2 <common7>
+    lsl     shift               ;[52] compensate ror after rjmp stuffDelay
+ 3ba:	22 0f       	add	r18, r18
+    rjmp    stuff7Delay         ;[53] after ror, C bit is reliably clear
+ 3bc:	f9 cf       	rjmp	.-14     	; 0x3b0 <common6>
+
+000003be <doExor7>:
+doExor7:
+    eor     x1, x2              ;[51] [59]
+ 3be:	01 27       	eor	r16, r17
+    ldi     x4, 6               ;[52]
+ 3c0:	56 e0       	ldi	r21, 0x06	; 6
+
+000003c2 <common7>:
+common7:
+    ld      shift, y+           ;[53]
+ 3c2:	29 91       	ld	r18, Y+
+    tst     cnt                 ;[55]
+ 3c4:	33 23       	and	r19, r19
+    out     USBOUT, x1          ;[56] <--- set bit
+ 3c6:	0b b9       	out	0x0b, r16	; 11
+    brne    txByteLoop          ;[57]
+ 3c8:	21 f6       	brne	.-120    	; 0x352 <stuffN1Delay>
+
+;make SE0:
+    cbr     x1, USBMASK         ;[58] prepare SE0 [spec says EOP may be 15 to 18 cycles]
+ 3ca:	0a 7f       	andi	r16, 0xFA	; 250
+    lds     x2, usbNewDeviceAddr;[59]
+ 3cc:	10 91 8f 01 	lds	r17, 0x018F	; 0x80018f <usbNewDeviceAddr>
+    lsl     x2                  ;[61] we compare with left shifted address
+ 3d0:	11 0f       	add	r17, r17
+    subi    YL, 2 + 20          ;[62] Only assign address on data packets, not ACK/NAK in x3
+ 3d2:	c6 51       	subi	r28, 0x16	; 22
+    sbci    YH, 0               ;[63]
+ 3d4:	d0 40       	sbci	r29, 0x00	; 0
+    out     USBOUT, x1          ;[00] <-- out SE0 -- from now 2 bits = 16 cycles until bus idle
+ 3d6:	0b b9       	out	0x0b, r16	; 11
+;2006-03-06: moved transfer of new address to usbDeviceAddr from C-Code to asm:
+;set address only after data packet was sent, not after handshake
+    breq    skipAddrAssign      ;[01]
+ 3d8:	11 f0       	breq	.+4      	; 0x3de <skipAddrAssign>
+    sts     usbDeviceAddr, x2   ; if not skipped: SE0 is one cycle longer
+ 3da:	10 93 89 01 	sts	0x0189, r17	; 0x800189 <usbDeviceAddr>
+
+000003de <skipAddrAssign>:
+skipAddrAssign:
+;end of usbDeviceAddress transfer
+    ldi     x2, 1<<USB_INTR_PENDING_BIT;[03] int0 occurred during TX -- clear pending flag
+ 3de:	11 e0       	ldi	r17, 0x01	; 1
+    USB_STORE_PENDING(x2)       ;[04]
+ 3e0:	1c bb       	out	0x1c, r17	; 28
+    ori     x1, USBIDLE         ;[05]
+ 3e2:	01 60       	ori	r16, 0x01	; 1
+    in      x2, USBDDR          ;[06]
+ 3e4:	1a b1       	in	r17, 0x0a	; 10
+    cbr     x2, USBMASK         ;[07] set both pins to input
+ 3e6:	1a 7f       	andi	r17, 0xFA	; 250
+    mov     x3, x1              ;[08]
+ 3e8:	40 2f       	mov	r20, r16
+    cbr     x3, USBMASK         ;[09] configure no pullup on both pins
+ 3ea:	4a 7f       	andi	r20, 0xFA	; 250
+    pop     x4                  ;[10]
+ 3ec:	5f 91       	pop	r21
+    nop2                        ;[12]
+ 3ee:	00 c0       	rjmp	.+0      	; 0x3f0 <skipAddrAssign+0x12>
+    nop2                        ;[14]
+ 3f0:	00 c0       	rjmp	.+0      	; 0x3f2 <skipAddrAssign+0x14>
+    out     USBOUT, x1          ;[16] <-- out J (idle) -- end of SE0 (EOP signal)
+ 3f2:	0b b9       	out	0x0b, r16	; 11
+    out     USBDDR, x2          ;[17] <-- release bus now
+ 3f4:	1a b9       	out	0x0a, r17	; 10
+    out     USBOUT, x3          ;[18] <-- ensure no pull-up resistors are active
+ 3f6:	4b b9       	out	0x0b, r20	; 11
+    rjmp    doReturn
+ 3f8:	71 cf       	rjmp	.-286    	; 0x2dc <doReturn>
+
+000003fa <usbSetInterrupt>:
+    usbCrc16Append(&txStatus->buffer[1], len);
+    txStatus->len = len + 4;    /* len must be given including sync byte */
+}
+
+USB_PUBLIC void usbSetInterrupt(uchar *data, uchar len)
+{
+ 3fa:	cf 93       	push	r28
+ 3fc:	c6 2f       	mov	r28, r22
+
+#if USB_CFG_IMPLEMENT_HALT
+    if(usbTxLen1 == USBPID_STALL)
+        return;
+#endif
+    if(txStatus->len & 0x10){   /* packet buffer was empty */
+ 3fe:	20 91 7d 01 	lds	r18, 0x017D	; 0x80017d <usbTxStatus1>
+ 402:	24 ff       	sbrs	r18, 4
+ 404:	18 c0       	rjmp	.+48     	; 0x436 <__LOCK_REGION_LENGTH__+0x36>
+        txStatus->buffer[0] ^= USBPID_DATA0 ^ USBPID_DATA1; /* toggle token */
+ 406:	20 91 7e 01 	lds	r18, 0x017E	; 0x80017e <usbTxStatus1+0x1>
+ 40a:	38 e8       	ldi	r19, 0x88	; 136
+ 40c:	23 27       	eor	r18, r19
+ 40e:	20 93 7e 01 	sts	0x017E, r18	; 0x80017e <usbTxStatus1+0x1>
+ 412:	fc 01       	movw	r30, r24
+    usbCrc16Append(&txStatus->buffer[1], len);
+    txStatus->len = len + 4;    /* len must be given including sync byte */
+}
+
+USB_PUBLIC void usbSetInterrupt(uchar *data, uchar len)
+{
+ 414:	af e7       	ldi	r26, 0x7F	; 127
+ 416:	b1 e0       	ldi	r27, 0x01	; 1
+ 418:	8c 2f       	mov	r24, r28
+        txStatus->len = USBPID_NAK; /* avoid sending outdated (overwritten) interrupt data */
+    }
+    p = txStatus->buffer + 1;
+    i = len;
+    do{                         /* if len == 0, we still copy 1 byte, but that's no problem */
+        *p++ = *data++;
+ 41a:	91 91       	ld	r25, Z+
+ 41c:	9d 93       	st	X+, r25
+    }while(--i > 0);            /* loop control at the end is 2 bytes shorter than at beginning */
+ 41e:	81 50       	subi	r24, 0x01	; 1
+ 420:	e1 f7       	brne	.-8      	; 0x41a <__LOCK_REGION_LENGTH__+0x1a>
+    usbCrc16Append(&txStatus->buffer[1], len);
+ 422:	6c 2f       	mov	r22, r28
+ 424:	8f e7       	ldi	r24, 0x7F	; 127
+ 426:	91 e0       	ldi	r25, 0x01	; 1
+ 428:	0e 94 bf 00 	call	0x17e	; 0x17e <usbCrc16Append>
+    txStatus->len = len + 4;    /* len must be given including sync byte */
+ 42c:	cc 5f       	subi	r28, 0xFC	; 252
+ 42e:	c0 93 7d 01 	sts	0x017D, r28	; 0x80017d <usbTxStatus1>
+}
+
+USB_PUBLIC void usbSetInterrupt(uchar *data, uchar len)
+{
+    usbGenericSetInterrupt(data, len, &usbTxStatus1);
+}
+ 432:	cf 91       	pop	r28
+ 434:	08 95       	ret
+        return;
+#endif
+    if(txStatus->len & 0x10){   /* packet buffer was empty */
+        txStatus->buffer[0] ^= USBPID_DATA0 ^ USBPID_DATA1; /* toggle token */
+    }else{
+        txStatus->len = USBPID_NAK; /* avoid sending outdated (overwritten) interrupt data */
+ 436:	2a e5       	ldi	r18, 0x5A	; 90
+ 438:	20 93 7d 01 	sts	0x017D, r18	; 0x80017d <usbTxStatus1>
+ 43c:	ea cf       	rjmp	.-44     	; 0x412 <__LOCK_REGION_LENGTH__+0x12>
+
+0000043e <usbPoll>:
+}
+
+/* ------------------------------------------------------------------------- */
+
+USB_PUBLIC void usbPoll(void)
+{
+ 43e:	cf 93       	push	r28
+ 440:	df 93       	push	r29
+schar   len;
+uchar   i;
+
+    len = usbRxLen - 3;
+ 442:	60 91 8e 01 	lds	r22, 0x018E	; 0x80018e <usbRxLen>
+ 446:	63 50       	subi	r22, 0x03	; 3
+    if(len >= 0){
+ 448:	67 fd       	sbrc	r22, 7
+ 44a:	2b c0       	rjmp	.+86     	; 0x4a2 <usbPoll+0x64>
+ * need data integrity checks with this driver, check the CRC in your app
+ * code and report errors back to the host. Since the ACK was already sent,
+ * retries must be handled on application level.
+ * unsigned crc = usbCrc16(buffer + 1, usbRxLen - 3);
+ */
+        usbProcessRx(usbRxBuf + USB_BUFSIZE + 1 - usbInputBufOffset, len);
+ 44c:	80 91 8b 01 	lds	r24, 0x018B	; 0x80018b <usbInputBufOffset>
+ 450:	cc e0       	ldi	r28, 0x0C	; 12
+ 452:	d0 e0       	ldi	r29, 0x00	; 0
+ 454:	c8 1b       	sub	r28, r24
+ 456:	d1 09       	sbc	r29, r1
+ 458:	ce 56       	subi	r28, 0x6E	; 110
+ 45a:	de 4f       	sbci	r29, 0xFE	; 254
+    if(usbRxToken < 0x10){  /* OUT to endpoint != 0: endpoint number in usbRxToken */
+        usbFunctionWriteOut(data, len);
+        return;
+    }
+#endif
+    if(usbRxToken == (uchar)USBPID_SETUP){
+ 45c:	80 91 8a 01 	lds	r24, 0x018A	; 0x80018a <usbRxToken>
+ 460:	8d 32       	cpi	r24, 0x2D	; 45
+ 462:	09 f0       	breq	.+2      	; 0x466 <usbPoll+0x28>
+ 464:	e0 c0       	rjmp	.+448    	; 0x626 <usbPoll+0x1e8>
+        if(len != 8)    /* Setup size must be always 8 bytes. Ignore otherwise. */
+ 466:	68 30       	cpi	r22, 0x08	; 8
+ 468:	d1 f4       	brne	.+52     	; 0x49e <usbPoll+0x60>
+            return;
+        usbMsgLen_t replyLen;
+        usbTxBuf[0] = USBPID_DATA0;         /* initialize data toggling */
+ 46a:	83 ec       	ldi	r24, 0xC3	; 195
+ 46c:	80 93 72 01 	sts	0x0172, r24	; 0x800172 <usbTxBuf>
+        usbTxLen = USBPID_NAK;              /* abort pending transmit */
+ 470:	8a e5       	ldi	r24, 0x5A	; 90
+ 472:	80 93 01 01 	sts	0x0101, r24	; 0x800101 <usbTxLen>
+        usbMsgFlags = 0;
+ 476:	10 92 3e 01 	sts	0x013E, r1	; 0x80013e <__data_end>
+        uchar type = rq->bmRequestType & USBRQ_TYPE_MASK;
+ 47a:	88 81       	ld	r24, Y
+ 47c:	80 76       	andi	r24, 0x60	; 96
+        if(type != USBRQ_TYPE_STANDARD){    /* standard requests are handled by driver */
+ 47e:	09 f4       	brne	.+2      	; 0x482 <usbPoll+0x44>
+ 480:	5e c0       	rjmp	.+188    	; 0x53e <usbPoll+0x100>
+            replyLen = usbFunctionSetup(data);
+ 482:	ce 01       	movw	r24, r28
+ 484:	0e 94 6d 03 	call	0x6da	; 0x6da <usbFunctionSetup>
+        }else{
+            replyLen = usbDriverSetup(rq);
+        }
+#if USB_CFG_IMPLEMENT_FN_READ || USB_CFG_IMPLEMENT_FN_WRITE
+        if(replyLen == USB_NO_MSG){         /* use user-supplied read/write function */
+ 488:	8f 3f       	cpi	r24, 0xFF	; 255
+ 48a:	09 f0       	breq	.+2      	; 0x48e <usbPoll+0x50>
+ 48c:	67 c0       	rjmp	.+206    	; 0x55c <usbPoll+0x11e>
+            /* do some conditioning on replyLen, but on IN transfers only */
+            if((rq->bmRequestType & USBRQ_DIR_MASK) != USBRQ_DIR_HOST_TO_DEVICE){
+ 48e:	98 81       	ld	r25, Y
+ 490:	97 fd       	sbrc	r25, 7
+                if(sizeof(replyLen) < sizeof(rq->wLength.word)){ /* help compiler with optimizing */
+                    replyLen = rq->wLength.bytes[0];
+ 492:	8e 81       	ldd	r24, Y+6	; 0x06
+                }else{
+                    replyLen = rq->wLength.word;
+                }
+            }
+            usbMsgFlags = USB_FLG_USE_USER_RW;
+ 494:	90 e8       	ldi	r25, 0x80	; 128
+ 496:	90 93 3e 01 	sts	0x013E, r25	; 0x80013e <__data_end>
+                replyLen = rq->wLength.bytes[0];
+        }else{
+            if(replyLen > rq->wLength.word)     /* limit length to max */
+                replyLen = rq->wLength.word;
+        }
+        usbMsgLen = replyLen;
+ 49a:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__data_start>
+        usbProcessRx(usbRxBuf + USB_BUFSIZE + 1 - usbInputBufOffset, len);
+#if USB_CFG_HAVE_FLOWCONTROL
+        if(usbRxLen > 0)    /* only mark as available if not inactivated */
+            usbRxLen = 0;
+#else
+        usbRxLen = 0;       /* mark rx buffer as available */
+ 49e:	10 92 8e 01 	sts	0x018E, r1	; 0x80018e <usbRxLen>
+#endif
+    }
+    if(usbTxLen & 0x10){    /* transmit system idle */
+ 4a2:	80 91 01 01 	lds	r24, 0x0101	; 0x800101 <usbTxLen>
+ 4a6:	84 ff       	sbrs	r24, 4
+ 4a8:	3d c0       	rjmp	.+122    	; 0x524 <usbPoll+0xe6>
+        if(usbMsgLen != USB_NO_MSG){    /* transmit data pending? */
+ 4aa:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__data_start>
+ 4ae:	8f 3f       	cpi	r24, 0xFF	; 255
+ 4b0:	c9 f1       	breq	.+114    	; 0x524 <usbPoll+0xe6>
+ 4b2:	c8 2f       	mov	r28, r24
+ 4b4:	89 30       	cpi	r24, 0x09	; 9
+ 4b6:	08 f0       	brcs	.+2      	; 0x4ba <usbPoll+0x7c>
+ 4b8:	c8 e0       	ldi	r28, 0x08	; 8
+uchar       len;
+
+    wantLen = usbMsgLen;
+    if(wantLen > 8)
+        wantLen = 8;
+    usbMsgLen -= wantLen;
+ 4ba:	98 2f       	mov	r25, r24
+ 4bc:	9c 1b       	sub	r25, r28
+ 4be:	90 93 00 01 	sts	0x0100, r25	; 0x800100 <__data_start>
+    usbTxBuf[0] ^= USBPID_DATA0 ^ USBPID_DATA1; /* DATA toggling */
+ 4c2:	90 91 72 01 	lds	r25, 0x0172	; 0x800172 <usbTxBuf>
+ 4c6:	28 e8       	ldi	r18, 0x88	; 136
+ 4c8:	92 27       	eor	r25, r18
+ 4ca:	90 93 72 01 	sts	0x0172, r25	; 0x800172 <usbTxBuf>
+/* This function is similar to usbFunctionRead(), but it's also called for
+ * data handled automatically by the driver (e.g. descriptor reads).
+ */
+static uchar usbDeviceRead(uchar *data, uchar len)
+{
+    if(len > 0){    /* don't bother app with 0 sized reads */
+ 4ce:	88 23       	and	r24, r24
+ 4d0:	e1 f0       	breq	.+56     	; 0x50a <usbPoll+0xcc>
+            len = usbFunctionRead(data, len);
+        }else
+#endif
+        {
+            uchar i = len;
+            usbMsgPtr_t r = usbMsgPtr;
+ 4d2:	80 91 8c 01 	lds	r24, 0x018C	; 0x80018c <usbMsgPtr>
+ 4d6:	90 91 8d 01 	lds	r25, 0x018D	; 0x80018d <usbMsgPtr+0x1>
+            if(usbMsgFlags & USB_FLG_MSGPTR_IS_ROM){    /* ROM data */
+ 4da:	20 91 3e 01 	lds	r18, 0x013E	; 0x80013e <__data_end>
+ 4de:	26 ff       	sbrs	r18, 6
+ 4e0:	b5 c0       	rjmp	.+362    	; 0x64c <usbPoll+0x20e>
+ 4e2:	a3 e7       	ldi	r26, 0x73	; 115
+ 4e4:	b1 e0       	ldi	r27, 0x01	; 1
+            len = usbFunctionRead(data, len);
+        }else
+#endif
+        {
+            uchar i = len;
+            usbMsgPtr_t r = usbMsgPtr;
+ 4e6:	fc 01       	movw	r30, r24
+            if(usbMsgFlags & USB_FLG_MSGPTR_IS_ROM){    /* ROM data */
+ 4e8:	2c 2f       	mov	r18, r28
+                do{
+                    uchar c = USB_READ_FLASH(r);    /* assign to char size variable to enforce byte ops */
+ 4ea:	34 91       	lpm	r19, Z
+                    *data++ = c;
+ 4ec:	3d 93       	st	X+, r19
+                    r++;
+ 4ee:	31 96       	adiw	r30, 0x01	; 1
+                }while(--i);
+ 4f0:	21 50       	subi	r18, 0x01	; 1
+ 4f2:	d9 f7       	brne	.-10     	; 0x4ea <usbPoll+0xac>
+ 4f4:	2f ef       	ldi	r18, 0xFF	; 255
+ 4f6:	2c 0f       	add	r18, r28
+ 4f8:	30 e0       	ldi	r19, 0x00	; 0
+ 4fa:	2f 5f       	subi	r18, 0xFF	; 255
+ 4fc:	3f 4f       	sbci	r19, 0xFF	; 255
+ 4fe:	82 0f       	add	r24, r18
+ 500:	93 1f       	adc	r25, r19
+                do{
+                    *data++ = *((uchar *)r);
+                    r++;
+                }while(--i);
+            }
+            usbMsgPtr = r;
+ 502:	90 93 8d 01 	sts	0x018D, r25	; 0x80018d <usbMsgPtr+0x1>
+ 506:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <usbMsgPtr>
+        wantLen = 8;
+    usbMsgLen -= wantLen;
+    usbTxBuf[0] ^= USBPID_DATA0 ^ USBPID_DATA1; /* DATA toggling */
+    len = usbDeviceRead(usbTxBuf + 1, wantLen);
+    if(len <= 8){           /* valid data packet */
+        usbCrc16Append(&usbTxBuf[1], len);
+ 50a:	6c 2f       	mov	r22, r28
+ 50c:	83 e7       	ldi	r24, 0x73	; 115
+ 50e:	91 e0       	ldi	r25, 0x01	; 1
+ 510:	0e 94 bf 00 	call	0x17e	; 0x17e <usbCrc16Append>
+        len += 4;           /* length including sync byte */
+ 514:	cc 5f       	subi	r28, 0xFC	; 252
+        if(len < 12)        /* a partial package identifies end of message */
+ 516:	cc 30       	cpi	r28, 0x0C	; 12
+ 518:	19 f0       	breq	.+6      	; 0x520 <usbPoll+0xe2>
+            usbMsgLen = USB_NO_MSG;
+ 51a:	8f ef       	ldi	r24, 0xFF	; 255
+ 51c:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__data_start>
+    }else{
+        len = USBPID_STALL;   /* stall the endpoint */
+        usbMsgLen = USB_NO_MSG;
+    }
+    usbTxLen = len;
+ 520:	c0 93 01 01 	sts	0x0101, r28	; 0x800101 <usbTxLen>
+        }else
+#endif
+        {
+            uchar i = len;
+            usbMsgPtr_t r = usbMsgPtr;
+            if(usbMsgFlags & USB_FLG_MSGPTR_IS_ROM){    /* ROM data */
+ 524:	84 e1       	ldi	r24, 0x14	; 20
+        if(usbMsgLen != USB_NO_MSG){    /* transmit data pending? */
+            usbBuildTxBlock();
+        }
+    }
+    for(i = 20; i > 0; i--){
+        uchar usbLineStatus = USBIN & USBMASK;
+ 526:	99 b1       	in	r25, 0x09	; 9
+ 528:	95 70       	andi	r25, 0x05	; 5
+        if(usbLineStatus != 0)  /* SE0 has ended */
+ 52a:	31 f4       	brne	.+12     	; 0x538 <usbPoll+0xfa>
+ 52c:	81 50       	subi	r24, 0x01	; 1
+    if(usbTxLen & 0x10){    /* transmit system idle */
+        if(usbMsgLen != USB_NO_MSG){    /* transmit data pending? */
+            usbBuildTxBlock();
+        }
+    }
+    for(i = 20; i > 0; i--){
+ 52e:	d9 f7       	brne	.-10     	; 0x526 <usbPoll+0xe8>
+        uchar usbLineStatus = USBIN & USBMASK;
+        if(usbLineStatus != 0)  /* SE0 has ended */
+            goto isNotReset;
+    }
+    /* RESET condition, called multiple times during reset */
+    usbNewDeviceAddr = 0;
+ 530:	10 92 8f 01 	sts	0x018F, r1	; 0x80018f <usbNewDeviceAddr>
+    usbDeviceAddr = 0;
+ 534:	10 92 89 01 	sts	0x0189, r1	; 0x800189 <usbDeviceAddr>
+    usbResetStall();
+isNotReset:
+    usbHandleResetHook(i);
+}
+ 538:	df 91       	pop	r29
+ 53a:	cf 91       	pop	r28
+ 53c:	08 95       	ret
+ */
+static inline usbMsgLen_t usbDriverSetup(usbRequest_t *rq)
+{
+usbMsgLen_t len = 0;
+uchar   *dataPtr = usbTxBuf + 9;    /* there are 2 bytes free space at the end of the buffer */
+uchar   value = rq->wValue.bytes[0];
+ 53e:	2a 81       	ldd	r18, Y+2	; 0x02
+#if USB_CFG_IMPLEMENT_HALT
+uchar   index = rq->wIndex.bytes[0];
+#endif
+
+    dataPtr[0] = 0; /* default reply common to USBRQ_GET_STATUS and USBRQ_GET_INTERFACE */
+ 540:	10 92 7b 01 	sts	0x017B, r1	; 0x80017b <usbTxBuf+0x9>
+    SWITCH_START(rq->bRequest)
+ 544:	99 81       	ldd	r25, Y+1	; 0x01
+    SWITCH_CASE(USBRQ_GET_STATUS)           /* 0 */
+ 546:	91 11       	cpse	r25, r1
+ 548:	12 c0       	rjmp	.+36     	; 0x56e <usbPoll+0x130>
+            dataPtr[0] =  USB_CFG_IS_SELF_POWERED;
+#if USB_CFG_IMPLEMENT_HALT
+        if(recipient == USBRQ_RCPT_ENDPOINT && index == 0x81)   /* request status for endpoint 1 */
+            dataPtr[0] = usbTxLen1 == USBPID_STALL;
+#endif
+        dataPtr[1] = 0;
+ 54a:	10 92 7c 01 	sts	0x017C, r1	; 0x80017c <usbTxBuf+0xa>
+ * standard requests instead of class and custom requests.
+ */
+static inline usbMsgLen_t usbDriverSetup(usbRequest_t *rq)
+{
+usbMsgLen_t len = 0;
+uchar   *dataPtr = usbTxBuf + 9;    /* there are 2 bytes free space at the end of the buffer */
+ 54e:	2b e7       	ldi	r18, 0x7B	; 123
+ 550:	31 e0       	ldi	r19, 0x01	; 1
+#if USB_CFG_IMPLEMENT_HALT
+        if(recipient == USBRQ_RCPT_ENDPOINT && index == 0x81)   /* request status for endpoint 1 */
+            dataPtr[0] = usbTxLen1 == USBPID_STALL;
+#endif
+        dataPtr[1] = 0;
+        len = 2;
+ 552:	82 e0       	ldi	r24, 0x02	; 2
+        usbResetStall();
+#endif
+    SWITCH_DEFAULT                          /* 7=SET_DESCRIPTOR, 12=SYNC_FRAME */
+        /* Should we add an optional hook here? */
+    SWITCH_END
+    usbMsgPtr = (usbMsgPtr_t)dataPtr;
+ 554:	30 93 8d 01 	sts	0x018D, r19	; 0x80018d <usbMsgPtr+0x1>
+ 558:	20 93 8c 01 	sts	0x018C, r18	; 0x80018c <usbMsgPtr>
+            }
+            usbMsgFlags = USB_FLG_USE_USER_RW;
+        }else   /* The 'else' prevents that we limit a replyLen of USB_NO_MSG to the maximum transfer len. */
+#endif
+        if(sizeof(replyLen) < sizeof(rq->wLength.word)){ /* help compiler with optimizing */
+            if(!rq->wLength.bytes[1] && replyLen > rq->wLength.bytes[0])    /* limit length to max */
+ 55c:	9f 81       	ldd	r25, Y+7	; 0x07
+ 55e:	91 11       	cpse	r25, r1
+ 560:	9c cf       	rjmp	.-200    	; 0x49a <usbPoll+0x5c>
+ 562:	9e 81       	ldd	r25, Y+6	; 0x06
+ 564:	98 17       	cp	r25, r24
+ 566:	08 f0       	brcs	.+2      	; 0x56a <usbPoll+0x12c>
+ 568:	98 cf       	rjmp	.-208    	; 0x49a <usbPoll+0x5c>
+ 56a:	89 2f       	mov	r24, r25
+ 56c:	96 cf       	rjmp	.-212    	; 0x49a <usbPoll+0x5c>
+        if(value == 0 && index == 0x81){    /* feature 0 == HALT for endpoint == 1 */
+            usbTxLen1 = rq->bRequest == USBRQ_CLEAR_FEATURE ? USBPID_NAK : USBPID_STALL;
+            usbResetDataToggling();
+        }
+#endif
+    SWITCH_CASE(USBRQ_SET_ADDRESS)          /* 5 */
+ 56e:	95 30       	cpi	r25, 0x05	; 5
+ 570:	29 f4       	brne	.+10     	; 0x57c <usbPoll+0x13e>
+        usbNewDeviceAddr = value;
+ 572:	20 93 8f 01 	sts	0x018F, r18	; 0x80018f <usbNewDeviceAddr>
+ * standard requests instead of class and custom requests.
+ */
+static inline usbMsgLen_t usbDriverSetup(usbRequest_t *rq)
+{
+usbMsgLen_t len = 0;
+uchar   *dataPtr = usbTxBuf + 9;    /* there are 2 bytes free space at the end of the buffer */
+ 576:	2b e7       	ldi	r18, 0x7B	; 123
+ 578:	31 e0       	ldi	r19, 0x01	; 1
+ 57a:	ec cf       	rjmp	.-40     	; 0x554 <usbPoll+0x116>
+        }
+#endif
+    SWITCH_CASE(USBRQ_SET_ADDRESS)          /* 5 */
+        usbNewDeviceAddr = value;
+        USB_SET_ADDRESS_HOOK();
+    SWITCH_CASE(USBRQ_GET_DESCRIPTOR)       /* 6 */
+ 57c:	96 30       	cpi	r25, 0x06	; 6
+ 57e:	e1 f5       	brne	.+120    	; 0x5f8 <usbPoll+0x1ba>
+static inline usbMsgLen_t usbDriverDescriptor(usbRequest_t *rq)
+{
+usbMsgLen_t len = 0;
+uchar       flags = USB_FLG_MSGPTR_IS_ROM;
+
+    SWITCH_START(rq->wValue.bytes[1])
+ 580:	9b 81       	ldd	r25, Y+3	; 0x03
+    SWITCH_CASE(USBDESCR_DEVICE)    /* 1 */
+ 582:	91 30       	cpi	r25, 0x01	; 1
+ 584:	21 f4       	brne	.+8      	; 0x58e <usbPoll+0x150>
+#endif  /* USB_CFG_DESCR_PROPS_STRINGS & USB_PROP_IS_DYNAMIC */
+#if USB_CFG_DESCR_PROPS_HID_REPORT  /* only support HID descriptors if enabled */
+    SWITCH_CASE(USBDESCR_HID)       /* 0x21 */
+        GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_HID, usbDescriptorConfiguration + 18)
+    SWITCH_CASE(USBDESCR_HID_REPORT)/* 0x22 */
+        GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_HID_REPORT, usbDescriptorHidReport)
+ 586:	ce 01       	movw	r24, r28
+ 588:	0e 94 3f 03 	call	0x67e	; 0x67e <usbFunctionDescriptor>
+ 58c:	33 c0       	rjmp	.+102    	; 0x5f4 <usbPoll+0x1b6>
+uchar       flags = USB_FLG_MSGPTR_IS_ROM;
+
+    SWITCH_START(rq->wValue.bytes[1])
+    SWITCH_CASE(USBDESCR_DEVICE)    /* 1 */
+        GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_DEVICE, usbDescriptorDevice)
+    SWITCH_CASE(USBDESCR_CONFIG)    /* 2 */
+ 58e:	92 30       	cpi	r25, 0x02	; 2
+ 590:	39 f4       	brne	.+14     	; 0x5a0 <usbPoll+0x162>
+        GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_CONFIGURATION, usbDescriptorConfiguration)
+ 592:	ce 01       	movw	r24, r28
+ 594:	0e 94 3f 03 	call	0x67e	; 0x67e <usbFunctionDescriptor>
+ 598:	90 e0       	ldi	r25, 0x00	; 0
+    SWITCH_DEFAULT
+        if(USB_CFG_DESCR_PROPS_UNKNOWN & USB_PROP_IS_DYNAMIC){
+            len = usbFunctionDescriptor(rq);
+        }
+    SWITCH_END
+    usbMsgFlags = flags;
+ 59a:	90 93 3e 01 	sts	0x013E, r25	; 0x80013e <__data_end>
+ 59e:	74 cf       	rjmp	.-280    	; 0x488 <usbPoll+0x4a>
+    SWITCH_START(rq->wValue.bytes[1])
+    SWITCH_CASE(USBDESCR_DEVICE)    /* 1 */
+        GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_DEVICE, usbDescriptorDevice)
+    SWITCH_CASE(USBDESCR_CONFIG)    /* 2 */
+        GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_CONFIGURATION, usbDescriptorConfiguration)
+    SWITCH_CASE(USBDESCR_STRING)    /* 3 */
+ 5a0:	93 30       	cpi	r25, 0x03	; 3
+ 5a2:	d9 f4       	brne	.+54     	; 0x5da <usbPoll+0x19c>
+        if(USB_CFG_DESCR_PROPS_STRINGS & USB_PROP_IS_RAM)
+            flags = 0;
+        len = usbFunctionDescriptor(rq);
+#else   /* USB_CFG_DESCR_PROPS_STRINGS & USB_PROP_IS_DYNAMIC */
+        SWITCH_START(rq->wValue.bytes[0])
+        SWITCH_CASE(0)
+ 5a4:	21 11       	cpse	r18, r1
+ 5a6:	09 c0       	rjmp	.+18     	; 0x5ba <usbPoll+0x17c>
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_0, usbDescriptorString0)
+ 5a8:	84 eb       	ldi	r24, 0xB4	; 180
+ 5aa:	90 e0       	ldi	r25, 0x00	; 0
+ 5ac:	90 93 8d 01 	sts	0x018D, r25	; 0x80018d <usbMsgPtr+0x1>
+ 5b0:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <usbMsgPtr>
+ * internally for all types of descriptors.
+ */
+static inline usbMsgLen_t usbDriverDescriptor(usbRequest_t *rq)
+{
+usbMsgLen_t len = 0;
+uchar       flags = USB_FLG_MSGPTR_IS_ROM;
+ 5b4:	90 e4       	ldi	r25, 0x40	; 64
+            flags = 0;
+        len = usbFunctionDescriptor(rq);
+#else   /* USB_CFG_DESCR_PROPS_STRINGS & USB_PROP_IS_DYNAMIC */
+        SWITCH_START(rq->wValue.bytes[0])
+        SWITCH_CASE(0)
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_0, usbDescriptorString0)
+ 5b6:	84 e0       	ldi	r24, 0x04	; 4
+ 5b8:	f0 cf       	rjmp	.-32     	; 0x59a <usbPoll+0x15c>
+        SWITCH_CASE(1)
+ 5ba:	21 30       	cpi	r18, 0x01	; 1
+ 5bc:	49 f4       	brne	.+18     	; 0x5d0 <usbPoll+0x192>
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_VENDOR, usbDescriptorStringVendor)
+ 5be:	8e e8       	ldi	r24, 0x8E	; 142
+ 5c0:	90 e0       	ldi	r25, 0x00	; 0
+        SWITCH_CASE(2)
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_PRODUCT, usbDescriptorStringDevice)
+ 5c2:	90 93 8d 01 	sts	0x018D, r25	; 0x80018d <usbMsgPtr+0x1>
+ 5c6:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <usbMsgPtr>
+ * internally for all types of descriptors.
+ */
+static inline usbMsgLen_t usbDriverDescriptor(usbRequest_t *rq)
+{
+usbMsgLen_t len = 0;
+uchar       flags = USB_FLG_MSGPTR_IS_ROM;
+ 5ca:	90 e4       	ldi	r25, 0x40	; 64
+        SWITCH_CASE(0)
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_0, usbDescriptorString0)
+        SWITCH_CASE(1)
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_VENDOR, usbDescriptorStringVendor)
+        SWITCH_CASE(2)
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_PRODUCT, usbDescriptorStringDevice)
+ 5cc:	86 e2       	ldi	r24, 0x26	; 38
+ 5ce:	e5 cf       	rjmp	.-54     	; 0x59a <usbPoll+0x15c>
+        SWITCH_START(rq->wValue.bytes[0])
+        SWITCH_CASE(0)
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_0, usbDescriptorString0)
+        SWITCH_CASE(1)
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_VENDOR, usbDescriptorStringVendor)
+        SWITCH_CASE(2)
+ 5d0:	22 30       	cpi	r18, 0x02	; 2
+ 5d2:	81 f4       	brne	.+32     	; 0x5f4 <usbPoll+0x1b6>
+            GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_STRING_PRODUCT, usbDescriptorStringDevice)
+ 5d4:	88 e6       	ldi	r24, 0x68	; 104
+ 5d6:	90 e0       	ldi	r25, 0x00	; 0
+ 5d8:	f4 cf       	rjmp	.-24     	; 0x5c2 <usbPoll+0x184>
+                len = usbFunctionDescriptor(rq);
+            }
+        SWITCH_END
+#endif  /* USB_CFG_DESCR_PROPS_STRINGS & USB_PROP_IS_DYNAMIC */
+#if USB_CFG_DESCR_PROPS_HID_REPORT  /* only support HID descriptors if enabled */
+    SWITCH_CASE(USBDESCR_HID)       /* 0x21 */
+ 5da:	91 32       	cpi	r25, 0x21	; 33
+ 5dc:	49 f4       	brne	.+18     	; 0x5f0 <usbPoll+0x1b2>
+        GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_HID, usbDescriptorConfiguration + 18)
+ 5de:	87 e6       	ldi	r24, 0x67	; 103
+ 5e0:	91 e0       	ldi	r25, 0x01	; 1
+ 5e2:	90 93 8d 01 	sts	0x018D, r25	; 0x80018d <usbMsgPtr+0x1>
+ 5e6:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <usbMsgPtr>
+ * internally for all types of descriptors.
+ */
+static inline usbMsgLen_t usbDriverDescriptor(usbRequest_t *rq)
+{
+usbMsgLen_t len = 0;
+uchar       flags = USB_FLG_MSGPTR_IS_ROM;
+ 5ea:	90 e4       	ldi	r25, 0x40	; 64
+            }
+        SWITCH_END
+#endif  /* USB_CFG_DESCR_PROPS_STRINGS & USB_PROP_IS_DYNAMIC */
+#if USB_CFG_DESCR_PROPS_HID_REPORT  /* only support HID descriptors if enabled */
+    SWITCH_CASE(USBDESCR_HID)       /* 0x21 */
+        GET_DESCRIPTOR(USB_CFG_DESCR_PROPS_HID, usbDescriptorConfiguration + 18)
+ 5ec:	89 e0       	ldi	r24, 0x09	; 9
+ 5ee:	d5 cf       	rjmp	.-86     	; 0x59a <usbPoll+0x15c>
+    SWITCH_CASE(USBDESCR_HID_REPORT)/* 0x22 */
+ 5f0:	92 32       	cpi	r25, 0x22	; 34
+ 5f2:	49 f2       	breq	.-110    	; 0x586 <usbPoll+0x148>
+ * internally for all types of descriptors.
+ */
+static inline usbMsgLen_t usbDriverDescriptor(usbRequest_t *rq)
+{
+usbMsgLen_t len = 0;
+uchar       flags = USB_FLG_MSGPTR_IS_ROM;
+ 5f4:	90 e4       	ldi	r25, 0x40	; 64
+ 5f6:	d1 cf       	rjmp	.-94     	; 0x59a <usbPoll+0x15c>
+        usbNewDeviceAddr = value;
+        USB_SET_ADDRESS_HOOK();
+    SWITCH_CASE(USBRQ_GET_DESCRIPTOR)       /* 6 */
+        len = usbDriverDescriptor(rq);
+        goto skipMsgPtrAssignment;
+    SWITCH_CASE(USBRQ_GET_CONFIGURATION)    /* 8 */
+ 5f8:	98 30       	cpi	r25, 0x08	; 8
+ 5fa:	71 f0       	breq	.+28     	; 0x618 <usbPoll+0x1da>
+        dataPtr = &usbConfiguration;  /* send current configuration value */
+        len = 1;
+    SWITCH_CASE(USBRQ_SET_CONFIGURATION)    /* 9 */
+ 5fc:	99 30       	cpi	r25, 0x09	; 9
+ 5fe:	19 f4       	brne	.+6      	; 0x606 <usbPoll+0x1c8>
+        usbConfiguration = value;
+ 600:	20 93 91 01 	sts	0x0191, r18	; 0x800191 <usbConfiguration>
+ 604:	b8 cf       	rjmp	.-144    	; 0x576 <usbPoll+0x138>
+        usbResetStall();
+    SWITCH_CASE(USBRQ_GET_INTERFACE)        /* 10 */
+ 606:	9a 30       	cpi	r25, 0x0A	; 10
+ 608:	59 f0       	breq	.+22     	; 0x620 <usbPoll+0x1e2>
+        len = 1;
+#if USB_CFG_HAVE_INTRIN_ENDPOINT && !USB_CFG_SUPPRESS_INTR_CODE
+    SWITCH_CASE(USBRQ_SET_INTERFACE)        /* 11 */
+ 60a:	9b 30       	cpi	r25, 0x0B	; 11
+ 60c:	09 f0       	breq	.+2      	; 0x610 <usbPoll+0x1d2>
+ 60e:	b3 cf       	rjmp	.-154    	; 0x576 <usbPoll+0x138>
+/* ------------------------------------------------------------------------- */
+
+static inline void  usbResetDataToggling(void)
+{
+#if USB_CFG_HAVE_INTRIN_ENDPOINT && !USB_CFG_SUPPRESS_INTR_CODE
+    USB_SET_DATATOKEN1(USB_INITIAL_DATATOKEN);  /* reset data toggling for interrupt endpoint */
+ 610:	9b e4       	ldi	r25, 0x4B	; 75
+ 612:	90 93 7e 01 	sts	0x017E, r25	; 0x80017e <usbTxStatus1+0x1>
+ 616:	af cf       	rjmp	.-162    	; 0x576 <usbPoll+0x138>
+        USB_SET_ADDRESS_HOOK();
+    SWITCH_CASE(USBRQ_GET_DESCRIPTOR)       /* 6 */
+        len = usbDriverDescriptor(rq);
+        goto skipMsgPtrAssignment;
+    SWITCH_CASE(USBRQ_GET_CONFIGURATION)    /* 8 */
+        dataPtr = &usbConfiguration;  /* send current configuration value */
+ 618:	21 e9       	ldi	r18, 0x91	; 145
+ 61a:	31 e0       	ldi	r19, 0x01	; 1
+        len = 1;
+    SWITCH_CASE(USBRQ_SET_CONFIGURATION)    /* 9 */
+        usbConfiguration = value;
+        usbResetStall();
+    SWITCH_CASE(USBRQ_GET_INTERFACE)        /* 10 */
+        len = 1;
+ 61c:	81 e0       	ldi	r24, 0x01	; 1
+ 61e:	9a cf       	rjmp	.-204    	; 0x554 <usbPoll+0x116>
+ * standard requests instead of class and custom requests.
+ */
+static inline usbMsgLen_t usbDriverSetup(usbRequest_t *rq)
+{
+usbMsgLen_t len = 0;
+uchar   *dataPtr = usbTxBuf + 9;    /* there are 2 bytes free space at the end of the buffer */
+ 620:	2b e7       	ldi	r18, 0x7B	; 123
+ 622:	31 e0       	ldi	r19, 0x01	; 1
+ 624:	fb cf       	rjmp	.-10     	; 0x61c <usbPoll+0x1de>
+                replyLen = rq->wLength.word;
+        }
+        usbMsgLen = replyLen;
+    }else{  /* usbRxToken must be USBPID_OUT, which means data phase of setup (control-out) */
+#if USB_CFG_IMPLEMENT_FN_WRITE
+        if(usbMsgFlags & USB_FLG_USE_USER_RW){
+ 626:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <__data_end>
+ 62a:	87 ff       	sbrs	r24, 7
+ 62c:	38 cf       	rjmp	.-400    	; 0x49e <usbPoll+0x60>
+            uchar rval = usbFunctionWrite(data, len);
+ 62e:	ce 01       	movw	r24, r28
+ 630:	0e 94 bf 03 	call	0x77e	; 0x77e <usbFunctionWrite>
+            if(rval == 0xff){   /* an error occurred */
+ 634:	8f 3f       	cpi	r24, 0xFF	; 255
+ 636:	21 f4       	brne	.+8      	; 0x640 <usbPoll+0x202>
+                usbTxLen = USBPID_STALL;
+ 638:	8e e1       	ldi	r24, 0x1E	; 30
+ 63a:	80 93 01 01 	sts	0x0101, r24	; 0x800101 <usbTxLen>
+ 63e:	2f cf       	rjmp	.-418    	; 0x49e <usbPoll+0x60>
+            }else if(rval != 0){    /* This was the final package */
+ 640:	88 23       	and	r24, r24
+ 642:	09 f4       	brne	.+2      	; 0x646 <usbPoll+0x208>
+ 644:	2c cf       	rjmp	.-424    	; 0x49e <usbPoll+0x60>
+                usbMsgLen = 0;  /* answer with a zero-sized data packet */
+ 646:	10 92 00 01 	sts	0x0100, r1	; 0x800100 <__data_start>
+ 64a:	29 cf       	rjmp	.-430    	; 0x49e <usbPoll+0x60>
+ 64c:	dc 01       	movw	r26, r24
+ 64e:	e3 e7       	ldi	r30, 0x73	; 115
+ 650:	f1 e0       	ldi	r31, 0x01	; 1
+        }else
+#endif
+        {
+            uchar i = len;
+            usbMsgPtr_t r = usbMsgPtr;
+            if(usbMsgFlags & USB_FLG_MSGPTR_IS_ROM){    /* ROM data */
+ 652:	2c 2f       	mov	r18, r28
+                    *data++ = c;
+                    r++;
+                }while(--i);
+            }else{  /* RAM data */
+                do{
+                    *data++ = *((uchar *)r);
+ 654:	3d 91       	ld	r19, X+
+ 656:	31 93       	st	Z+, r19
+                    r++;
+                }while(--i);
+ 658:	21 50       	subi	r18, 0x01	; 1
+ 65a:	e1 f7       	brne	.-8      	; 0x654 <usbPoll+0x216>
+ 65c:	4b cf       	rjmp	.-362    	; 0x4f4 <usbPoll+0xb6>
+
+0000065e <usbInit>:
+/* ------------------------------------------------------------------------- */
+
+USB_PUBLIC void usbInit(void)
+{
+#if USB_INTR_CFG_SET != 0
+    USB_INTR_CFG |= USB_INTR_CFG_SET;
+ 65e:	e9 e6       	ldi	r30, 0x69	; 105
+ 660:	f0 e0       	ldi	r31, 0x00	; 0
+ 662:	80 81       	ld	r24, Z
+ 664:	82 60       	ori	r24, 0x02	; 2
+ 666:	80 83       	st	Z, r24
+#endif
+#if USB_INTR_CFG_CLR != 0
+    USB_INTR_CFG &= ~(USB_INTR_CFG_CLR);
+#endif
+    USB_INTR_ENABLE |= (1 << USB_INTR_ENABLE_BIT);
+ 668:	e8 9a       	sbi	0x1d, 0	; 29
+/* ------------------------------------------------------------------------- */
+
+static inline void  usbResetDataToggling(void)
+{
+#if USB_CFG_HAVE_INTRIN_ENDPOINT && !USB_CFG_SUPPRESS_INTR_CODE
+    USB_SET_DATATOKEN1(USB_INITIAL_DATATOKEN);  /* reset data toggling for interrupt endpoint */
+ 66a:	ed e7       	ldi	r30, 0x7D	; 125
+ 66c:	f1 e0       	ldi	r31, 0x01	; 1
+ 66e:	8b e4       	ldi	r24, 0x4B	; 75
+ 670:	81 83       	std	Z+1, r24	; 0x01
+    USB_INTR_CFG &= ~(USB_INTR_CFG_CLR);
+#endif
+    USB_INTR_ENABLE |= (1 << USB_INTR_ENABLE_BIT);
+    usbResetDataToggling();
+#if USB_CFG_HAVE_INTRIN_ENDPOINT && !USB_CFG_SUPPRESS_INTR_CODE
+    usbTxLen1 = USBPID_NAK;
+ 672:	8a e5       	ldi	r24, 0x5A	; 90
+ 674:	80 83       	st	Z, r24
+#if USB_CFG_HAVE_INTRIN_ENDPOINT3
+    usbTxLen3 = USBPID_NAK;
+#endif
+#endif
+}
+ 676:	08 95       	ret
+
+00000678 <getUsbDescrDevice_size>:
+    0,          /* serial number string index */
+#endif
+    1,          /* number of configurations */
+};
+
+int getUsbDescrDevice_size(void) { return sizeof(usbDescrDevice); }
+ 678:	82 e1       	ldi	r24, 0x12	; 18
+ 67a:	90 e0       	ldi	r25, 0x00	; 0
+ 67c:	08 95       	ret
+
+0000067e <usbFunctionDescriptor>:
+/* ------------------------------------------------------------------------- */
+
+static uchar    idleRates[MAX_REPORTS];           /* in 4 ms units */
+
+uchar	usbFunctionDescriptor(struct usbRequest *rq)
+{
+ 67e:	fc 01       	movw	r30, r24
+ 680:	80 81       	ld	r24, Z
+ 682:	80 76       	andi	r24, 0x60	; 96
+	if ((rq->bmRequestType & USBRQ_TYPE_MASK) != USBRQ_TYPE_STANDARD)
+ 684:	41 f5       	brne	.+80     	; 0x6d6 <usbFunctionDescriptor+0x58>
+		return 0;
+
+	if (rq->bRequest == USBRQ_GET_DESCRIPTOR)
+ 686:	91 81       	ldd	r25, Z+1	; 0x01
+ 688:	96 30       	cpi	r25, 0x06	; 6
+ 68a:	31 f5       	brne	.+76     	; 0x6d8 <usbFunctionDescriptor+0x5a>
+	{
+		// USB spec 9.4.3, high byte is descriptor type
+		switch (rq->wValue.bytes[1])
+ 68c:	93 81       	ldd	r25, Z+3	; 0x03
+ 68e:	92 30       	cpi	r25, 0x02	; 2
+ 690:	d1 f0       	breq	.+52     	; 0x6c6 <usbFunctionDescriptor+0x48>
+ 692:	92 32       	cpi	r25, 0x22	; 34
+ 694:	69 f0       	breq	.+26     	; 0x6b0 <usbFunctionDescriptor+0x32>
+ 696:	91 30       	cpi	r25, 0x01	; 1
+ 698:	f9 f4       	brne	.+62     	; 0x6d8 <usbFunctionDescriptor+0x5a>
+		{
+			case USBDESCR_DEVICE:
+				usbMsgPtr = rt_usbDeviceDescriptor;		
+ 69a:	80 91 57 01 	lds	r24, 0x0157	; 0x800157 <rt_usbDeviceDescriptor>
+ 69e:	90 91 58 01 	lds	r25, 0x0158	; 0x800158 <rt_usbDeviceDescriptor+0x1>
+ 6a2:	90 93 8d 01 	sts	0x018D, r25	; 0x80018d <usbMsgPtr+0x1>
+ 6a6:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <usbMsgPtr>
+				return rt_usbDeviceDescriptorSize;
+ 6aa:	80 91 56 01 	lds	r24, 0x0156	; 0x800156 <rt_usbDeviceDescriptorSize>
+ 6ae:	08 95       	ret
+			case USBDESCR_HID_REPORT:
+				usbMsgPtr = rt_usbHidReportDescriptor;
+ 6b0:	80 91 5a 01 	lds	r24, 0x015A	; 0x80015a <rt_usbHidReportDescriptor>
+ 6b4:	90 91 5b 01 	lds	r25, 0x015B	; 0x80015b <rt_usbHidReportDescriptor+0x1>
+ 6b8:	90 93 8d 01 	sts	0x018D, r25	; 0x80018d <usbMsgPtr+0x1>
+ 6bc:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <usbMsgPtr>
+				return rt_usbHidReportDescriptorSize;
+ 6c0:	80 91 59 01 	lds	r24, 0x0159	; 0x800159 <rt_usbHidReportDescriptorSize>
+ 6c4:	08 95       	ret
+			case USBDESCR_CONFIG:
+				usbMsgPtr = my_usbDescriptorConfiguration;
+ 6c6:	82 e0       	ldi	r24, 0x02	; 2
+ 6c8:	91 e0       	ldi	r25, 0x01	; 1
+ 6ca:	90 93 8d 01 	sts	0x018D, r25	; 0x80018d <usbMsgPtr+0x1>
+ 6ce:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <usbMsgPtr>
+				return sizeof(my_usbDescriptorConfiguration);
+ 6d2:	82 e2       	ldi	r24, 0x22	; 34
+ 6d4:	08 95       	ret
+static uchar    idleRates[MAX_REPORTS];           /* in 4 ms units */
+
+uchar	usbFunctionDescriptor(struct usbRequest *rq)
+{
+	if ((rq->bmRequestType & USBRQ_TYPE_MASK) != USBRQ_TYPE_STANDARD)
+		return 0;
+ 6d6:	80 e0       	ldi	r24, 0x00	; 0
+				return sizeof(my_usbDescriptorConfiguration);
+		}
+	}
+
+	return 0;
+}
+ 6d8:	08 95       	ret
+
+000006da <usbFunctionSetup>:
+
+static uchar setupBuffer[sizeof(reportBuffer)];
+
+uchar	usbFunctionSetup(uchar data[8])
+{
+ 6da:	dc 01       	movw	r26, r24
+	usbRequest_t    *rq = (void *)data;
+	int i;
+
+	usbMsgPtr = setupBuffer;
+ 6dc:	8f e3       	ldi	r24, 0x3F	; 63
+ 6de:	91 e0       	ldi	r25, 0x01	; 1
+ 6e0:	90 93 8d 01 	sts	0x018D, r25	; 0x80018d <usbMsgPtr+0x1>
+ 6e4:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <usbMsgPtr>
+	
+	if((rq->bmRequestType & USBRQ_TYPE_MASK) == USBRQ_TYPE_CLASS){    /* class request type */
+ 6e8:	8c 91       	ld	r24, X
+ 6ea:	80 76       	andi	r24, 0x60	; 96
+ 6ec:	80 32       	cpi	r24, 0x20	; 32
+ 6ee:	11 f0       	breq	.+4      	; 0x6f4 <usbFunctionSetup+0x1a>
+					}
+				}
+				break;
+		}
+	}
+	return 0;
+ 6f0:	80 e0       	ldi	r24, 0x00	; 0
+ 6f2:	08 95       	ret
+	int i;
+
+	usbMsgPtr = setupBuffer;
+	
+	if((rq->bmRequestType & USBRQ_TYPE_MASK) == USBRQ_TYPE_CLASS){    /* class request type */
+		switch (rq->bRequest)
+ 6f4:	11 96       	adiw	r26, 0x01	; 1
+ 6f6:	8c 91       	ld	r24, X
+ 6f8:	11 97       	sbiw	r26, 0x01	; 1
+ 6fa:	82 30       	cpi	r24, 0x02	; 2
+ 6fc:	19 f1       	breq	.+70     	; 0x744 <usbFunctionSetup+0x6a>
+ 6fe:	70 f4       	brcc	.+28     	; 0x71c <usbFunctionSetup+0x42>
+ 700:	81 30       	cpi	r24, 0x01	; 1
+ 702:	b1 f7       	brne	.-20     	; 0x6f0 <usbFunctionSetup+0x16>
+		{
+			case USBRQ_HID_GET_REPORT:
+				/* wValue: ReportType (highbyte), ReportID (lowbyte) */
+				return curGamepad->buildReport(setupBuffer, rq->wValue.bytes[0]);
+ 704:	e0 91 53 01 	lds	r30, 0x0153	; 0x800153 <curGamepad>
+ 708:	f0 91 54 01 	lds	r31, 0x0154	; 0x800154 <curGamepad+0x1>
+ 70c:	00 88       	ldd	r0, Z+16	; 0x10
+ 70e:	f1 89       	ldd	r31, Z+17	; 0x11
+ 710:	e0 2d       	mov	r30, r0
+ 712:	12 96       	adiw	r26, 0x02	; 2
+ 714:	6c 91       	ld	r22, X
+ 716:	8f e3       	ldi	r24, 0x3F	; 63
+ 718:	91 e0       	ldi	r25, 0x01	; 1
+ 71a:	09 94       	ijmp
+	int i;
+
+	usbMsgPtr = setupBuffer;
+	
+	if((rq->bmRequestType & USBRQ_TYPE_MASK) == USBRQ_TYPE_CLASS){    /* class request type */
+		switch (rq->bRequest)
+ 71c:	89 30       	cpi	r24, 0x09	; 9
+ 71e:	69 f1       	breq	.+90     	; 0x77a <usbFunctionSetup+0xa0>
+ 720:	8a 30       	cpi	r24, 0x0A	; 10
+ 722:	31 f7       	brne	.-52     	; 0x6f0 <usbFunctionSetup+0x16>
+					return 1;
+				}
+				break;
+
+			case USBRQ_HID_SET_IDLE:
+				if (rq->wValue.bytes[0]==0) {
+ 724:	12 96       	adiw	r26, 0x02	; 2
+ 726:	ec 91       	ld	r30, X
+ 728:	12 97       	sbiw	r26, 0x02	; 2
+ 72a:	e1 11       	cpse	r30, r1
+ 72c:	1b c0       	rjmp	.+54     	; 0x764 <usbFunctionSetup+0x8a>
+ 72e:	e5 e4       	ldi	r30, 0x45	; 69
+ 730:	f1 e0       	ldi	r31, 0x01	; 1
+					for (i=0; i<MAX_REPORTS; i++)
+						idleRates[i] = rq->wValue.bytes[1];
+ 732:	13 96       	adiw	r26, 0x03	; 3
+ 734:	8c 91       	ld	r24, X
+ 736:	13 97       	sbiw	r26, 0x03	; 3
+ 738:	81 93       	st	Z+, r24
+				}
+				break;
+
+			case USBRQ_HID_SET_IDLE:
+				if (rq->wValue.bytes[0]==0) {
+					for (i=0; i<MAX_REPORTS; i++)
+ 73a:	81 e0       	ldi	r24, 0x01	; 1
+ 73c:	ed 34       	cpi	r30, 0x4D	; 77
+ 73e:	f8 07       	cpc	r31, r24
+ 740:	c1 f7       	brne	.-16     	; 0x732 <usbFunctionSetup+0x58>
+ 742:	d6 cf       	rjmp	.-84     	; 0x6f0 <usbFunctionSetup+0x16>
+
+			case USBRQ_HID_SET_REPORT:
+				return USB_NO_MSG;  /* use usbFunctionWrite() to receive data from host */
+
+			case USBRQ_HID_GET_IDLE:
+				if (rq->wValue.bytes[0] > 0 && rq->wValue.bytes[0] <= MAX_REPORTS) {
+ 744:	12 96       	adiw	r26, 0x02	; 2
+ 746:	8c 91       	ld	r24, X
+ 748:	9f ef       	ldi	r25, 0xFF	; 255
+ 74a:	98 0f       	add	r25, r24
+ 74c:	98 30       	cpi	r25, 0x08	; 8
+ 74e:	80 f6       	brcc	.-96     	; 0x6f0 <usbFunctionSetup+0x16>
+					usbMsgPtr = idleRates + (rq->wValue.bytes[0] - 1);
+ 750:	81 50       	subi	r24, 0x01	; 1
+ 752:	99 0b       	sbc	r25, r25
+ 754:	8b 5b       	subi	r24, 0xBB	; 187
+ 756:	9e 4f       	sbci	r25, 0xFE	; 254
+ 758:	90 93 8d 01 	sts	0x018D, r25	; 0x80018d <usbMsgPtr+0x1>
+ 75c:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <usbMsgPtr>
+					return 1;
+ 760:	81 e0       	ldi	r24, 0x01	; 1
+ 762:	08 95       	ret
+				if (rq->wValue.bytes[0]==0) {
+					for (i=0; i<MAX_REPORTS; i++)
+						idleRates[i] = rq->wValue.bytes[1];
+				}
+				else {
+					if (rq->wValue.bytes[0] > 0 && rq->wValue.bytes[0] <= MAX_REPORTS) {
+ 764:	8f ef       	ldi	r24, 0xFF	; 255
+ 766:	8e 0f       	add	r24, r30
+ 768:	88 30       	cpi	r24, 0x08	; 8
+ 76a:	10 f6       	brcc	.-124    	; 0x6f0 <usbFunctionSetup+0x16>
+						idleRates[rq->wValue.bytes[0]-1] = rq->wValue.bytes[1];
+ 76c:	13 96       	adiw	r26, 0x03	; 3
+ 76e:	8c 91       	ld	r24, X
+ 770:	f0 e0       	ldi	r31, 0x00	; 0
+ 772:	ec 5b       	subi	r30, 0xBC	; 188
+ 774:	fe 4f       	sbci	r31, 0xFE	; 254
+ 776:	80 83       	st	Z, r24
+ 778:	bb cf       	rjmp	.-138    	; 0x6f0 <usbFunctionSetup+0x16>
+			case USBRQ_HID_GET_REPORT:
+				/* wValue: ReportType (highbyte), ReportID (lowbyte) */
+				return curGamepad->buildReport(setupBuffer, rq->wValue.bytes[0]);
+
+			case USBRQ_HID_SET_REPORT:
+				return USB_NO_MSG;  /* use usbFunctionWrite() to receive data from host */
+ 77a:	8f ef       	ldi	r24, 0xFF	; 255
+				}
+				break;
+		}
+	}
+	return 0;
+}
+ 77c:	08 95       	ret
+
+0000077e <usbFunctionWrite>:
+/* usbFunctionWrite() is called when the host sends a chunk of data to the
+ * device. For more information see the documentation in usbdrv/usbdrv.h.
+ */
+uchar   usbFunctionWrite(uchar *data, uchar len)
+{
+	if(data[0]==0x5A)
+ 77e:	fc 01       	movw	r30, r24
+ 780:	80 81       	ld	r24, Z
+ 782:	8a 35       	cpi	r24, 0x5A	; 90
+ 784:	19 f4       	brne	.+6      	; 0x78c <usbFunctionWrite+0xe>
+		jumptobootloader=1;
+ 786:	81 e0       	ldi	r24, 0x01	; 1
+ 788:	80 93 a8 01 	sts	0x01A8, r24	; 0x8001a8 <jumptobootloader>
+    return len;
+}
+ 78c:	86 2f       	mov	r24, r22
+ 78e:	08 95       	ret
+
+00000790 <main>:
+
+__attribute__ ((OS_main)) int main(void)
+{
+ 790:	cd b7       	in	r28, 0x3d	; 61
+ 792:	de b7       	in	r29, 0x3e	; 62
+ 794:	28 97       	sbiw	r28, 0x08	; 8
+ 796:	de bf       	out	0x3e, r29	; 62
+ 798:	cd bf       	out	0x3d, r28	; 61
+	uchar must_report = 0;
+	uchar idleCounters[MAX_REPORTS];
+	int i;
+
+	jumptobootloader=0;
+ 79a:	10 92 a8 01 	sts	0x01A8, r1	; 0x8001a8 <jumptobootloader>
+
+	memset(idleCounters, 0, MAX_REPORTS);
+ 79e:	88 e0       	ldi	r24, 0x08	; 8
+ 7a0:	9e 01       	movw	r18, r28
+ 7a2:	2f 5f       	subi	r18, 0xFF	; 255
+ 7a4:	3f 4f       	sbci	r19, 0xFF	; 255
+ 7a6:	59 01       	movw	r10, r18
+ 7a8:	d9 01       	movw	r26, r18
+ 7aa:	e8 2f       	mov	r30, r24
+ 7ac:	1d 92       	st	X+, r1
+ 7ae:	ea 95       	dec	r30
+ 7b0:	e9 f7       	brne	.-6      	; 0x7ac <main+0x1c>
+	memset(idleRates, 0, MAX_REPORTS); // infinity
+ 7b2:	e5 e4       	ldi	r30, 0x45	; 69
+ 7b4:	f1 e0       	ldi	r31, 0x01	; 1
+ 7b6:	df 01       	movw	r26, r30
+ 7b8:	1d 92       	st	X+, r1
+ 7ba:	8a 95       	dec	r24
+ 7bc:	e9 f7       	brne	.-6      	; 0x7b8 <main+0x28>
+
+	curGamepad = atariPaddlesGetGamepad();
+ 7be:	0e 94 79 06 	call	0xcf2	; 0xcf2 <atariPaddlesGetGamepad>
+ 7c2:	fc 01       	movw	r30, r24
+ 7c4:	90 93 54 01 	sts	0x0154, r25	; 0x800154 <curGamepad+0x1>
+ 7c8:	80 93 53 01 	sts	0x0153, r24	; 0x800153 <curGamepad>
+
+	// configure report descriptor according to
+	// the current gamepad
+	rt_usbHidReportDescriptor = curGamepad->reportDescriptor;
+ 7cc:	84 81       	ldd	r24, Z+4	; 0x04
+ 7ce:	95 81       	ldd	r25, Z+5	; 0x05
+ 7d0:	90 93 5b 01 	sts	0x015B, r25	; 0x80015b <rt_usbHidReportDescriptor+0x1>
+ 7d4:	80 93 5a 01 	sts	0x015A, r24	; 0x80015a <rt_usbHidReportDescriptor>
+	rt_usbHidReportDescriptorSize = curGamepad->reportDescriptorSize;
+ 7d8:	82 81       	ldd	r24, Z+2	; 0x02
+ 7da:	80 93 59 01 	sts	0x0159, r24	; 0x800159 <rt_usbHidReportDescriptorSize>
+
+	if (curGamepad->deviceDescriptor != 0)
+ 7de:	80 85       	ldd	r24, Z+8	; 0x08
+ 7e0:	91 85       	ldd	r25, Z+9	; 0x09
+ 7e2:	00 97       	sbiw	r24, 0x00	; 0
+ 7e4:	09 f4       	brne	.+2      	; 0x7e8 <main+0x58>
+ 7e6:	6b c0       	rjmp	.+214    	; 0x8be <main+0x12e>
+	{
+		rt_usbDeviceDescriptor = (void*)curGamepad->deviceDescriptor;
+ 7e8:	90 93 58 01 	sts	0x0158, r25	; 0x800158 <rt_usbDeviceDescriptor+0x1>
+ 7ec:	80 93 57 01 	sts	0x0157, r24	; 0x800157 <rt_usbDeviceDescriptor>
+		rt_usbDeviceDescriptorSize = curGamepad->deviceDescriptorSize;
+ 7f0:	86 81       	ldd	r24, Z+6	; 0x06
+	else
+	{
+		// use descriptor from devdesc.c
+		//
+		rt_usbDeviceDescriptor = (void*)usbDescrDevice;
+		rt_usbDeviceDescriptorSize = getUsbDescrDevice_size();
+ 7f2:	80 93 56 01 	sts	0x0156, r24	; 0x800156 <rt_usbDeviceDescriptorSize>
+	}
+
+	// patch the config descriptor with the HID report descriptor size
+	my_usbDescriptorConfiguration[25] = rt_usbHidReportDescriptorSize;
+ 7f6:	80 91 59 01 	lds	r24, 0x0159	; 0x800159 <rt_usbHidReportDescriptorSize>
+ 7fa:	80 93 1b 01 	sts	0x011B, r24	; 0x80011b <my_usbDescriptorConfiguration+0x19>
+				: "r0"
+		);
+	}
+	else
+	{
+		__asm__ __volatile__ (
+ 7fe:	88 e1       	ldi	r24, 0x18	; 24
+ 800:	9f e0       	ldi	r25, 0x0F	; 15
+ 802:	0f b6       	in	r0, 0x3f	; 63
+ 804:	f8 94       	cli
+ 806:	a8 95       	wdr
+ 808:	80 93 60 00 	sts	0x0060, r24	; 0x800060 <__DATA_REGION_ORIGIN__>
+ 80c:	0f be       	out	0x3f, r0	; 63
+ 80e:	90 93 60 00 	sts	0x0060, r25	; 0x800060 <__DATA_REGION_ORIGIN__>
+	 * PIN7 = PB5 = VCC  (O,1)
+	 * PIN8 = PD7 = GND  (O,0)
+	 * PIN9 = PC0 = POT0 (I,0) PC2 = (I,0)
+	 */
+	
+	DDRB &= ~((1<<PB2)|(1<<PB3));
+ 812:	84 b1       	in	r24, 0x04	; 4
+ 814:	83 7f       	andi	r24, 0xF3	; 243
+ 816:	84 b9       	out	0x04, r24	; 4
+	DDRB |= (1<<PB5);
+ 818:	25 9a       	sbi	0x04, 5	; 4
+	PORTB |= ((1<<PB2)|(1<<PB3)|(1<<PB5));
+ 81a:	85 b1       	in	r24, 0x05	; 5
+ 81c:	8c 62       	ori	r24, 0x2C	; 44
+ 81e:	85 b9       	out	0x05, r24	; 5
+
+	DDRD |= ((1<<PD7));
+ 820:	57 9a       	sbi	0x0a, 7	; 10
+	PORTD &= ~(1<<PD7);
+ 822:	5f 98       	cbi	0x0b, 7	; 11
+
+	DDRC &= ~((1<<PC2)|(1<<PC3));
+ 824:	87 b1       	in	r24, 0x07	; 7
+ 826:	83 7f       	andi	r24, 0xF3	; 243
+ 828:	87 b9       	out	0x07, r24	; 7
+	PORTC &= ~((1<<PC2)|(1<<PC3));
+ 82a:	88 b1       	in	r24, 0x08	; 8
+ 82c:	83 7f       	andi	r24, 0xF3	; 243
+ 82e:	88 b9       	out	0x08, r24	; 8
+
+	DDRC &= ~((1<<PC0)|(1<<PC1));
+ 830:	87 b1       	in	r24, 0x07	; 7
+ 832:	8c 7f       	andi	r24, 0xFC	; 252
+ 834:	87 b9       	out	0x07, r24	; 7
+	PORTC &= ~((1<<PC0)|(1<<PC1));
+ 836:	88 b1       	in	r24, 0x08	; 8
+ 838:	8c 7f       	andi	r24, 0xFC	; 252
+ 83a:	88 b9       	out	0x08, r24	; 8
+
+	/* Usb pin are init as outputs */  
+	DDRD |= ((1<<PD0)|(1<<PD2));   
+ 83c:	8a b1       	in	r24, 0x0a	; 10
+ 83e:	85 60       	ori	r24, 0x05	; 5
+ 840:	8a b9       	out	0x0a, r24	; 10
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 842:	ef e2       	ldi	r30, 0x2F	; 47
+ 844:	f5 e7       	ldi	r31, 0x75	; 117
+ 846:	31 97       	sbiw	r30, 0x01	; 1
+ 848:	f1 f7       	brne	.-4      	; 0x846 <main+0xb6>
+ 84a:	00 c0       	rjmp	.+0      	; 0x84c <main+0xbc>
+ 84c:	00 00       	nop
+
+	_delay_ms(10);	// 10ms is enough to see the USB disconnection and reconnection
+
+	/* remove USB reset condition */
+	DDRD &= ~((1<<PD0)|(1<<PD2));
+ 84e:	8a b1       	in	r24, 0x0a	; 10
+ 850:	8a 7f       	andi	r24, 0xFA	; 250
+ 852:	8a b9       	out	0x0a, r24	; 10
+
+	/* configure timer 0 for a rate of 12M/(1024 * 256) = 45.78 Hz (~22ms) */
+	/* This is use for USB HID reports */ 
+	TCCR0A = 0; // normal
+ 854:	14 bc       	out	0x24, r1	; 36
+	TCCR0B = (1<<CS02)|(1<<CS00);
+ 856:	85 e0       	ldi	r24, 0x05	; 5
+ 858:	85 bd       	out	0x25, r24	; 37
+
+	/* configure timer 2 (CTC) for a rate of 12M/(1024 * (6+1)) = 1.674kHz (~0.6ms) */
+	/* v3.4: used only as the debounce time base (inputs are read every loop) */ 
+	TCCR2A = (1<<WGM21);
+ 85a:	82 e0       	ldi	r24, 0x02	; 2
+ 85c:	80 93 b0 00 	sts	0x00B0, r24	; 0x8000b0 <__DATA_REGION_ORIGIN__+0x50>
+	TCCR2B =(1<<CS22)|(1<<CS21)|(1<<CS20);
+ 860:	87 e0       	ldi	r24, 0x07	; 7
+ 862:	80 93 b1 00 	sts	0x00B1, r24	; 0x8000b1 <__DATA_REGION_ORIGIN__+0x51>
+	OCR2A = 6;  // for 2kHz
+ 866:	86 e0       	ldi	r24, 0x06	; 6
+ 868:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <__DATA_REGION_ORIGIN__+0x53>
+	// patch the config descriptor with the HID report descriptor size
+	my_usbDescriptorConfiguration[25] = rt_usbHidReportDescriptorSize;
+
+	wdt_enable(WDTO_2S);
+	hardwareInit();
+	set_sleep_mode(SLEEP_MODE_IDLE);
+ 86c:	83 b7       	in	r24, 0x33	; 51
+ 86e:	81 7f       	andi	r24, 0xF1	; 241
+ 870:	83 bf       	out	0x33, r24	; 51
+
+	curGamepad->init();
+ 872:	e0 91 53 01 	lds	r30, 0x0153	; 0x800153 <curGamepad>
+ 876:	f0 91 54 01 	lds	r31, 0x0154	; 0x800154 <curGamepad+0x1>
+ 87a:	02 84       	ldd	r0, Z+10	; 0x0a
+ 87c:	f3 85       	ldd	r31, Z+11	; 0x0b
+ 87e:	e0 2d       	mov	r30, r0
+ 880:	09 95       	icall
+	
+	usbInit();
+ 882:	0e 94 2f 03 	call	0x65e	; 0x65e <usbInit>
+	sei();
+ 886:	78 94       	sei
+    return len;
+}
+
+__attribute__ ((OS_main)) int main(void)
+{
+	uchar must_report = 0;
+ 888:	10 e0       	ldi	r17, 0x00	; 0
+		usbPoll();
+
+		/* v3.4: debounce time base (~0.6 ms) */
+		if (mustPollController())
+		{
+			clrPollController();
+ 88a:	82 e0       	ldi	r24, 0x02	; 2
+ 88c:	78 2e       	mov	r7, r24
+		/* v3.4: read the joystick on EVERY loop iteration (a few us) instead
+		 * of every 0.5 ms: a change is detected almost immediately. */
+		curGamepad->update();
+		for (i=0; i<curGamepad->num_reports; i++) {
+			if (curGamepad->changed(i+1))
+				must_report |= (1<<i);
+ 88e:	cc 24       	eor	r12, r12
+ 890:	c3 94       	inc	r12
+ 892:	d1 2c       	mov	r13, r1
+
+		/* Try to report at the granularity requested by
+		 * the host (SET_IDLE) */
+		if(mustRunLoop())  /* 22 ms timer */
+		{
+			clrRunLoop();
+ 894:	01 e0       	ldi	r16, 0x01	; 1
+static void usbSetInterruptLatest(uchar *data, uchar len)
+{
+	uchar sreg = SREG;
+	cli();
+	if (!usbInterruptIsReady()) {				/* a packet is still pending */
+		usbTxBuf1[0] ^= USBPID_DATA0 ^ USBPID_DATA1;
+ 896:	28 e8       	ldi	r18, 0x88	; 136
+ 898:	92 2e       	mov	r9, r18
+		usbTxLen1 = USBPID_NAK;					/* invalidate it */
+ 89a:	3a e5       	ldi	r19, 0x5A	; 90
+ 89c:	83 2e       	mov	r8, r19
+	
+	usbInit();
+	sei();
+	
+	for(;;){	/* main event loop */
+		wdt_reset();
+ 89e:	a8 95       	wdr
+		if(jumptobootloader)
+ 8a0:	80 91 a8 01 	lds	r24, 0x01A8	; 0x8001a8 <jumptobootloader>
+ 8a4:	88 23       	and	r24, r24
+ 8a6:	a1 f0       	breq	.+40     	; 0x8d0 <main+0x140>
+		{
+			cli(); // Clear interrupts
+ 8a8:	f8 94       	cli
+			/* magic boot key in memory to invoke reflashing 0x013B-0x013C = BEEF */
+			unsigned int *BootKey=(unsigned int*)0x013b;
+			*BootKey=0xBEEF;
+ 8aa:	8f ee       	ldi	r24, 0xEF	; 239
+ 8ac:	9e eb       	ldi	r25, 0xBE	; 190
+ 8ae:	90 93 3c 01 	sts	0x013C, r25	; 0x80013c <pot_value>
+ 8b2:	80 93 3b 01 	sts	0x013B, r24	; 0x80013b <pot_raw+0x3>
+
+			/* USB disconnect */  
+			DDRD |= ((1<<PD0)|(1<<PD2));
+ 8b6:	8a b1       	in	r24, 0x0a	; 10
+ 8b8:	85 60       	ori	r24, 0x05	; 5
+ 8ba:	8a b9       	out	0x0a, r24	; 10
+ 8bc:	ff cf       	rjmp	.-2      	; 0x8bc <main+0x12c>
+	}
+	else
+	{
+		// use descriptor from devdesc.c
+		//
+		rt_usbDeviceDescriptor = (void*)usbDescrDevice;
+ 8be:	88 eb       	ldi	r24, 0xB8	; 184
+ 8c0:	90 e0       	ldi	r25, 0x00	; 0
+ 8c2:	90 93 58 01 	sts	0x0158, r25	; 0x800158 <rt_usbDeviceDescriptor+0x1>
+ 8c6:	80 93 57 01 	sts	0x0157, r24	; 0x800157 <rt_usbDeviceDescriptor>
+		rt_usbDeviceDescriptorSize = getUsbDescrDevice_size();
+ 8ca:	0e 94 3c 03 	call	0x678	; 0x678 <getUsbDescrDevice_size>
+ 8ce:	91 cf       	rjmp	.-222    	; 0x7f2 <main+0x62>
+			DDRD |= ((1<<PD0)|(1<<PD2));
+			for(;;); // Let wdt reset the CPU
+		}
+
+		// this must be called at each 50 ms or less
+		usbPoll();
+ 8d0:	0e 94 1f 02 	call	0x43e	; 0x43e <usbPoll>
+
+		/* v3.4: debounce time base (~0.6 ms) */
+		if (mustPollController())
+ 8d4:	b9 9b       	sbis	0x17, 1	; 23
+ 8d6:	0b c0       	rjmp	.+22     	; 0x8ee <main+0x15e>
+		{
+			clrPollController();
+ 8d8:	77 ba       	out	0x17, r7	; 23
+			if (curGamepad->tick)
+ 8da:	e0 91 53 01 	lds	r30, 0x0153	; 0x800153 <curGamepad>
+ 8de:	f0 91 54 01 	lds	r31, 0x0154	; 0x800154 <curGamepad+0x1>
+ 8e2:	02 88       	ldd	r0, Z+18	; 0x12
+ 8e4:	f3 89       	ldd	r31, Z+19	; 0x13
+ 8e6:	e0 2d       	mov	r30, r0
+ 8e8:	30 97       	sbiw	r30, 0x00	; 0
+ 8ea:	09 f0       	breq	.+2      	; 0x8ee <main+0x15e>
+				curGamepad->tick();
+ 8ec:	09 95       	icall
+		}
+
+		/* v3.4: read the joystick on EVERY loop iteration (a few us) instead
+		 * of every 0.5 ms: a change is detected almost immediately. */
+		curGamepad->update();
+ 8ee:	e0 91 53 01 	lds	r30, 0x0153	; 0x800153 <curGamepad>
+ 8f2:	f0 91 54 01 	lds	r31, 0x0154	; 0x800154 <curGamepad+0x1>
+ 8f6:	04 84       	ldd	r0, Z+12	; 0x0c
+ 8f8:	f5 85       	ldd	r31, Z+13	; 0x0d
+ 8fa:	e0 2d       	mov	r30, r0
+ 8fc:	09 95       	icall
+		for (i=0; i<curGamepad->num_reports; i++) {
+ 8fe:	f1 2c       	mov	r15, r1
+ 900:	e1 2c       	mov	r14, r1
+ 902:	e0 91 53 01 	lds	r30, 0x0153	; 0x800153 <curGamepad>
+ 906:	f0 91 54 01 	lds	r31, 0x0154	; 0x800154 <curGamepad+0x1>
+ 90a:	80 81       	ld	r24, Z
+ 90c:	91 81       	ldd	r25, Z+1	; 0x01
+ 90e:	e8 16       	cp	r14, r24
+ 910:	f9 06       	cpc	r15, r25
+ 912:	bc f0       	brlt	.+46     	; 0x942 <__stack+0x43>
+				must_report |= (1<<i);
+		}
+
+		/* Try to report at the granularity requested by
+		 * the host (SET_IDLE) */
+		if(mustRunLoop())  /* 22 ms timer */
+ 914:	a8 9b       	sbis	0x15, 0	; 21
+ 916:	0f c0       	rjmp	.+30     	; 0x936 <__stack+0x37>
+		{
+			clrRunLoop();
+ 918:	05 bb       	out	0x15, r16	; 21
+			for (i=0; i<curGamepad->num_reports; i++) 
+ 91a:	e0 91 53 01 	lds	r30, 0x0153	; 0x800153 <curGamepad>
+ 91e:	f0 91 54 01 	lds	r31, 0x0154	; 0x800154 <curGamepad+0x1>
+ 922:	20 81       	ld	r18, Z
+ 924:	31 81       	ldd	r19, Z+1	; 0x01
+ 926:	a5 e4       	ldi	r26, 0x45	; 69
+ 928:	b1 e0       	ldi	r27, 0x01	; 1
+ 92a:	f5 01       	movw	r30, r10
+ 92c:	90 e0       	ldi	r25, 0x00	; 0
+ 92e:	80 e0       	ldi	r24, 0x00	; 0
+ 930:	82 17       	cp	r24, r18
+ 932:	93 07       	cpc	r25, r19
+ 934:	cc f0       	brlt	.+50     	; 0x968 <__stack+0x69>
+		/* v3.4: no more blocking wait for the host to fetch the report.
+		 * With a single report, the pending report is simply replaced by
+		 * the newest one; with several report IDs on the same endpoint we
+		 * must not overwrite another ID, so we wait for an empty buffer
+		 * while the loop keeps running. */
+		if (must_report)
+ 936:	11 23       	and	r17, r17
+ 938:	09 f4       	brne	.+2      	; 0x93c <__stack+0x3d>
+ 93a:	b1 cf       	rjmp	.-158    	; 0x89e <main+0x10e>
+		{
+			for (i=0; i<curGamepad->num_reports; i++)
+ 93c:	f1 2c       	mov	r15, r1
+ 93e:	e1 2c       	mov	r14, r1
+ 940:	5a c0       	rjmp	.+180    	; 0x9f6 <__stack+0xf7>
+
+		/* v3.4: read the joystick on EVERY loop iteration (a few us) instead
+		 * of every 0.5 ms: a change is detected almost immediately. */
+		curGamepad->update();
+		for (i=0; i<curGamepad->num_reports; i++) {
+			if (curGamepad->changed(i+1))
+ 942:	06 84       	ldd	r0, Z+14	; 0x0e
+ 944:	f7 85       	ldd	r31, Z+15	; 0x0f
+ 946:	e0 2d       	mov	r30, r0
+ 948:	81 e0       	ldi	r24, 0x01	; 1
+ 94a:	8e 0d       	add	r24, r14
+ 94c:	09 95       	icall
+ 94e:	88 23       	and	r24, r24
+ 950:	39 f0       	breq	.+14     	; 0x960 <__stack+0x61>
+				must_report |= (1<<i);
+ 952:	c6 01       	movw	r24, r12
+ 954:	0e 2c       	mov	r0, r14
+ 956:	01 c0       	rjmp	.+2      	; 0x95a <__stack+0x5b>
+ 958:	88 0f       	add	r24, r24
+ 95a:	0a 94       	dec	r0
+ 95c:	ea f7       	brpl	.-6      	; 0x958 <__stack+0x59>
+ 95e:	18 2b       	or	r17, r24
+		}
+
+		/* v3.4: read the joystick on EVERY loop iteration (a few us) instead
+		 * of every 0.5 ms: a change is detected almost immediately. */
+		curGamepad->update();
+		for (i=0; i<curGamepad->num_reports; i++) {
+ 960:	ff ef       	ldi	r31, 0xFF	; 255
+ 962:	ef 1a       	sub	r14, r31
+ 964:	ff 0a       	sbc	r15, r31
+ 966:	cd cf       	rjmp	.-102    	; 0x902 <__stack+0x3>
+		if(mustRunLoop())  /* 22 ms timer */
+		{
+			clrRunLoop();
+			for (i=0; i<curGamepad->num_reports; i++) 
+			{
+				if(idleRates[i] != 0)
+ 968:	5d 91       	ld	r21, X+
+ 96a:	55 23       	and	r21, r21
+ 96c:	29 f0       	breq	.+10     	; 0x978 <__stack+0x79>
+				{
+					if(idleCounters[i] > 4){
+ 96e:	40 81       	ld	r20, Z
+ 970:	45 30       	cpi	r20, 0x05	; 5
+ 972:	28 f0       	brcs	.+10     	; 0x97e <__stack+0x7f>
+						idleCounters[i] -= 5;   /* 22 ms in units of 4 ms */
+ 974:	45 50       	subi	r20, 0x05	; 5
+ 976:	40 83       	st	Z, r20
+		/* Try to report at the granularity requested by
+		 * the host (SET_IDLE) */
+		if(mustRunLoop())  /* 22 ms timer */
+		{
+			clrRunLoop();
+			for (i=0; i<curGamepad->num_reports; i++) 
+ 978:	01 96       	adiw	r24, 0x01	; 1
+ 97a:	31 96       	adiw	r30, 0x01	; 1
+ 97c:	d9 cf       	rjmp	.-78     	; 0x930 <__stack+0x31>
+				{
+					if(idleCounters[i] > 4){
+						idleCounters[i] -= 5;   /* 22 ms in units of 4 ms */
+					}else{
+						// reset the counter and schedule a report for this
+						idleCounters[i] = idleRates[i];
+ 97e:	50 83       	st	Z, r21
+						must_report |= (1<<i);
+ 980:	a6 01       	movw	r20, r12
+ 982:	08 2e       	mov	r0, r24
+ 984:	01 c0       	rjmp	.+2      	; 0x988 <__stack+0x89>
+ 986:	44 0f       	add	r20, r20
+ 988:	0a 94       	dec	r0
+ 98a:	ea f7       	brpl	.-6      	; 0x986 <__stack+0x87>
+ 98c:	14 2b       	or	r17, r20
+ 98e:	f4 cf       	rjmp	.-24     	; 0x978 <__stack+0x79>
+		{
+			for (i=0; i<curGamepad->num_reports; i++)
+			{
+				char len;
+
+				if ((must_report & (1<<i)) == 0)
+ 990:	81 2f       	mov	r24, r17
+ 992:	90 e0       	ldi	r25, 0x00	; 0
+ 994:	0e 2c       	mov	r0, r14
+ 996:	02 c0       	rjmp	.+4      	; 0x99c <__stack+0x9d>
+ 998:	95 95       	asr	r25
+ 99a:	87 95       	ror	r24
+ 99c:	0a 94       	dec	r0
+ 99e:	e2 f7       	brpl	.-8      	; 0x998 <__stack+0x99>
+ 9a0:	80 ff       	sbrs	r24, 0
+ 9a2:	26 c0       	rjmp	.+76     	; 0x9f0 <__stack+0xf1>
+					continue;
+
+				if (curGamepad->num_reports == 1) {
+ 9a4:	21 30       	cpi	r18, 0x01	; 1
+ 9a6:	31 05       	cpc	r19, r1
+ 9a8:	81 f5       	brne	.+96     	; 0xa0a <__stack+0x10b>
+					len = curGamepad->buildReport(reportBuffer, i+1);
+ 9aa:	00 88       	ldd	r0, Z+16	; 0x10
+ 9ac:	f1 89       	ldd	r31, Z+17	; 0x11
+ 9ae:	e0 2d       	mov	r30, r0
+ 9b0:	61 e0       	ldi	r22, 0x01	; 1
+ 9b2:	6e 0d       	add	r22, r14
+ 9b4:	8d e4       	ldi	r24, 0x4D	; 77
+ 9b6:	91 e0       	ldi	r25, 0x01	; 1
+ 9b8:	09 95       	icall
+ * within V-USB's tolerance), pre-toggling the token so that
+ * usbSetInterrupt()'s own toggle restores the token of the unsent packet.
+ */
+static void usbSetInterruptLatest(uchar *data, uchar len)
+{
+	uchar sreg = SREG;
+ 9ba:	2f b7       	in	r18, 0x3f	; 63
+	cli();
+ 9bc:	f8 94       	cli
+	if (!usbInterruptIsReady()) {				/* a packet is still pending */
+ 9be:	90 91 7d 01 	lds	r25, 0x017D	; 0x80017d <usbTxStatus1>
+ 9c2:	94 fd       	sbrc	r25, 4
+ 9c4:	07 c0       	rjmp	.+14     	; 0x9d4 <__stack+0xd5>
+		usbTxBuf1[0] ^= USBPID_DATA0 ^ USBPID_DATA1;
+ 9c6:	90 91 7e 01 	lds	r25, 0x017E	; 0x80017e <usbTxStatus1+0x1>
+ 9ca:	99 25       	eor	r25, r9
+ 9cc:	90 93 7e 01 	sts	0x017E, r25	; 0x80017e <usbTxStatus1+0x1>
+		usbTxLen1 = USBPID_NAK;					/* invalidate it */
+ 9d0:	80 92 7d 01 	sts	0x017D, r8	; 0x80017d <usbTxStatus1>
+	}
+	SREG = sreg;
+ 9d4:	2f bf       	out	0x3f, r18	; 63
+				if (curGamepad->num_reports == 1) {
+					len = curGamepad->buildReport(reportBuffer, i+1);
+					usbSetInterruptLatest(reportBuffer, len);
+				} else if (usbInterruptIsReady()) {
+					len = curGamepad->buildReport(reportBuffer, i+1);
+					usbSetInterrupt(reportBuffer, len);
+ 9d6:	68 2f       	mov	r22, r24
+ 9d8:	8d e4       	ldi	r24, 0x4D	; 77
+ 9da:	91 e0       	ldi	r25, 0x01	; 1
+ 9dc:	0e 94 fd 01 	call	0x3fa	; 0x3fa <usbSetInterrupt>
+				} else {
+					break;	/* retry on next loop iteration */
+				}
+				must_report &= ~(1<<i);
+ 9e0:	c6 01       	movw	r24, r12
+ 9e2:	0e 2c       	mov	r0, r14
+ 9e4:	01 c0       	rjmp	.+2      	; 0x9e8 <__stack+0xe9>
+ 9e6:	88 0f       	add	r24, r24
+ 9e8:	0a 94       	dec	r0
+ 9ea:	ea f7       	brpl	.-6      	; 0x9e6 <__stack+0xe7>
+ 9ec:	80 95       	com	r24
+ 9ee:	18 23       	and	r17, r24
+		 * the newest one; with several report IDs on the same endpoint we
+		 * must not overwrite another ID, so we wait for an empty buffer
+		 * while the loop keeps running. */
+		if (must_report)
+		{
+			for (i=0; i<curGamepad->num_reports; i++)
+ 9f0:	2f ef       	ldi	r18, 0xFF	; 255
+ 9f2:	e2 1a       	sub	r14, r18
+ 9f4:	f2 0a       	sbc	r15, r18
+ 9f6:	e0 91 53 01 	lds	r30, 0x0153	; 0x800153 <curGamepad>
+ 9fa:	f0 91 54 01 	lds	r31, 0x0154	; 0x800154 <curGamepad+0x1>
+ 9fe:	20 81       	ld	r18, Z
+ a00:	31 81       	ldd	r19, Z+1	; 0x01
+ a02:	e2 16       	cp	r14, r18
+ a04:	f3 06       	cpc	r15, r19
+ a06:	24 f2       	brlt	.-120    	; 0x990 <__stack+0x91>
+ a08:	4a cf       	rjmp	.-364    	; 0x89e <main+0x10e>
+					continue;
+
+				if (curGamepad->num_reports == 1) {
+					len = curGamepad->buildReport(reportBuffer, i+1);
+					usbSetInterruptLatest(reportBuffer, len);
+				} else if (usbInterruptIsReady()) {
+ a0a:	80 91 7d 01 	lds	r24, 0x017D	; 0x80017d <usbTxStatus1>
+ a0e:	84 ff       	sbrs	r24, 4
+ a10:	46 cf       	rjmp	.-372    	; 0x89e <main+0x10e>
+					len = curGamepad->buildReport(reportBuffer, i+1);
+ a12:	00 88       	ldd	r0, Z+16	; 0x10
+ a14:	f1 89       	ldd	r31, Z+17	; 0x11
+ a16:	e0 2d       	mov	r30, r0
+ a18:	61 e0       	ldi	r22, 0x01	; 1
+ a1a:	6e 0d       	add	r22, r14
+ a1c:	8d e4       	ldi	r24, 0x4D	; 77
+ a1e:	91 e0       	ldi	r25, 0x01	; 1
+ a20:	09 95       	icall
+ a22:	d9 cf       	rjmp	.-78     	; 0x9d6 <__stack+0xd7>
+
+00000a24 <atariPaddlesUpdate>:
+static void atariPaddlesUpdate(void)
+{
+	unsigned char diff, bit;
+	unsigned char i;
+
+	diff = ((PINB&((1<<PB2)|(1<<PB3))) ^ button_state) & INPUT_MASK & ~lock_mask;
+ a24:	83 b1       	in	r24, 0x03	; 3
+ a26:	20 91 71 01 	lds	r18, 0x0171	; 0x800171 <button_state>
+ a2a:	90 91 6f 01 	lds	r25, 0x016F	; 0x80016f <lock_mask>
+ a2e:	8c 70       	andi	r24, 0x0C	; 12
+ a30:	82 27       	eor	r24, r18
+ a32:	39 2f       	mov	r19, r25
+ a34:	30 95       	com	r19
+ a36:	3c 70       	andi	r19, 0x0C	; 12
+ a38:	83 23       	and	r24, r19
+	if (diff)
+ a3a:	a1 f0       	breq	.+40     	; 0xa64 <atariPaddlesUpdate+0x40>
+	{
+		button_state ^= diff;		/* accepte le front tout de suite */
+ a3c:	28 27       	eor	r18, r24
+ a3e:	20 93 71 01 	sts	0x0171, r18	; 0x800171 <button_state>
+		lock_mask |= diff;
+ a42:	98 2b       	or	r25, r24
+ a44:	90 93 6f 01 	sts	0x016F, r25	; 0x80016f <lock_mask>
+ a48:	eb e6       	ldi	r30, 0x6B	; 107
+ a4a:	f1 e0       	ldi	r31, 0x01	; 1
+ a4c:	94 e0       	ldi	r25, 0x04	; 4
+		for (i=0, bit=1; i<NUM_INPUTS; i++, bit<<=1)
+ a4e:	21 e0       	ldi	r18, 0x01	; 1
+			if (diff & bit)
+				lock_cnt[i] = DEBOUNCE_TICKS;
+ a50:	38 e0       	ldi	r19, 0x08	; 8
+	if (diff)
+	{
+		button_state ^= diff;		/* accepte le front tout de suite */
+		lock_mask |= diff;
+		for (i=0, bit=1; i<NUM_INPUTS; i++, bit<<=1)
+			if (diff & bit)
+ a52:	48 2f       	mov	r20, r24
+ a54:	42 23       	and	r20, r18
+ a56:	09 f0       	breq	.+2      	; 0xa5a <atariPaddlesUpdate+0x36>
+				lock_cnt[i] = DEBOUNCE_TICKS;
+ a58:	30 83       	st	Z, r19
+	diff = ((PINB&((1<<PB2)|(1<<PB3))) ^ button_state) & INPUT_MASK & ~lock_mask;
+	if (diff)
+	{
+		button_state ^= diff;		/* accepte le front tout de suite */
+		lock_mask |= diff;
+		for (i=0, bit=1; i<NUM_INPUTS; i++, bit<<=1)
+ a5a:	22 0f       	add	r18, r18
+ a5c:	91 50       	subi	r25, 0x01	; 1
+ a5e:	31 96       	adiw	r30, 0x01	; 1
+ a60:	91 11       	cpse	r25, r1
+ a62:	f7 cf       	rjmp	.-18     	; 0xa52 <atariPaddlesUpdate+0x2e>
+			if (diff & bit)
+				lock_cnt[i] = DEBOUNCE_TICKS;
+	}
+}
+ a64:	08 95       	ret
+
+00000a66 <atariPaddlesChanged>:
+	}
+}
+
+static char atariPaddlesChanged(char id)
+{
+	return ((button_state != button_reported_state)||(pot_value[0] != pot_reported[0])||(pot_value[1] != pot_reported[1]));
+ a66:	90 91 71 01 	lds	r25, 0x0171	; 0x800171 <button_state>
+ a6a:	80 91 70 01 	lds	r24, 0x0170	; 0x800170 <button_reported_state>
+ a6e:	98 13       	cpse	r25, r24
+ a70:	0f c0       	rjmp	.+30     	; 0xa90 <atariPaddlesChanged+0x2a>
+ a72:	90 91 3c 01 	lds	r25, 0x013C	; 0x80013c <pot_value>
+ a76:	80 91 5c 01 	lds	r24, 0x015C	; 0x80015c <pot_reported>
+ a7a:	98 13       	cpse	r25, r24
+ a7c:	09 c0       	rjmp	.+18     	; 0xa90 <atariPaddlesChanged+0x2a>
+ a7e:	81 e0       	ldi	r24, 0x01	; 1
+ a80:	20 91 3d 01 	lds	r18, 0x013D	; 0x80013d <pot_value+0x1>
+ a84:	90 91 5d 01 	lds	r25, 0x015D	; 0x80015d <pot_reported+0x1>
+ a88:	29 13       	cpse	r18, r25
+ a8a:	03 c0       	rjmp	.+6      	; 0xa92 <atariPaddlesChanged+0x2c>
+ a8c:	80 e0       	ldi	r24, 0x00	; 0
+ a8e:	08 95       	ret
+ a90:	81 e0       	ldi	r24, 0x01	; 1
+}
+ a92:	08 95       	ret
+
+00000a94 <atariPaddlesBuildReport>:
+
+#define REPORT_SIZE 3
+
+static char atariPaddlesBuildReport(unsigned char *reportBuffer, char id)
+{
+ a94:	fc 01       	movw	r30, r24
+ a96:	30 91 71 01 	lds	r19, 0x0171	; 0x800171 <button_state>
+ a9a:	20 91 3c 01 	lds	r18, 0x013C	; 0x80013c <pot_value>
+ a9e:	90 91 3d 01 	lds	r25, 0x013D	; 0x80013d <pot_value+0x1>
+	unsigned char tmp;
+
+	if (reportBuffer)
+ aa2:	30 97       	sbiw	r30, 0x00	; 0
+ aa4:	61 f0       	breq	.+24     	; 0xabe <atariPaddlesBuildReport+0x2a>
+	{
+		tmp=~button_state;
+ aa6:	83 2f       	mov	r24, r19
+ aa8:	80 95       	com	r24
+
+		reportBuffer[0]=pot_value[0];
+ aaa:	20 83       	st	Z, r18
+		reportBuffer[1]=pot_value[1];
+ aac:	91 83       	std	Z+1, r25	; 0x01
+
+		reportBuffer[2] = 0;
+		if (tmp&(1<<PB2)) reportBuffer[2] |= 0x01;	
+ aae:	82 fd       	sbrc	r24, 2
+ ab0:	0e c0       	rjmp	.+28     	; 0xace <atariPaddlesBuildReport+0x3a>
+		tmp=~button_state;
+
+		reportBuffer[0]=pot_value[0];
+		reportBuffer[1]=pot_value[1];
+
+		reportBuffer[2] = 0;
+ ab2:	12 82       	std	Z+2, r1	; 0x02
+		if (tmp&(1<<PB2)) reportBuffer[2] |= 0x01;	
+		if (tmp&(1<<PB3)) reportBuffer[2] |= 0x02;
+ ab4:	83 ff       	sbrs	r24, 3
+ ab6:	03 c0       	rjmp	.+6      	; 0xabe <atariPaddlesBuildReport+0x2a>
+ ab8:	82 81       	ldd	r24, Z+2	; 0x02
+ aba:	82 60       	ori	r24, 0x02	; 2
+ abc:	82 83       	std	Z+2, r24	; 0x02
+	}
+
+	button_reported_state=button_state;
+ abe:	30 93 70 01 	sts	0x0170, r19	; 0x800170 <button_reported_state>
+	pot_reported[0]=pot_value[0];
+ ac2:	20 93 5c 01 	sts	0x015C, r18	; 0x80015c <pot_reported>
+	pot_reported[1]=pot_value[1];
+ ac6:	90 93 5d 01 	sts	0x015D, r25	; 0x80015d <pot_reported+0x1>
+
+	return REPORT_SIZE;
+}
+ aca:	83 e0       	ldi	r24, 0x03	; 3
+ acc:	08 95       	ret
+
+		reportBuffer[0]=pot_value[0];
+		reportBuffer[1]=pot_value[1];
+
+		reportBuffer[2] = 0;
+		if (tmp&(1<<PB2)) reportBuffer[2] |= 0x01;	
+ ace:	41 e0       	ldi	r20, 0x01	; 1
+ ad0:	42 83       	std	Z+2, r20	; 0x02
+ ad2:	f0 cf       	rjmp	.-32     	; 0xab4 <atariPaddlesBuildReport+0x20>
+
+00000ad4 <atariPaddlesStartPot>:
+static void atariPaddlesStartPot(unsigned char axis)
+{
+	unsigned char sreg;
+
+	/* indivisible: le pilote USB modifie aussi DDRD dans son interruption */
+	sreg = SREG;
+ ad4:	9f b7       	in	r25, 0x3f	; 63
+	cli();
+ ad6:	f8 94       	cli
+	if (axis == 0)
+ ad8:	81 11       	cpse	r24, r1
+ ada:	2a c0       	rjmp	.+84     	; 0xb30 <atariPaddlesStartPot+0x5c>
+		DDRC |= (1<<PC0);	// Force port to ground (discharge capacitor)
+ adc:	38 9a       	sbi	0x07, 0	; 7
+	else
+		DDRC |= (1<<PC1);
+	SREG = sreg;
+ ade:	9f bf       	out	0x3f, r25	; 63
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ ae0:	98 ec       	ldi	r25, 0xC8	; 200
+ ae2:	9a 95       	dec	r25
+ ae4:	f1 f7       	brne	.-4      	; 0xae2 <atariPaddlesStartPot+0xe>
+
+	_delay_us(SETUPDELAY);
+
+	pot_ticks[axis] = 0;
+ ae6:	28 2f       	mov	r18, r24
+ ae8:	30 e0       	ldi	r19, 0x00	; 0
+ aea:	22 0f       	add	r18, r18
+ aec:	33 1f       	adc	r19, r19
+ aee:	f9 01       	movw	r30, r18
+ af0:	e2 5a       	subi	r30, 0xA2	; 162
+ af2:	fe 4f       	sbci	r31, 0xFE	; 254
+ af4:	11 82       	std	Z+1, r1	; 0x01
+ af6:	10 82       	st	Z, r1
+
+	/* indivisible: quelques cycles seulement */
+	sreg = SREG;
+ af8:	4f b7       	in	r20, 0x3f	; 63
+	cli();
+ afa:	f8 94       	cli
+	if (axis == 0)
+ afc:	81 11       	cpse	r24, r1
+ afe:	1a c0       	rjmp	.+52     	; 0xb34 <atariPaddlesStartPot+0x60>
+		DDRC &= ~(1<<PC0);	// Put back port in read mode
+ b00:	38 98       	cbi	0x07, 0	; 7
+	else
+		DDRC &= ~(1<<PC1);
+	pot_start[axis] = TCNT1;
+ b02:	60 91 84 00 	lds	r22, 0x0084	; 0x800084 <__DATA_REGION_ORIGIN__+0x24>
+ b06:	70 91 85 00 	lds	r23, 0x0085	; 0x800085 <__DATA_REGION_ORIGIN__+0x25>
+ b0a:	2a 59       	subi	r18, 0x9A	; 154
+ b0c:	3e 4f       	sbci	r19, 0xFE	; 254
+ b0e:	f9 01       	movw	r30, r18
+ b10:	71 83       	std	Z+1, r23	; 0x01
+ b12:	60 83       	st	Z, r22
+	pot_pending |= (1<<axis);
+ b14:	90 91 6a 01 	lds	r25, 0x016A	; 0x80016a <pot_pending>
+ b18:	21 e0       	ldi	r18, 0x01	; 1
+ b1a:	30 e0       	ldi	r19, 0x00	; 0
+ b1c:	01 c0       	rjmp	.+2      	; 0xb20 <atariPaddlesStartPot+0x4c>
+ b1e:	22 0f       	add	r18, r18
+ b20:	8a 95       	dec	r24
+ b22:	ea f7       	brpl	.-6      	; 0xb1e <atariPaddlesStartPot+0x4a>
+ b24:	89 2f       	mov	r24, r25
+ b26:	82 2b       	or	r24, r18
+ b28:	80 93 6a 01 	sts	0x016A, r24	; 0x80016a <pot_pending>
+	SREG = sreg;
+ b2c:	4f bf       	out	0x3f, r20	; 63
+}
+ b2e:	08 95       	ret
+	sreg = SREG;
+	cli();
+	if (axis == 0)
+		DDRC |= (1<<PC0);	// Force port to ground (discharge capacitor)
+	else
+		DDRC |= (1<<PC1);
+ b30:	39 9a       	sbi	0x07, 1	; 7
+ b32:	d5 cf       	rjmp	.-86     	; 0xade <atariPaddlesStartPot+0xa>
+	sreg = SREG;
+	cli();
+	if (axis == 0)
+		DDRC &= ~(1<<PC0);	// Put back port in read mode
+	else
+		DDRC &= ~(1<<PC1);
+ b34:	39 98       	cbi	0x07, 1	; 7
+ b36:	e5 cf       	rjmp	.-54     	; 0xb02 <atariPaddlesStartPot+0x2e>
+
+00000b38 <atariPaddlesTick>:
+	}
+}
+
+/* Appelee a chaque tick du timer 2 */
+static void atariPaddlesTick(void)
+{
+ b38:	7f 92       	push	r7
+ b3a:	8f 92       	push	r8
+ b3c:	9f 92       	push	r9
+ b3e:	af 92       	push	r10
+ b40:	bf 92       	push	r11
+ b42:	cf 92       	push	r12
+ b44:	df 92       	push	r13
+ b46:	ef 92       	push	r14
+ b48:	ff 92       	push	r15
+ b4a:	0f 93       	push	r16
+ b4c:	1f 93       	push	r17
+ b4e:	cf 93       	push	r28
+ b50:	df 93       	push	r29
+	unsigned char i, bit, sreg;
+
+	/* Anti-rebond des boutons */
+	if (lock_mask)
+ b52:	80 91 6f 01 	lds	r24, 0x016F	; 0x80016f <lock_mask>
+ b56:	88 23       	and	r24, r24
+ b58:	b1 f0       	breq	.+44     	; 0xb86 <atariPaddlesTick+0x4e>
+ b5a:	eb e6       	ldi	r30, 0x6B	; 107
+ b5c:	f1 e0       	ldi	r31, 0x01	; 1
+ b5e:	34 e0       	ldi	r19, 0x04	; 4
+	{
+		for (i=0, bit=1; i<NUM_INPUTS; i++, bit<<=1)
+ b60:	91 e0       	ldi	r25, 0x01	; 1
+		{
+			if ((lock_mask & bit) && --lock_cnt[i] == 0)
+ b62:	28 2f       	mov	r18, r24
+ b64:	29 23       	and	r18, r25
+ b66:	41 f0       	breq	.+16     	; 0xb78 <atariPaddlesTick+0x40>
+ b68:	20 81       	ld	r18, Z
+ b6a:	21 50       	subi	r18, 0x01	; 1
+ b6c:	20 83       	st	Z, r18
+ b6e:	21 11       	cpse	r18, r1
+ b70:	03 c0       	rjmp	.+6      	; 0xb78 <atariPaddlesTick+0x40>
+				lock_mask &= ~bit;
+ b72:	29 2f       	mov	r18, r25
+ b74:	20 95       	com	r18
+ b76:	82 23       	and	r24, r18
+	unsigned char i, bit, sreg;
+
+	/* Anti-rebond des boutons */
+	if (lock_mask)
+	{
+		for (i=0, bit=1; i<NUM_INPUTS; i++, bit<<=1)
+ b78:	99 0f       	add	r25, r25
+ b7a:	31 50       	subi	r19, 0x01	; 1
+ b7c:	31 96       	adiw	r30, 0x01	; 1
+ b7e:	31 11       	cpse	r19, r1
+ b80:	f0 cf       	rjmp	.-32     	; 0xb62 <atariPaddlesTick+0x2a>
+ b82:	80 93 6f 01 	sts	0x016F, r24	; 0x80016f <lock_mask>
+ b86:	9e e5       	ldi	r25, 0x5E	; 94
+ b88:	89 2e       	mov	r8, r25
+ b8a:	91 e0       	ldi	r25, 0x01	; 1
+ b8c:	99 2e       	mov	r9, r25
+ b8e:	08 e3       	ldi	r16, 0x38	; 56
+ b90:	11 e0       	ldi	r17, 0x01	; 1
+ b92:	d0 e0       	ldi	r29, 0x00	; 0
+ b94:	c0 e0       	ldi	r28, 0x00	; 0
+			/* Un ecart de +/-1 pas de timer n'est que de la quantification:
+			 * l'ignorer evite que la valeur oscille entre deux positions */
+			if ((unsigned int)(v - pot_raw[i] + 1) > 2)
+			{
+				pot_raw[i] = v;
+				v = v/DIVIDER;
+ b96:	26 e0       	ldi	r18, 0x06	; 6
+ b98:	e2 2e       	mov	r14, r18
+ b9a:	f1 2c       	mov	r15, r1
+		{
+			if (++pot_ticks[i] < POT_TIMEOUT_TICKS)
+				continue;		/* mesure en cours */
+			sreg = SREG;
+			cli();		/* l'interruption de l'autre axe modifie aussi pot_pending */
+			pot_pending &= ~(1<<i);
+ b9c:	cc 24       	eor	r12, r12
+ b9e:	c3 94       	inc	r12
+ ba0:	d1 2c       	mov	r13, r1
+			SREG = sreg;
+			pot_value[i] = 255-127;	// If disconnected, center paddle
+ ba2:	40 e8       	ldi	r20, 0x80	; 128
+ ba4:	74 2e       	mov	r7, r20
+			pot_raw[i] = POT_NONE;
+ ba6:	a1 2c       	mov	r10, r1
+ ba8:	50 e8       	ldi	r21, 0x80	; 128
+ baa:	b5 2e       	mov	r11, r21
+ bac:	2c 2f       	mov	r18, r28
+	}
+
+	/* Potentiometres */
+	for (i=0; i<2; i++)
+	{
+		if (pot_pending & (1<<i))
+ bae:	80 91 6a 01 	lds	r24, 0x016A	; 0x80016a <pot_pending>
+ bb2:	90 e0       	ldi	r25, 0x00	; 0
+ bb4:	0c 2e       	mov	r0, r28
+ bb6:	02 c0       	rjmp	.+4      	; 0xbbc <atariPaddlesTick+0x84>
+ bb8:	95 95       	asr	r25
+ bba:	87 95       	ror	r24
+ bbc:	0a 94       	dec	r0
+ bbe:	e2 f7       	brpl	.-8      	; 0xbb8 <atariPaddlesTick+0x80>
+ bc0:	80 ff       	sbrs	r24, 0
+ bc2:	3a c0       	rjmp	.+116    	; 0xc38 <atariPaddlesTick+0x100>
+		{
+			if (++pot_ticks[i] < POT_TIMEOUT_TICKS)
+ bc4:	f4 01       	movw	r30, r8
+ bc6:	80 81       	ld	r24, Z
+ bc8:	91 81       	ldd	r25, Z+1	; 0x01
+ bca:	01 96       	adiw	r24, 0x01	; 1
+ bcc:	91 83       	std	Z+1, r25	; 0x01
+ bce:	80 83       	st	Z, r24
+ bd0:	8c 3f       	cpi	r24, 0xFC	; 252
+ bd2:	98 40       	sbci	r25, 0x08	; 8
+ bd4:	c8 f0       	brcs	.+50     	; 0xc08 <atariPaddlesTick+0xd0>
+				continue;		/* mesure en cours */
+			sreg = SREG;
+ bd6:	3f b7       	in	r19, 0x3f	; 63
+			cli();		/* l'interruption de l'autre axe modifie aussi pot_pending */
+ bd8:	f8 94       	cli
+			pot_pending &= ~(1<<i);
+ bda:	40 91 6a 01 	lds	r20, 0x016A	; 0x80016a <pot_pending>
+ bde:	c6 01       	movw	r24, r12
+ be0:	0c 2e       	mov	r0, r28
+ be2:	01 c0       	rjmp	.+2      	; 0xbe6 <atariPaddlesTick+0xae>
+ be4:	88 0f       	add	r24, r24
+ be6:	0a 94       	dec	r0
+ be8:	ea f7       	brpl	.-6      	; 0xbe4 <atariPaddlesTick+0xac>
+ bea:	80 95       	com	r24
+ bec:	84 23       	and	r24, r20
+ bee:	80 93 6a 01 	sts	0x016A, r24	; 0x80016a <pot_pending>
+			SREG = sreg;
+ bf2:	3f bf       	out	0x3f, r19	; 63
+			pot_value[i] = 255-127;	// If disconnected, center paddle
+ bf4:	fe 01       	movw	r30, r28
+ bf6:	e4 5c       	subi	r30, 0xC4	; 196
+ bf8:	fe 4f       	sbci	r31, 0xFE	; 254
+ bfa:	70 82       	st	Z, r7
+			pot_raw[i] = POT_NONE;
+ bfc:	f8 01       	movw	r30, r16
+ bfe:	b1 82       	std	Z+1, r11	; 0x01
+ c00:	a0 82       	st	Z, r10
+					v = 255;
+
+				pot_value[i] = 255-v;	// Invert value
+			}
+		}
+		atariPaddlesStartPot(i);
+ c02:	82 2f       	mov	r24, r18
+ c04:	0e 94 6a 05 	call	0xad4	; 0xad4 <atariPaddlesStartPot>
+ c08:	f2 e0       	ldi	r31, 0x02	; 2
+ c0a:	8f 0e       	add	r8, r31
+ c0c:	91 1c       	adc	r9, r1
+ c0e:	0e 5f       	subi	r16, 0xFE	; 254
+ c10:	1f 4f       	sbci	r17, 0xFF	; 255
+				lock_mask &= ~bit;
+		}
+	}
+
+	/* Potentiometres */
+	for (i=0; i<2; i++)
+ c12:	21 97       	sbiw	r28, 0x01	; 1
+ c14:	71 f4       	brne	.+28     	; 0xc32 <atariPaddlesTick+0xfa>
+				pot_value[i] = 255-v;	// Invert value
+			}
+		}
+		atariPaddlesStartPot(i);
+	}
+}
+ c16:	df 91       	pop	r29
+ c18:	cf 91       	pop	r28
+ c1a:	1f 91       	pop	r17
+ c1c:	0f 91       	pop	r16
+ c1e:	ff 90       	pop	r15
+ c20:	ef 90       	pop	r14
+ c22:	df 90       	pop	r13
+ c24:	cf 90       	pop	r12
+ c26:	bf 90       	pop	r11
+ c28:	af 90       	pop	r10
+ c2a:	9f 90       	pop	r9
+ c2c:	8f 90       	pop	r8
+ c2e:	7f 90       	pop	r7
+ c30:	08 95       	ret
+ c32:	c1 e0       	ldi	r28, 0x01	; 1
+ c34:	d0 e0       	ldi	r29, 0x00	; 0
+ c36:	ba cf       	rjmp	.-140    	; 0xbac <atariPaddlesTick+0x74>
+			pot_raw[i] = POT_NONE;
+		}
+		else
+		{
+			// Calculate the channel value relative to a char (0-255)
+			unsigned int v = pot_width[i];
+ c38:	fe 01       	movw	r30, r28
+ c3a:	ee 0f       	add	r30, r30
+ c3c:	ff 1f       	adc	r31, r31
+ c3e:	ee 59       	subi	r30, 0x9E	; 158
+ c40:	fe 4f       	sbci	r31, 0xFE	; 254
+ c42:	80 81       	ld	r24, Z
+ c44:	91 81       	ldd	r25, Z+1	; 0x01
+
+			/* Un ecart de +/-1 pas de timer n'est que de la quantification:
+			 * l'ignorer evite que la valeur oscille entre deux positions */
+			if ((unsigned int)(v - pot_raw[i] + 1) > 2)
+ c46:	ac 01       	movw	r20, r24
+ c48:	4f 5f       	subi	r20, 0xFF	; 255
+ c4a:	5f 4f       	sbci	r21, 0xFF	; 255
+ c4c:	f8 01       	movw	r30, r16
+ c4e:	60 81       	ld	r22, Z
+ c50:	71 81       	ldd	r23, Z+1	; 0x01
+ c52:	46 1b       	sub	r20, r22
+ c54:	57 0b       	sbc	r21, r23
+ c56:	43 30       	cpi	r20, 0x03	; 3
+ c58:	51 05       	cpc	r21, r1
+ c5a:	98 f2       	brcs	.-90     	; 0xc02 <atariPaddlesTick+0xca>
+			{
+				pot_raw[i] = v;
+ c5c:	91 83       	std	Z+1, r25	; 0x01
+ c5e:	80 83       	st	Z, r24
+				v = v/DIVIDER;
+ c60:	b7 01       	movw	r22, r14
+ c62:	0e 94 cd 06 	call	0xd9a	; 0xd9a <__udivmodhi4>
+
+				// Clipping
+				if (v>255)
+					v = 255;
+
+				pot_value[i] = 255-v;	// Invert value
+ c66:	fe 01       	movw	r30, r28
+ c68:	e4 5c       	subi	r30, 0xC4	; 196
+ c6a:	fe 4f       	sbci	r31, 0xFE	; 254
+ c6c:	cb 01       	movw	r24, r22
+ c6e:	6f 3f       	cpi	r22, 0xFF	; 255
+ c70:	71 05       	cpc	r23, r1
+ c72:	19 f0       	breq	.+6      	; 0xc7a <atariPaddlesTick+0x142>
+ c74:	10 f0       	brcs	.+4      	; 0xc7a <atariPaddlesTick+0x142>
+ c76:	8f ef       	ldi	r24, 0xFF	; 255
+ c78:	90 e0       	ldi	r25, 0x00	; 0
+ c7a:	80 95       	com	r24
+ c7c:	80 83       	st	Z, r24
+ c7e:	c1 cf       	rjmp	.-126    	; 0xc02 <atariPaddlesTick+0xca>
+
+00000c80 <atariPaddlesInit>:
+	 * PIN7 = PB5 = VCC  (O,1)
+	 * PIN8 = PD7 = GND  (O,0)
+	 * PIN9 = PC0 = POT0 (I,0) PC2 = (I,0)
+	 */
+	
+	DDRB &= ~((1<<PB2)|(1<<PB3));
+ c80:	84 b1       	in	r24, 0x04	; 4
+ c82:	83 7f       	andi	r24, 0xF3	; 243
+ c84:	84 b9       	out	0x04, r24	; 4
+	DDRB |= (1<<PB5);
+ c86:	25 9a       	sbi	0x04, 5	; 4
+	PORTB |= ((1<<PB2)|(1<<PB3)|(1<<PB5));
+ c88:	85 b1       	in	r24, 0x05	; 5
+ c8a:	8c 62       	ori	r24, 0x2C	; 44
+ c8c:	85 b9       	out	0x05, r24	; 5
+
+	DDRD |= ((1<<PD7));
+ c8e:	57 9a       	sbi	0x0a, 7	; 10
+	PORTD &= ~(1<<PD7);
+ c90:	5f 98       	cbi	0x0b, 7	; 11
+
+	DDRC &= ~((1<<PC2)|(1<<PC3));
+ c92:	87 b1       	in	r24, 0x07	; 7
+ c94:	83 7f       	andi	r24, 0xF3	; 243
+ c96:	87 b9       	out	0x07, r24	; 7
+	PORTC &= ~((1<<PC2)|(1<<PC3));
+ c98:	88 b1       	in	r24, 0x08	; 8
+ c9a:	83 7f       	andi	r24, 0xF3	; 243
+ c9c:	88 b9       	out	0x08, r24	; 8
+
+	DDRC &= ~((1<<PC0)|(1<<PC1));
+ c9e:	87 b1       	in	r24, 0x07	; 7
+ ca0:	8c 7f       	andi	r24, 0xFC	; 252
+ ca2:	87 b9       	out	0x07, r24	; 7
+	PORTC &= ~((1<<PC0)|(1<<PC1));
+ ca4:	88 b1       	in	r24, 0x08	; 8
+ ca6:	8c 7f       	andi	r24, 0xFC	; 252
+ ca8:	88 b9       	out	0x08, r24	; 8
+
+	TCCR1B |= ((1<<CS12));// CPU/256 @ 12MHz = 46.875khz
+ caa:	e1 e8       	ldi	r30, 0x81	; 129
+ cac:	f0 e0       	ldi	r31, 0x00	; 0
+ cae:	80 81       	ld	r24, Z
+ cb0:	84 60       	ori	r24, 0x04	; 4
+ cb2:	80 83       	st	Z, r24
+
+	button_state=button_reported_state=0;
+ cb4:	10 92 70 01 	sts	0x0170, r1	; 0x800170 <button_reported_state>
+ cb8:	10 92 71 01 	sts	0x0171, r1	; 0x800171 <button_state>
+	memset(lock_cnt, 0, sizeof(lock_cnt));
+ cbc:	eb e6       	ldi	r30, 0x6B	; 107
+ cbe:	f1 e0       	ldi	r31, 0x01	; 1
+ cc0:	84 e0       	ldi	r24, 0x04	; 4
+ cc2:	df 01       	movw	r26, r30
+ cc4:	1d 92       	st	X+, r1
+ cc6:	8a 95       	dec	r24
+ cc8:	e9 f7       	brne	.-6      	; 0xcc4 <atariPaddlesInit+0x44>
+	lock_mask = 0;
+ cca:	10 92 6f 01 	sts	0x016F, r1	; 0x80016f <lock_mask>
+
+	/* Interruptions de changement de broche pour les deux axes */
+	PCMSK1 |= ((1<<PCINT8)|(1<<PCINT9));	// PC0, PC1
+ cce:	ec e6       	ldi	r30, 0x6C	; 108
+ cd0:	f0 e0       	ldi	r31, 0x00	; 0
+ cd2:	80 81       	ld	r24, Z
+ cd4:	83 60       	ori	r24, 0x03	; 3
+ cd6:	80 83       	st	Z, r24
+	PCICR |= (1<<PCIE1);
+ cd8:	e8 e6       	ldi	r30, 0x68	; 104
+ cda:	f0 e0       	ldi	r31, 0x00	; 0
+ cdc:	80 81       	ld	r24, Z
+ cde:	82 60       	ori	r24, 0x02	; 2
+ ce0:	80 83       	st	Z, r24
+
+	atariPaddlesStartPot(0);
+ ce2:	80 e0       	ldi	r24, 0x00	; 0
+ ce4:	0e 94 6a 05 	call	0xad4	; 0xad4 <atariPaddlesStartPot>
+	atariPaddlesStartPot(1);
+ ce8:	81 e0       	ldi	r24, 0x01	; 1
+ cea:	0e 94 6a 05 	call	0xad4	; 0xad4 <atariPaddlesStartPot>
+
+	return 0;
+}
+ cee:	80 e0       	ldi	r24, 0x00	; 0
+ cf0:	08 95       	ret
+
+00000cf2 <atariPaddlesGetGamepad>:
+	.tick					=	atariPaddlesTick,
+};
+
+Gamepad *atariPaddlesGetGamepad(void)
+{
+	atariPaddlesJoy.reportDescriptor = (void*)atariPaddles_usbHidReportDescriptor;
+ cf2:	e4 e2       	ldi	r30, 0x24	; 36
+ cf4:	f1 e0       	ldi	r31, 0x01	; 1
+ cf6:	8c ed       	ldi	r24, 0xDC	; 220
+ cf8:	90 e0       	ldi	r25, 0x00	; 0
+ cfa:	95 83       	std	Z+5, r25	; 0x05
+ cfc:	84 83       	std	Z+4, r24	; 0x04
+	atariPaddlesJoy.deviceDescriptor = (void*)atariPaddles_usbDescrDevice;
+ cfe:	8a ec       	ldi	r24, 0xCA	; 202
+ d00:	90 e0       	ldi	r25, 0x00	; 0
+ d02:	91 87       	std	Z+9, r25	; 0x09
+ d04:	80 87       	std	Z+8, r24	; 0x08
+
+	return &atariPaddlesJoy;
+}
+ d06:	cf 01       	movw	r24, r30
+ d08:	08 95       	ret
+
+00000d0a <__vector_4>:
+
+/* ISR_NOBLOCK: l'interruption USB (INT0) reste prioritaire, comme le demande
+ * V-USB; seules les quelques instructions ci-dessous sont protegees. */
+ISR(PCINT1_vect, ISR_NOBLOCK)
+{
+ d0a:	78 94       	sei
+ d0c:	1f 92       	push	r1
+ d0e:	0f 92       	push	r0
+ d10:	0f b6       	in	r0, 0x3f	; 63
+ d12:	0f 92       	push	r0
+ d14:	11 24       	eor	r1, r1
+ d16:	2f 93       	push	r18
+ d18:	3f 93       	push	r19
+ d1a:	4f 93       	push	r20
+ d1c:	5f 93       	push	r21
+ d1e:	8f 93       	push	r24
+ d20:	9f 93       	push	r25
+	unsigned int now;
+
+	cli();
+ d22:	f8 94       	cli
+	now = TCNT1;
+ d24:	80 91 84 00 	lds	r24, 0x0084	; 0x800084 <__DATA_REGION_ORIGIN__+0x24>
+ d28:	90 91 85 00 	lds	r25, 0x0085	; 0x800085 <__DATA_REGION_ORIGIN__+0x25>
+	if (PINC & (1<<PC0))
+ d2c:	30 9b       	sbis	0x06, 0	; 6
+ d2e:	14 c0       	rjmp	.+40     	; 0xd58 <__vector_4+0x4e>
+static unsigned int pot_raw[2] = {POT_NONE, POT_NONE};	/* derniere duree acceptee */
+
+/* A appeler interruptions masquees */
+static inline void potEdge(unsigned char axis, unsigned int now)
+{
+	if (pot_pending & (1<<axis))
+ d30:	20 91 6a 01 	lds	r18, 0x016A	; 0x80016a <pot_pending>
+ d34:	20 ff       	sbrs	r18, 0
+ d36:	10 c0       	rjmp	.+32     	; 0xd58 <__vector_4+0x4e>
+	{
+		pot_width[axis] = now - pot_start[axis];
+ d38:	20 91 66 01 	lds	r18, 0x0166	; 0x800166 <pot_start>
+ d3c:	30 91 67 01 	lds	r19, 0x0167	; 0x800167 <pot_start+0x1>
+ d40:	ac 01       	movw	r20, r24
+ d42:	42 1b       	sub	r20, r18
+ d44:	53 0b       	sbc	r21, r19
+ d46:	50 93 63 01 	sts	0x0163, r21	; 0x800163 <pot_width+0x1>
+ d4a:	40 93 62 01 	sts	0x0162, r20	; 0x800162 <pot_width>
+		pot_pending &= ~(1<<axis);
+ d4e:	20 91 6a 01 	lds	r18, 0x016A	; 0x80016a <pot_pending>
+ d52:	2e 7f       	andi	r18, 0xFE	; 254
+ d54:	20 93 6a 01 	sts	0x016A, r18	; 0x80016a <pot_pending>
+
+	cli();
+	now = TCNT1;
+	if (PINC & (1<<PC0))
+		potEdge(0, now);
+	if (PINC & (1<<PC1))
+ d58:	31 9b       	sbis	0x06, 1	; 6
+ d5a:	13 c0       	rjmp	.+38     	; 0xd82 <__vector_4+0x78>
+static unsigned int pot_raw[2] = {POT_NONE, POT_NONE};	/* derniere duree acceptee */
+
+/* A appeler interruptions masquees */
+static inline void potEdge(unsigned char axis, unsigned int now)
+{
+	if (pot_pending & (1<<axis))
+ d5c:	20 91 6a 01 	lds	r18, 0x016A	; 0x80016a <pot_pending>
+ d60:	21 ff       	sbrs	r18, 1
+ d62:	0f c0       	rjmp	.+30     	; 0xd82 <__vector_4+0x78>
+	{
+		pot_width[axis] = now - pot_start[axis];
+ d64:	20 91 68 01 	lds	r18, 0x0168	; 0x800168 <pot_start+0x2>
+ d68:	30 91 69 01 	lds	r19, 0x0169	; 0x800169 <pot_start+0x3>
+ d6c:	82 1b       	sub	r24, r18
+ d6e:	93 0b       	sbc	r25, r19
+ d70:	90 93 65 01 	sts	0x0165, r25	; 0x800165 <pot_width+0x3>
+ d74:	80 93 64 01 	sts	0x0164, r24	; 0x800164 <pot_width+0x2>
+		pot_pending &= ~(1<<axis);
+ d78:	80 91 6a 01 	lds	r24, 0x016A	; 0x80016a <pot_pending>
+ d7c:	8d 7f       	andi	r24, 0xFD	; 253
+ d7e:	80 93 6a 01 	sts	0x016A, r24	; 0x80016a <pot_pending>
+	now = TCNT1;
+	if (PINC & (1<<PC0))
+		potEdge(0, now);
+	if (PINC & (1<<PC1))
+		potEdge(1, now);
+	sei();
+ d82:	78 94       	sei
+}
+ d84:	9f 91       	pop	r25
+ d86:	8f 91       	pop	r24
+ d88:	5f 91       	pop	r21
+ d8a:	4f 91       	pop	r20
+ d8c:	3f 91       	pop	r19
+ d8e:	2f 91       	pop	r18
+ d90:	0f 90       	pop	r0
+ d92:	0f be       	out	0x3f, r0	; 63
+ d94:	0f 90       	pop	r0
+ d96:	1f 90       	pop	r1
+ d98:	18 95       	reti
+
+00000d9a <__udivmodhi4>:
+ d9a:	aa 1b       	sub	r26, r26
+ d9c:	bb 1b       	sub	r27, r27
+ d9e:	51 e1       	ldi	r21, 0x11	; 17
+ da0:	07 c0       	rjmp	.+14     	; 0xdb0 <__udivmodhi4_ep>
+
+00000da2 <__udivmodhi4_loop>:
+ da2:	aa 1f       	adc	r26, r26
+ da4:	bb 1f       	adc	r27, r27
+ da6:	a6 17       	cp	r26, r22
+ da8:	b7 07       	cpc	r27, r23
+ daa:	10 f0       	brcs	.+4      	; 0xdb0 <__udivmodhi4_ep>
+ dac:	a6 1b       	sub	r26, r22
+ dae:	b7 0b       	sbc	r27, r23
+
+00000db0 <__udivmodhi4_ep>:
+ db0:	88 1f       	adc	r24, r24
+ db2:	99 1f       	adc	r25, r25
+ db4:	5a 95       	dec	r21
+ db6:	a9 f7       	brne	.-22     	; 0xda2 <__udivmodhi4_loop>
+ db8:	80 95       	com	r24
+ dba:	90 95       	com	r25
+ dbc:	bc 01       	movw	r22, r24
+ dbe:	cd 01       	movw	r24, r26
+ dc0:	08 95       	ret
+
+00000dc2 <_exit>:
+ dc2:	f8 94       	cli
+
+00000dc4 <__stop_program>:
+ dc4:	ff cf       	rjmp	.-2      	; 0xdc4 <__stop_program>

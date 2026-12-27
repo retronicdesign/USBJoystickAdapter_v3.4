@@ -95,25 +95,28 @@ static Gamepad *curGamepad;
 static void hardwareInit(void)
 {
 	/* PIN1 = PB0   = (I,0) nc
-	 * PIN2 = PB1   = (I,0) Joy2 select GND
+	 * PIN2 = PB1   = (I,0) Joy2 select (unused, left floating)
 	 * PIN3 = PB2   = (I,1) UP
 	 * PIN4 = PB3   = (I,1) FIRE
-	 * PIN5 = PB4   = (I,1) LEFT
-	 * PIN6 = PC0&2 = (I,0) nc
-	 * PIN7 = PC1&3 = (O,0) Joy1 select GND
-	 * PIN8 = PB5   = (I,1) DOWN
-	 * PIN9 = PD7   = (I,1) RIGHT
+	 * PIN5 = PC3   = (I,1) LEFT, PC1 = (I,1)
+	 * PIN6 = PB4   = (I,0) nc
+	 * PIN7 = PB5   = (O,0) Joy1 select GND
+	 * PIN8 = PD7   = (I,1) DOWN
+	 * PIN9 = PC2   = (I,1) RIGHT, PC0 = (I,1)
+	 *
+	 * v3.4.1: pins 5 to 9 were assigned to the wrong ports
 	 */
 	
-	DDRB &= ~((1<<PB0)|(1<<PB1)|(1<<PB2)|(1<<PB3)|(1<<PB4)|(1<<PB5));
-	PORTB |= ((1<<PB2)|(1<<PB3)|(1<<PB4)|(1<<PB5));
-	PORTB &= ~((1<<PB0)|(1<<PB1));
+	DDRB &= ~((1<<PB0)|(1<<PB1)|(1<<PB2)|(1<<PB3)|(1<<PB4));
+	PORTB |= ((1<<PB2)|(1<<PB3));
+	PORTB &= ~((1<<PB0)|(1<<PB1)|(1<<PB4)|(1<<PB5));
+	DDRB |= (1<<PB5);
+
+	DDRC &= ~((1<<PC0)|(1<<PC1)|(1<<PC2)|(1<<PC3));
+	PORTC |= ((1<<PC0)|(1<<PC1)|(1<<PC2)|(1<<PC3));
 
 	DDRD &= ~(1<<PD7);
 	PORTD |= (1<<PD7);
-
-	DDRC |= ((1<<PC3)|(1<<PC1));
-	PORTC &= ~((1<<PC1)|(1<<PC3));
 
 	/* Usb pin are init as outputs */  
 	DDRD |= ((1<<PD0)|(1<<PD2));   

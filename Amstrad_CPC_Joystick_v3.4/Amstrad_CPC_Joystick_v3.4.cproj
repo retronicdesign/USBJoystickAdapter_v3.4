@@ -14,7 +14,7 @@
     <OutputFileName>Amstrad_CPC_Joystick_v3.4</OutputFileName>
     <OutputFileExtension>.elf</OutputFileExtension>
     <OutputDirectory>$(MSBuildProjectDirectory)\$(Configuration)</OutputDirectory>
-    <ToolchainFlavour>WinAVR</ToolchainFlavour>
+    <ToolchainFlavour>avr-gcc-7.3.0</ToolchainFlavour>
     <avrtool />
     <KeepTimersRunning>true</KeepTimersRunning>
     <OverrideVtor>false</OverrideVtor>

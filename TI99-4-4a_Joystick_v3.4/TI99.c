@@ -48,34 +48,42 @@ volatile unsigned char last_reported_state=0;
 static unsigned char lock_mask = 0;
 static unsigned char lock_cnt[NUM_INPUTS];
 
+/* last_update_state format:
+ *
+ * 7     6 5    4    3    2  1 0
+ * RIGHT x DOWN LEFT FIRE UP x x
+ */
 static inline unsigned char readInputs(void)
 {
-	return ((PINB&0x3c) | (PIND&0x80));
+	return ((PINB&((1<<PB2)|(1<<PB3))) | ((PINC&(1<<PC3))<<1) | ((PIND&(1<<PD7))>>2) | ((PINC&(1<<PC2))<<5));
 }
 
 static char TI99StyleInit(void)
 {
 
 	/* PIN1 = PB0   = (I,0) nc
-	 * PIN2 = PB1   = (I,0) Joy2 select GND (unused)
+	 * PIN2 = PB1   = (I,0) Joy2 select (unused, left floating)
 	 * PIN3 = PB2   = (I,1) UP
 	 * PIN4 = PB3   = (I,1) FIRE
-	 * PIN5 = PB4   = (I,1) LEFT
-	 * PIN6 = PC0&2 = (I,0) nc
-	 * PIN7 = PC1&3 = (O,0) Joy1 select GND
-	 * PIN8 = PB5   = (I,1) DOWN
-	 * PIN9 = PD7   = (I,1) RIGHT
+	 * PIN5 = PC3   = (I,1) LEFT, PC1 = (I,1)
+	 * PIN6 = PB4   = (I,0) nc
+	 * PIN7 = PB5   = (O,0) Joy1 select GND
+	 * PIN8 = PD7   = (I,1) DOWN
+	 * PIN9 = PC2   = (I,1) RIGHT, PC0 = (I,1)
+	 *
+	 * v3.4.1: pins 5 to 9 were assigned to the wrong ports
 	 */
 	
-	DDRB &= ~((1<<PB0)|(1<<PB1)|(1<<PB2)|(1<<PB3)|(1<<PB4)|(1<<PB5));
-	PORTB |= ((1<<PB2)|(1<<PB3)|(1<<PB4)|(1<<PB5));
-	PORTB &= ~((1<<PB0)|(1<<PB1));
+	DDRB &= ~((1<<PB0)|(1<<PB1)|(1<<PB2)|(1<<PB3)|(1<<PB4));
+	PORTB |= ((1<<PB2)|(1<<PB3));
+	PORTB &= ~((1<<PB0)|(1<<PB1)|(1<<PB4)|(1<<PB5));
+	DDRB |= (1<<PB5);
+
+	DDRC &= ~((1<<PC0)|(1<<PC1)|(1<<PC2)|(1<<PC3));
+	PORTC |= ((1<<PC0)|(1<<PC1)|(1<<PC2)|(1<<PC3));
 
 	DDRD &= ~(1<<PD7);
 	PORTD |= (1<<PD7);
-
-	DDRC |= ((1<<PC3)|(1<<PC1));
-	PORTC &= ~((1<<PC1)|(1<<PC3));
 
 	_delay_us(10);	/* laisser les pull-ups stabiliser les lignes */
 	last_update_state = 0;

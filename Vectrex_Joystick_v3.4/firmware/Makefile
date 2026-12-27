@@ -1,0 +1,183 @@
+################################################################################
+# Automatically-generated file. Do not edit!
+################################################################################
+
+SHELL := cmd.exe
+RM := rm -rf
+
+USER_OBJS :=
+
+LIBS := 
+PROJ := 
+
+O_SRCS := 
+C_SRCS := 
+S_SRCS := 
+S_UPPER_SRCS := 
+OBJ_SRCS := 
+ASM_SRCS := 
+PREPROCESSING_SRCS := 
+OBJS := 
+OBJS_AS_ARGS := 
+C_DEPS := 
+C_DEPS_AS_ARGS := 
+EXECUTABLES := 
+OUTPUT_FILE_PATH :=
+OUTPUT_FILE_PATH_AS_ARGS :=
+AVR_APP_PATH :=$$$AVR_APP_PATH$$$
+QUOTE := "
+ADDITIONAL_DEPENDENCIES:=
+OUTPUT_FILE_DEP:=
+LIB_DEP:=
+LINKER_SCRIPT_DEP:=
+
+# Every subdirectory with source files must be described here
+SUBDIRS := 
+
+
+# Add inputs and outputs from these tool invocations to the build variables 
+C_SRCS +=  \
+../../usbdrv/oddebug.c \
+../../usbdrv/usbdrv.c \
+../devdesc.c \
+../main.c \
+../vectrex.c
+
+
+PREPROCESSING_SRCS +=  \
+../../usbdrv/usbdrvasm.S
+
+
+ASM_SRCS += 
+
+
+OBJS +=  \
+oddebug.o \
+usbdrv.o \
+usbdrvasm.o \
+devdesc.o \
+main.o \
+vectrex.o
+
+OBJS_AS_ARGS +=  \
+oddebug.o \
+usbdrv.o \
+usbdrvasm.o \
+devdesc.o \
+main.o \
+vectrex.o
+
+C_DEPS +=  \
+oddebug.d \
+usbdrv.d \
+usbdrvasm.d \
+devdesc.d \
+main.d \
+vectrex.d
+
+C_DEPS_AS_ARGS +=  \
+oddebug.d \
+usbdrv.d \
+usbdrvasm.d \
+devdesc.d \
+main.d \
+vectrex.d
+
+OUTPUT_FILE_PATH +=Vectrex_Joystick_v3.4.elf
+
+OUTPUT_FILE_PATH_AS_ARGS +=Vectrex_Joystick_v3.4.elf
+
+ADDITIONAL_DEPENDENCIES:=
+
+OUTPUT_FILE_DEP:= ./makedep.mk
+
+LIB_DEP+= 
+
+LINKER_SCRIPT_DEP+= 
+
+
+# AVR32/GNU C Compiler
+
+
+
+
+
+
+
+
+
+
+
+./%.o: ../../usbdrv/%.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 7.3.0
+	$(QUOTE)D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DF_CPU=12000000UL  -I".." -I"..\..\usbdrv" -I"D:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.2.150\include"  -Os -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -Wall  -mmcu=atmega328p  -c -gdwarf-2 -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+./%.o: .././%.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 7.3.0
+	$(QUOTE)D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DF_CPU=12000000UL  -I".." -I"..\..\usbdrv" -I"D:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.2.150\include"  -Os -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -Wall  -mmcu=atmega328p  -c -gdwarf-2 -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+
+
+# AVR32/GNU Preprocessing Assembler
+
+
+
+# AVR32/GNU Assembler
+./usbdrvasm.o: ../../usbdrv/usbdrvasm.S
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU Assembler : 7.3.0
+	$(QUOTE)D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-gcc.exe$(QUOTE) -Wa,-gdwarf2 -x assembler-with-cpp -c  -mmcu=atmega328p  -Wall -gdwarf-2 -std=gnu99                                                                                                         -DF_CPU=12000000UL -Os -funsigned-char -funsigned-bitfields -fpack-struct -fshort-enums -Wall -gdwarf-2 -std=gnu99                                                                                                         -DF_CPU=12000000UL -Os -funsigned-char -funsigned-bitfields -fpack-struct -fshort-enums -I ".." -I "..\..\usbdrv" -I "D:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.2.150\include"  -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+
+./%.o: ../../usbdrv/%.S
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU Assembler : 7.3.0
+	$(QUOTE)D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-gcc.exe$(QUOTE) -Wa,-gdwarf2 -x assembler-with-cpp -c  -mmcu=atmega328p  -Wall -gdwarf-2 -std=gnu99                                                                                                         -DF_CPU=12000000UL -Os -funsigned-char -funsigned-bitfields -fpack-struct -fshort-enums -Wall -gdwarf-2 -std=gnu99                                                                                                         -DF_CPU=12000000UL -Os -funsigned-char -funsigned-bitfields -fpack-struct -fshort-enums -I ".." -I "..\..\usbdrv" -I "D:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.2.150\include"  -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+
+
+
+ifneq ($(MAKECMDGOALS),clean)
+ifneq ($(strip $(C_DEPS)),)
+-include $(C_DEPS)
+endif
+endif
+
+# Add inputs and outputs from these tool invocations to the build variables 
+
+# All Target
+all: $(OUTPUT_FILE_PATH) $(ADDITIONAL_DEPENDENCIES)
+
+$(OUTPUT_FILE_PATH): $(OBJS) $(USER_OBJS) $(OUTPUT_FILE_DEP) $(LIB_DEP) $(LINKER_SCRIPT_DEP)
+	@echo Building target: $@
+	@echo Invoking: AVR/GNU Linker : 7.3.0
+	$(QUOTE)D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-gcc.exe$(QUOTE) -o$(OUTPUT_FILE_PATH_AS_ARGS) $(OBJS_AS_ARGS) $(USER_OBJS) $(LIBS) -Wl,-Map="Vectrex_Joystick_v3.4.map" -Wl,--start-group  -Wl,--end-group -Wl,-section-start=.bootloader=0x7000   -mmcu=atmega328p   
+	@echo Finished building target: $@
+	"D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-objcopy.exe" -O ihex -R .eeprom -R .fuse -R .lock -R .signature -R .user_signatures  "Vectrex_Joystick_v3.4.elf" "Vectrex_Joystick_v3.4.hex"
+	"D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-objcopy.exe" -j .eeprom  --set-section-flags=.eeprom=alloc,load --change-section-lma .eeprom=0  --no-change-warnings -O ihex "Vectrex_Joystick_v3.4.elf" "Vectrex_Joystick_v3.4.eep" || exit 0
+	"D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-objdump.exe" -h -S "Vectrex_Joystick_v3.4.elf" > "Vectrex_Joystick_v3.4.lss"
+	"D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-objcopy.exe" -O srec -R .eeprom -R .fuse -R .lock -R .signature -R .user_signatures "Vectrex_Joystick_v3.4.elf" "Vectrex_Joystick_v3.4.srec"
+	"D:\Users\Francis\Documents\ArduinoData\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\avr-size.exe" "Vectrex_Joystick_v3.4.elf"
+	
+	
+
+
+
+
+
+# Other Targets
+clean:
+	-$(RM) $(OBJS_AS_ARGS) $(EXECUTABLES)  
+	-$(RM) $(C_DEPS_AS_ARGS)   
+	rm -rf "Vectrex_Joystick_v3.4.elf" "Vectrex_Joystick_v3.4.a" "Vectrex_Joystick_v3.4.hex" "Vectrex_Joystick_v3.4.lss" "Vectrex_Joystick_v3.4.eep" "Vectrex_Joystick_v3.4.map" "Vectrex_Joystick_v3.4.srec" "Vectrex_Joystick_v3.4.usersignatures"
+	

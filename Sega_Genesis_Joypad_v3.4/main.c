@@ -133,11 +133,11 @@ static void hardwareInit(void)
 	TCCR0B = (1<<CS02)|(1<<CS00);
 
 	/* Controller poll timer. Period = (OCR2A+1) * 1024 / 12MHz.
-	 * The ~400us read leaves (period - 400us) of quiet-HIGH idle between reads,
+	 * The period restarts after each read: it is the quiet-HIGH idle between reads,
 	 * which is when the 6-button pad's internal counter times out and resets.
 	 *
 	 * Sizing the idle for a real Sega 6-button pad needs ~1.5ms of quiet-HIGH to reset.
-	 * OCR2A=22 -> ~1.9ms period -> ~1.5ms idle.
+	 * OCR2A=22 -> ~1.9ms of idle.
 	 *
 	 * Latency cost is negligible: USB_CFG_INTR_POLL_INTERVAL is 10ms, so the host
 	 * only collects a report every 10ms regardless of how fast we poll. */
@@ -324,9 +324,10 @@ __attribute__ ((OS_main)) int main(void)
 		 * direct-wired joysticks the pad is NOT read on every loop iteration:
 		 * timer 2 keeps pacing the reads.
 		 *
-		 * SegaUpdate() masks the interrupts for ~400us, so no read is started
-		 * while a report is waiting for the host: its IN token would be lost. */
-		if (mustPollController() && usbInterruptIsReady())
+		 * v3.4.1: SegaUpdate() no longer blocks the interrupts, so the pad can
+		 * also be read while a report is waiting: the host then gets the newest
+		 * state. */
+		if (mustPollController())
 		{
 			clrPollController();
 			if (curGamepad->tick)
@@ -334,7 +335,7 @@ __attribute__ ((OS_main)) int main(void)
 			curGamepad->update();
 
 			/* Restart the period: a read that was delayed can never be followed
-			 * too closely by the next one, so the pad always gets its ~1.5ms of
+			 * too closely by the next one, so the pad always gets its ~1.9ms of
 			 * quiet-HIGH (see hardwareInit). */
 			TCNT2 = 0;
 			clrPollController();

@@ -98,6 +98,10 @@ static char SegaInit(void)
 	DDRD |= ((1<<PD7));
 	PORTD &= ~(1<<PD7);
 
+	/* Timer 1 runs freely at F_CPU: used to time the read (see SegaUpdate) */
+	TCCR1A = 0;
+	TCCR1B = (1<<CS10);
+
 	return 0;
 }
 
@@ -107,20 +111,37 @@ static char SegaInit(void)
  * 0  0  0     0    MODE  X  Y Z START BUTA BUTC BUTB RIGHT LEFT DOWN UP
  */
 
+/* v3.4.1: the read is no longer done with the interrupts blocked.
+ *
+ * V-USB allows them to be off for 25 cycles (2us) at most (see usbdrv.h). The
+ * whole read took ~400us, so any request from the host falling in it was lost:
+ * the host saw transmission errors and the pad felt jerky.
+ *
+ * The reason for blocking them remains (a read cut by the USB interrupt must
+ * not be trusted), so the read is timed instead: if it took longer than it
+ * should, an interrupt happened in the middle and the sample is thrown away.
+ * The next read comes after the usual quiet-HIGH period. After MAX_CUTS samples
+ * lost in a row the read is used anyway, so the pad can never freeze.
+ */
+#define STEP_US			20		/* time for the pad to follow SELECT */
+#define READ_MAX_CYCLES	((8*STEP_US+30)*(F_CPU/1000000UL))	/* the shortest USB interrupt is ~35us */
+#define MAX_CUTS		4
+
+static unsigned char cuts=0;
+
 static void SegaUpdate(void)
 {
 	unsigned int state = 0;	/* v3.4: lecture brute, puis acceptState() */
-	unsigned int i;
-	unsigned char sreg;
+	unsigned int start;
+	unsigned char i, type = 0x0F;
 
-	sreg = SREG;
-	cli();
+	start = TCNT1;
 
 	for(i=0;i<4;i++)
 	{
 		SELECT_HIGH();
 
-		_delay_us(50);
+		_delay_us(STEP_US);
 
 		if(i==0)	// Read UP/DOWN/LEFT/RIGHT/BUTB/BUTC
 		{
@@ -134,7 +155,7 @@ static void SegaUpdate(void)
 
 		SELECT_LOW();
 
-		_delay_us(50);
+		_delay_us(STEP_US);
 
 		if(i==0)	// Read BUTA/START
 		{
@@ -143,15 +164,18 @@ static void SegaUpdate(void)
 
 		if(i==2)	// Test 6 or 3 button controller (3rd SELECT-LOW pulse: 6-btn pad drives D0-D3 all low)
 		{
-			but3_6=(PINB&0x0F);
+			type=(PINB&0x0F);
 		}
 
 	}
 
 	SELECT_HIGH();	/* 8th edge realigns the pad counter; leaves SELECT idling HIGH */
 
-	SREG = sreg;
+	if ((uint16_t)(TCNT1 - start) > READ_MAX_CYCLES && ++cuts < MAX_CUTS)
+		return;		/* cut by the USB interrupt: keep the previous state */
+	cuts = 0;
 
+	but3_6 = type;
 	acceptState(state);
 }
 
