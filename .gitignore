@@ -1,0 +1,8 @@
+# Fichiers temporaires de compilation (Atmel Studio)
+*.o
+*.d
+*.lss
+*.map
+*.srec
+*.eep
+makedep.mk
