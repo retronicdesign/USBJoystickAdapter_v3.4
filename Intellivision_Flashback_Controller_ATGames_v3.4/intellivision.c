@@ -39,18 +39,18 @@ static void intellivisionTick(void);
 static unsigned char last_update_state=0;
 static unsigned char last_reported_state=0;
 
-/* ---- Anti-rebond par stabilisation (v3.4) ---------------------------------
- * Contrairement aux manettes a contacts independants, chaque touche ou
- * direction Intellivision est un CODE sur plusieurs fils. Les contacts ne se
- * ferment pas exactement en meme temps: accepter le premier front tout de
- * suite enverrait un code intermediaire (ex.: K1 vu un instant comme
- * "disque S"), donc un faux appui. Un nouveau code est accepte des qu'il est
- * reste stable pendant SETTLE_TICKS ticks du timer 2 (~0.6 ms chacun).
- */
-#define SETTLE_TICKS	3		/* 1.2 a 1.8 ms */
+/* v3.4.1: lecture et presentation comme en v3.3. L'etat des fils est lu a chaque
+ * tick du timer 2 (~0.6 ms) et envoye tel quel, sans filtre: les boutons 1 a 24
+ * gardent leur position et leur comportement, y compris les 8 bits bruts.
+ *
+ * Les 3 combinaisons de commande (voir plus bas) doivent etre tenues COMBO_TICKS,
+ * pour qu'un glissement d'une touche a l'autre ne ferme pas l'emulateur. */
+#define COMBO_TICKS		84		/* ~50 ms */
 
-static unsigned char candidate = 0;
-static unsigned char settle_cnt = 0;
+static unsigned char sample_now = 1;
+static unsigned char combo = 0;				/* boutons 25-27 */
+static unsigned char combo_reported = 0;
+static unsigned char combo_cnt = 0;
 
 static inline unsigned char readInputs(void)
 {
@@ -119,8 +119,9 @@ static char intellivisionInit(void)
 
 	_delay_us(10);	/* laisser les pull-ups stabiliser les lignes */
 	last_update_state = 0;
-	candidate = 0;
-	settle_cnt = 0;
+	sample_now = 1;
+	combo = 0;
+	combo_cnt = 0;
 
 	return 0;
 }
@@ -128,30 +129,51 @@ static char intellivisionInit(void)
 /* Appelee a chaque tour de la boucle principale (quelques us) */
 static void intellivisionUpdate(void)
 {
-	unsigned char raw = readInputs();
-
-	if (raw != candidate)
+	if (sample_now)
 	{
-		candidate = raw;				/* le code bouge encore: on repart */
-		settle_cnt = SETTLE_TICKS;
+		sample_now = 0;
+		last_update_state = readInputs();
 	}
-	else if (settle_cnt == 0)
-		last_update_state = candidate;	/* code stable: accepte */
+}
+
+/* Combinaisons du clavier numerique, boutons 25 a 27 */
+static unsigned char readCombo(void)
+{
+	switch(last_update_state ^ 0xff)
+	{
+		case 0b00010101: return 0b00000001; //[K4+Clear] to Btn 25 (Pause)
+		case 0b00100101: return 0b00000010; //[K5+K0] to Btn 26 (Reset)
+		case 0b01000101: return 0b00000100; //[K6+Enter] to Btn 27 (Quit)
+	}
+	return 0;
 }
 
 /* Appelee a chaque tick du timer 2 */
 static void intellivisionTick(void)
 {
-	if (settle_cnt)
-		settle_cnt--;
+	static unsigned char previous = 0;
+	unsigned char c = readCombo();
+
+	if (c != previous)
+	{
+		previous = c;
+		combo_cnt = 0;
+		combo = 0;
+	}
+	else if (c && combo_cnt < COMBO_TICKS)
+	{
+		if (++combo_cnt == COMBO_TICKS)
+			combo = c;
+	}
+	sample_now = 1;
 }
 
 static char intellivisionChanged(char id)
 {
-	return (last_update_state != last_reported_state);
+	return (last_update_state != last_reported_state) || (combo != combo_reported);
 }
 
-#define REPORT_SIZE 5
+#define REPORT_SIZE 6
 
 static char intellivisionBuildReport(unsigned char *reportBuffer, char id)
 {
@@ -225,6 +247,7 @@ static char intellivisionBuildReport(unsigned char *reportBuffer, char id)
  		* [2] Btn 1-8
 		* [3] Btn 9-16
 		* [4] Raw controller input with no interpretation (8 bits)
+		* [5] Btn 25-27: keypad combinations, 5 unused bits
  		*/
 
 		reportBuffer[0] = x;
@@ -233,8 +256,11 @@ static char intellivisionBuildReport(unsigned char *reportBuffer, char id)
 		reportBuffer[3] = but[1];
 		reportBuffer[4] = tmp;
 
+		reportBuffer[5] = combo;
+
 	}
 	last_reported_state = last_update_state;
+	combo_reported = combo;
 
 	return REPORT_SIZE;
 }
@@ -256,12 +282,15 @@ const char intellivision_usbHidReportDescriptor[] PROGMEM = {
     0xc0,                          // END_COLLECTION
     0x05, 0x09,                    // USAGE_PAGE (Button)
     0x19, 1,                       //   USAGE_MINIMUM (Button 1)
-	0x29, 24,               	   //   USAGE_MAXIMUM (Button 24)
+	0x29, 27,               	   //   USAGE_MAXIMUM (Button 27)
     0x15, 0x00,                    //   LOGICAL_MINIMUM (0)
     0x25, 0x01,                    //   LOGICAL_MAXIMUM (1)
     0x75, 1,                  	   //   REPORT_SIZE (1)
-    0x95, 24,                      //   REPORT_COUNT (24)
+    0x95, 27,                      //   REPORT_COUNT (27)
     0x81, 0x02,                    // INPUT (Data,Var,Abs)
+    0x95, 5,                       //   REPORT_COUNT (5)
+    0x81, 0x03,                    // INPUT (Cnst,Var,Abs), padding
+	0x95, 0x01,                    //   REPORT_COUNT (1)
 	0x09, 0x00,                    //     USAGE (Undefined) // Used to trig bootloader when SET FEATURE
     0x15, 0x00,                    //     LOGICAL_MINIMUM (0)
     0x26, 0xff, 0x00,              //     LOGICAL_MAXIMUM (255)
