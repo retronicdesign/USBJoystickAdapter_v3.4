@@ -1,4 +1,4 @@
-/* TI99 4/4a joystick to USB
+/* TI99 4/4a dual joystick to USB (2 controllers)
  * Copyright (C) 2011-2026 Francis-Olivier Gradel, B.Eng., Retronic Design
  *
  * Using V-USB code from OBJECTIVE DEVELOPMENT Software GmbH. http://www.obdev.at/products/vusb/
@@ -33,8 +33,16 @@ static char TI99StyleChanged(char id);
 static char TI99StyleBuildReport(unsigned char *reportBuffer, char id);
 static void TI99StyleTick(void);
 
-volatile unsigned char last_update_state=0;
-volatile unsigned char last_reported_state=0;
+/* v3.4.1: les deux joysticks du TI-99 partagent les 5 lignes de direction et de
+ * tir. Une broche de selection par joystick (7 = joystick 1, 2 = joystick 2) les
+ * met a la masse a tour de role. La broche non choisie reste en l'air, et non a
+ * +5V: sans diodes dans les joysticks, deux boutons enfonces en meme temps
+ * mettraient sinon +5V et la masse en court-circuit. */
+#define NUM_JOYSTICKS	2
+
+static unsigned char last_update_state[NUM_JOYSTICKS];
+static unsigned char last_reported_state[NUM_JOYSTICKS];
+static unsigned char selected;				/* joystick en lecture, 0 ou 1 */
 
 /* ---- Anti-rebond "eager" (v3.4) ------------------------------------------
  * Meme principe que ataristyle.c : un changement est pris en compte
@@ -45,8 +53,8 @@ volatile unsigned char last_reported_state=0;
 #define NUM_INPUTS		8
 #define DEBOUNCE_TICKS	8		/* 8 x 0.6 ms ~= 4.8 ms */
 
-static unsigned char lock_mask = 0;
-static unsigned char lock_cnt[NUM_INPUTS];
+static unsigned char lock_mask[NUM_JOYSTICKS];
+static unsigned char lock_cnt[NUM_JOYSTICKS][NUM_INPUTS];
 
 /* last_update_state format:
  *
@@ -58,76 +66,112 @@ static inline unsigned char readInputs(void)
 	return ((PINB&((1<<PB2)|(1<<PB3))) | ((PINC&(1<<PC3))<<1) | ((PIND&(1<<PD7))>>2) | ((PINC&(1<<PC2))<<5));
 }
 
+/* Choisit le joystick a lire au prochain passage */
+static void selectJoystick(unsigned char joy)
+{
+	/* plus aucun joystick choisi */
+	DDRB &= ~((1<<PB1)|(1<<PB5));
+
+	/* les lignes encore basses remontent tout de suite, sans attendre les pull-ups */
+	DDRB |= ((1<<PB2)|(1<<PB3));
+	DDRC |= ((1<<PC2)|(1<<PC3));
+	DDRD |= (1<<PD7);
+	_delay_us(1);
+	DDRB &= ~((1<<PB2)|(1<<PB3));
+	DDRC &= ~((1<<PC2)|(1<<PC3));
+	DDRD &= ~(1<<PD7);
+
+	if (joy == 0)
+		DDRB |= (1<<PB5);		/* broche 7 a la masse */
+	else
+		DDRB |= (1<<PB1);		/* broche 2 a la masse */
+
+	selected = joy;
+}
+
 static char TI99StyleInit(void)
 {
-
-	/* PIN1 = PB0   = (I,0) nc
-	 * PIN2 = PB1   = (I,0) Joy2 select (unused, left floating)
-	 * PIN3 = PB2   = (I,1) UP
-	 * PIN4 = PB3   = (I,1) FIRE
-	 * PIN5 = PC3   = (I,1) LEFT, PC1 = (I,1)
-	 * PIN6 = PB4   = (I,0) nc
-	 * PIN7 = PB5   = (O,0) Joy1 select GND
-	 * PIN8 = PD7   = (I,1) DOWN
-	 * PIN9 = PC2   = (I,1) RIGHT, PC0 = (I,1)
+	/* PIN1 = PB0       = (I,0) nc
+	 * PIN2 = PB1       = Joy2 select: (O,0) selected, (I,0) not selected
+	 * PIN3 = PB2       = (I,1) UP
+	 * PIN4 = PB3 (PD5) = (I,1) FIRE
+	 * PIN5 = PC3, PC1  = (I,1) LEFT
+	 * PIN6 = PB4       = (I,0) nc
+	 * PIN7 = PB5       = Joy1 select: (O,0) selected, (I,0) not selected
+	 * PIN8 = PD7, PD6  = (I,1) DOWN
+	 * PIN9 = PC2, PC0  = (I,1) RIGHT
 	 *
-	 * v3.4.1: pins 5 to 9 were assigned to the wrong ports
+	 * PC0, PC1, PD5 and PD6 reach the pins through 1.8k, with 68 nF to GND.
+	 * They are driven high (O,1): otherwise the capacitors would hold the
+	 * lines low for milliseconds after each joystick is read.
 	 */
-	
-	DDRB &= ~((1<<PB0)|(1<<PB1)|(1<<PB2)|(1<<PB3)|(1<<PB4));
-	PORTB |= ((1<<PB2)|(1<<PB3));
-	PORTB &= ~((1<<PB0)|(1<<PB1)|(1<<PB4)|(1<<PB5));
-	DDRB |= (1<<PB5);
 
-	DDRC &= ~((1<<PC0)|(1<<PC1)|(1<<PC2)|(1<<PC3));
+	DDRB &= ~((1<<PB0)|(1<<PB1)|(1<<PB2)|(1<<PB3)|(1<<PB4)|(1<<PB5));
+	PORTB &= ~((1<<PB0)|(1<<PB1)|(1<<PB4)|(1<<PB5));
+	PORTB |= ((1<<PB2)|(1<<PB3));
+
+	DDRC &= ~((1<<PC2)|(1<<PC3));
 	PORTC |= ((1<<PC0)|(1<<PC1)|(1<<PC2)|(1<<PC3));
+	DDRC |= ((1<<PC0)|(1<<PC1));
 
 	DDRD &= ~(1<<PD7);
-	PORTD |= (1<<PD7);
+	PORTD |= ((1<<PD5)|(1<<PD6)|(1<<PD7));
+	DDRD |= ((1<<PD5)|(1<<PD6));
 
-	_delay_us(10);	/* laisser les pull-ups stabiliser les lignes */
-	last_update_state = 0;
+	memset(last_update_state, INPUT_MASK, sizeof(last_update_state));	/* relaches */
+	memset(last_reported_state, 0, sizeof(last_reported_state));		/* force un premier rapport */
 	memset(lock_cnt, 0, sizeof(lock_cnt));
-	lock_mask = 0;
+	memset(lock_mask, 0, sizeof(lock_mask));
+
+	selectJoystick(0);
 
 	return 0;
 }
 
-/* Appelee a chaque tour de la boucle principale (quelques us) */
+/* Appelee a chaque tour de la boucle principale: un joystick a la fois */
 static void TI99StyleUpdate(void)
 {
 	unsigned char diff, bit;
-	unsigned char i;
+	unsigned char i, joy = selected;
 
-	diff = (readInputs() ^ last_update_state) & INPUT_MASK & ~lock_mask;
+	_delay_us(10);	/* laisser les lignes se stabiliser */
+	diff = (readInputs() ^ last_update_state[joy]) & INPUT_MASK & ~lock_mask[joy];
 	if (diff)
 	{
-		last_update_state ^= diff;		/* accepte le front tout de suite */
-		lock_mask |= diff;
+		last_update_state[joy] ^= diff;		/* accepte le front tout de suite */
+		lock_mask[joy] |= diff;
 		for (i=0, bit=1; i<NUM_INPUTS; i++, bit<<=1)
 			if (diff & bit)
-				lock_cnt[i] = DEBOUNCE_TICKS;
+				lock_cnt[joy][i] = DEBOUNCE_TICKS;
 	}
+
+	selectJoystick(joy ^ 1);
 }
 
 /* Appelee a chaque tick du timer 2 */
 static void TI99StyleTick(void)
 {
-	unsigned char i;
+	unsigned char i, joy;
 	unsigned char bit;
 
-	if (!lock_mask)
-		return;
-	for (i=0, bit=1; i<NUM_INPUTS; i++, bit<<=1)
+	for (joy=0; joy<NUM_JOYSTICKS; joy++)
 	{
-		if ((lock_mask & bit) && --lock_cnt[i] == 0)
-			lock_mask &= ~bit;
+		if (!lock_mask[joy])
+			continue;
+		for (i=0, bit=1; i<NUM_INPUTS; i++, bit<<=1)
+		{
+			if ((lock_mask[joy] & bit) && --lock_cnt[joy][i] == 0)
+				lock_mask[joy] &= ~bit;
+		}
 	}
 }
 
+/* id: 1 = joystick 1, 2 = joystick 2 */
 static char TI99StyleChanged(char id)
 {
-	return (last_update_state != last_reported_state);
+	if (id < 1 || id > NUM_JOYSTICKS)
+		return 0;
+	return (last_update_state[id-1] != last_reported_state[id-1]);
 }
 
 #define REPORT_SIZE 3
@@ -136,12 +180,15 @@ static char TI99StyleBuildReport(unsigned char *reportBuffer, char id)
 {
 	int x,y;
 	unsigned char tmp;
-	
+
+	if (id < 1 || id > NUM_JOYSTICKS)
+		return 0;
+
 	if (reportBuffer)
 	{
 		y = x = 0x80;
 
-		tmp = last_update_state ^ 0xff;
+		tmp = last_update_state[id-1] ^ 0xff;
 		
 		if (tmp&(1<<PB2)) { y = 0x00; } // UP
 		if (tmp&(1<<PB5)) { y = 0xff; } // DOWN
@@ -154,11 +201,12 @@ static char TI99StyleBuildReport(unsigned char *reportBuffer, char id)
 		if (tmp&(1<<PB3)) reportBuffer[2] |= 0x01; // Fire
 
 	}
-	last_reported_state = last_update_state;
+	last_reported_state[id-1] = last_update_state[id-1];
 
 	return REPORT_SIZE;
 }
 
+/* Le meme descripteur sert aux deux joysticks: chacun a sa propre interface USB */
 const char TI99Style_usbHidReportDescriptor[] PROGMEM = {
 
 	0x05, 0x01,                    // USAGE_PAGE (Generic Desktop)
@@ -214,7 +262,7 @@ const char TI99Style_usbDescrDevice[] PROGMEM = {    /* USB device descriptor */
 };
 
 Gamepad TI99StyleJoy = {
-	.num_reports			=	1,
+	.num_reports			=	NUM_JOYSTICKS,
 	.reportDescriptorSize	=	sizeof(TI99Style_usbHidReportDescriptor),
 	.deviceDescriptorSize	=	sizeof(TI99Style_usbDescrDevice),
 	.init					=	TI99StyleInit,

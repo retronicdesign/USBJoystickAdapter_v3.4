@@ -31,10 +31,14 @@
 #include "usbconfig.h"
 #include "atarijoypad.h"
 
-/* Trois controleurs distincts sur un seul port DB9, un par "report ID":
- *   1 = joystick (Atari, C64, Amiga)
- *   2 = paddle 0
- *   3 = paddle 1
+/* Trois controleurs distincts sur un seul port DB9:
+ *   1 = joystick (Atari, C64, Amiga)	interface USB 0, sans "report ID"
+ *   2 = paddle 0						interface USB 1, "report ID" 2
+ *   3 = paddle 1						interface USB 1, "report ID" 3
+ *
+ * v3.4.1: le joystick a sa propre interface. Sans "report ID", il recoit la
+ * commande de bootloader de Mr.Switcher comme tous les autres adaptateurs.
+ * Les paddles partagent la 2e interface: V-USB n'a que deux points d'acces.
  *
  * Les boutons des paddles partagent les broches GAUCHE et DROITE du joystick:
  * les deux controleurs les rapportent, sans filtrage (voulu).
@@ -379,7 +383,8 @@ static char atariJoyPadChanged(char id)
 	return ((diff & (1<<(PB2+id))) || (pot_value[(unsigned char)id] != pot_reported[(unsigned char)id]));
 }
 
-#define REPORT_SIZE 4
+#define JOYSTICK_REPORT_SIZE	3		/* X, Y, boutons */
+#define PADDLE_REPORT_SIZE		4		/* report ID, X, Y, bouton */
 
 static char atariJoyPadBuildReport(unsigned char *reportBuffer, char id)
 {
@@ -415,15 +420,16 @@ static char atariJoyPadBuildReport(unsigned char *reportBuffer, char id)
 
 	if (reportBuffer)
 	{
-		reportBuffer[0] = id;
-		reportBuffer[1] = x;
-		reportBuffer[2] = y;
-		reportBuffer[3] = but;
+		if (id != ID_JOYSTICK)
+			*reportBuffer++ = id;
+		reportBuffer[0] = x;
+		reportBuffer[1] = y;
+		reportBuffer[2] = but;
 	}
 
 	last_reported_state[id-1] = last_update_state;
 
-	return REPORT_SIZE;
+	return (id == ID_JOYSTICK) ? JOYSTICK_REPORT_SIZE : PADDLE_REPORT_SIZE;
 }
 
 /* Un controleur complet: X, Y, boutons, et le rapport "Feature" qui lance le
@@ -432,11 +438,14 @@ static char atariJoyPadBuildReport(unsigned char *reportBuffer, char id)
  * L'usage doit etre DIFFERENT pour chaque controleur: Linux (hid-generic)
  * regroupe dans un meme peripherique les collections de meme usage. L'usage de
  * la collection physique, lui, fait reconnaitre des boutons de manette. */
-#define CONTROLLER(usage, id, buttons) \
+#define REPORT_ID(id)	0x85, id,
+#define NO_REPORT_ID
+
+#define CONTROLLER(usage, report_id, buttons) \
 	0x05, 0x01,                    /* USAGE_PAGE (Generic Desktop)        */ \
 	0x09, usage,                   /* USAGE (Joystick/Game Pad/Multi-axis)*/ \
 	0xa1, 0x01,                    /* COLLECTION (Application)            */ \
-	0x85, id,                      /*   REPORT_ID                         */ \
+	report_id                      /*   REPORT_ID (paddles seulement)     */ \
 	0x09, 0x05,                    /*   USAGE (Game Pad)                  */ \
 	0xa1, 0x00,                    /*   COLLECTION (Physical)             */ \
 	0x09, 0x30,                    /*     USAGE (X)                       */ \
@@ -464,10 +473,14 @@ static char atariJoyPadBuildReport(unsigned char *reportBuffer, char id)
 	0xc0                           /* END_COLLECTION                      */
 
 const char atariJoyPad_usbHidReportDescriptor[] PROGMEM = {
-	CONTROLLER(0x04, ID_JOYSTICK, 3),	/* Joystick */
-	CONTROLLER(0x05, ID_PADDLE0, 1),	/* Game Pad */
-	CONTROLLER(0x08, ID_PADDLE1, 1)		/* Multi-axis Controller */
+	CONTROLLER(0x04, NO_REPORT_ID, 3)				/* Joystick */
 };
+
+const char paddles_usbHidReportDescriptor[] PROGMEM = {
+	CONTROLLER(0x05, REPORT_ID(ID_PADDLE0), 1),		/* Game Pad */
+	CONTROLLER(0x08, REPORT_ID(ID_PADDLE1), 1)		/* Multi-axis Controller */
+};
+const unsigned char paddles_usbHidReportDescriptorSize = sizeof(paddles_usbHidReportDescriptor);
 
 #define USBDESCR_DEVICE         1
 

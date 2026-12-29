@@ -1,4 +1,4 @@
-/* TI99 4/4a joystick to USB
+/* TI99 4/4a dual joystick to USB (2 controllers)
  * Copyright (C) 2011-2026 Francis-Olivier Gradel, B.Eng., Retronic Design
  *
  * Using V-USB code from OBJECTIVE DEVELOPMENT Software GmbH. http://www.obdev.at/products/vusb/
@@ -47,12 +47,42 @@ static uchar rt_usbDeviceDescriptorSize=0;
 
 char usbDescriptorConfiguration[] = { 0 }; // dummy
 
+/* v3.4.1: une interface HID par joystick (points d'acces 1 et 3). L'ordinateur
+ * voit deux manettes completes, sans numeros de rapport: Mr.Switcher peut donc
+ * lancer le bootloader comme avec les autres adaptateurs. */
+#define NUM_INTERFACES		2
+#define INTERFACE_LENGTH	(9+9+7)
+
+#define HID_INTERFACE(number, endpoint) \
+    9,          /* sizeof(usbDescrInterface) */ \
+    USBDESCR_INTERFACE, \
+    number,     /* index of this interface */ \
+    0,          /* alternate setting for this interface */ \
+    1,          /* number of endpoint descriptors to follow */ \
+    USB_CFG_INTERFACE_CLASS, \
+    USB_CFG_INTERFACE_SUBCLASS, \
+    USB_CFG_INTERFACE_PROTOCOL, \
+    0,          /* string index for interface */ \
+    9,          /* sizeof(usbDescrHID) */ \
+    USBDESCR_HID, \
+    0x10, 0x01, /* BCD representation of HID version */ \
+    0x21,       /* target country code */ \
+    0x01,       /* number of HID Report Descriptor infos to follow */ \
+    0x22,       /* descriptor type: report */ \
+    0, 0,       /* total length of report descriptor, patched in main() */ \
+    7,          /* sizeof(usbDescrEndpoint) */ \
+    USBDESCR_ENDPOINT, \
+    0x80 | (endpoint),  /* IN endpoint */ \
+    0x03,       /* attrib: Interrupt endpoint */ \
+    8, 0,       /* maximum packet size */ \
+    USB_CFG_INTR_POLL_INTERVAL  /* in ms */
+
 uchar my_usbDescriptorConfiguration[] = {    /* USB configuration descriptor */
     9,          /* sizeof(usbDescriptorConfiguration): length of descriptor in bytes */
     USBDESCR_CONFIG,    /* descriptor type */
-    18 + 7 * USB_CFG_HAVE_INTRIN_ENDPOINT + 9, 0,
+    9 + NUM_INTERFACES*INTERFACE_LENGTH, 0,
                 /* total length of data returned (including inlined descriptors) */
-    1,          /* number of interfaces in this configuration */
+    NUM_INTERFACES,     /* number of interfaces in this configuration */
     1,          /* index of this configuration */
     0,          /* configuration name string index */
 #if USB_CFG_IS_SELF_POWERED
@@ -61,31 +91,8 @@ uchar my_usbDescriptorConfiguration[] = {    /* USB configuration descriptor */
     USBATTR_BUSPOWER,   /* attributes */
 #endif
     USB_CFG_MAX_BUS_POWER/2,            /* max USB current in 2mA units */
-/* interface descriptor follows inline: */
-    9,          /* sizeof(usbDescrInterface): length of descriptor in bytes */
-    USBDESCR_INTERFACE, /* descriptor type */
-    0,          /* index of this interface */
-    0,          /* alternate setting for this interface */
-    USB_CFG_HAVE_INTRIN_ENDPOINT,   /* endpoints excl 0: number of endpoint descriptors to follow */
-    USB_CFG_INTERFACE_CLASS,
-    USB_CFG_INTERFACE_SUBCLASS,
-    USB_CFG_INTERFACE_PROTOCOL,
-    0,          /* string index for interface */
-    9,          /* sizeof(usbDescrHID): length of descriptor in bytes */
-    USBDESCR_HID,   /* descriptor type: HID */
-    0x10, 0x01, /* BCD representation of HID version */
-    0x21,       /* target country code */
-    0x01,       /* number of HID Report (or other HID class) Descriptor infos to follow */
-    0x22,       /* descriptor type: report */
-    USB_CFG_HID_REPORT_DESCRIPTOR_LENGTH, 0,  /* total length of report descriptor */
-#if USB_CFG_HAVE_INTRIN_ENDPOINT    /* endpoint descriptor for endpoint 1 */
-    7,          /* sizeof(usbDescrEndpoint) */
-    USBDESCR_ENDPOINT,  /* descriptor type = endpoint */
-    0x81,       /* IN endpoint number 1 */
-    0x03,       /* attrib: Interrupt endpoint */
-    8, 0,       /* maximum packet size */
-    USB_CFG_INTR_POLL_INTERVAL, /* in ms */
-#endif
+    HID_INTERFACE(0, 1),                /* joystick 1 */
+    HID_INTERFACE(1, USB_CFG_EP3_NUMBER)    /* joystick 2 */
 };
 
 static Gamepad *curGamepad;
@@ -94,29 +101,32 @@ static Gamepad *curGamepad;
 
 static void hardwareInit(void)
 {
-	/* PIN1 = PB0   = (I,0) nc
-	 * PIN2 = PB1   = (I,0) Joy2 select (unused, left floating)
-	 * PIN3 = PB2   = (I,1) UP
-	 * PIN4 = PB3   = (I,1) FIRE
-	 * PIN5 = PC3   = (I,1) LEFT, PC1 = (I,1)
-	 * PIN6 = PB4   = (I,0) nc
-	 * PIN7 = PB5   = (O,0) Joy1 select GND
-	 * PIN8 = PD7   = (I,1) DOWN
-	 * PIN9 = PC2   = (I,1) RIGHT, PC0 = (I,1)
+	/* PIN1 = PB0       = (I,0) nc
+	 * PIN2 = PB1       = Joy2 select: (O,0) selected, (I,0) not selected
+	 * PIN3 = PB2       = (I,1) UP
+	 * PIN4 = PB3 (PD5) = (I,1) FIRE
+	 * PIN5 = PC3, PC1  = (I,1) LEFT
+	 * PIN6 = PB4       = (I,0) nc
+	 * PIN7 = PB5       = Joy1 select: (O,0) selected, (I,0) not selected
+	 * PIN8 = PD7, PD6  = (I,1) DOWN
+	 * PIN9 = PC2, PC0  = (I,1) RIGHT
 	 *
-	 * v3.4.1: pins 5 to 9 were assigned to the wrong ports
+	 * PC0, PC1, PD5 and PD6 reach the pins through 1.8k, with 68 nF to GND.
+	 * They are driven high (O,1): otherwise the capacitors would hold the
+	 * lines low for milliseconds after each joystick is read.
 	 */
-	
-	DDRB &= ~((1<<PB0)|(1<<PB1)|(1<<PB2)|(1<<PB3)|(1<<PB4));
-	PORTB |= ((1<<PB2)|(1<<PB3));
-	PORTB &= ~((1<<PB0)|(1<<PB1)|(1<<PB4)|(1<<PB5));
-	DDRB |= (1<<PB5);
 
-	DDRC &= ~((1<<PC0)|(1<<PC1)|(1<<PC2)|(1<<PC3));
+	DDRB &= ~((1<<PB0)|(1<<PB1)|(1<<PB2)|(1<<PB3)|(1<<PB4)|(1<<PB5));
+	PORTB &= ~((1<<PB0)|(1<<PB1)|(1<<PB4)|(1<<PB5));
+	PORTB |= ((1<<PB2)|(1<<PB3));
+
+	DDRC &= ~((1<<PC2)|(1<<PC3));
 	PORTC |= ((1<<PC0)|(1<<PC1)|(1<<PC2)|(1<<PC3));
+	DDRC |= ((1<<PC0)|(1<<PC1));
 
 	DDRD &= ~(1<<PD7);
-	PORTD |= (1<<PD7);
+	PORTD |= ((1<<PD5)|(1<<PD6)|(1<<PD7));
+	DDRD |= ((1<<PD5)|(1<<PD6));
 
 	/* Usb pin are init as outputs */  
 	DDRD |= ((1<<PD0)|(1<<PD2));   
@@ -157,16 +167,30 @@ static uchar    reportBuffer[6];    /* buffer for HID reports */
  * within V-USB's tolerance), pre-toggling the token so that
  * usbSetInterrupt()'s own toggle restores the token of the unsent packet.
  */
-static void usbSetInterruptLatest(uchar *data, uchar len)
+static void usbSetInterruptLatest(uchar *data, uchar len, uchar interface)
 {
 	uchar sreg = SREG;
-	cli();
-	if (!usbInterruptIsReady()) {				/* a packet is still pending */
-		usbTxBuf1[0] ^= USBPID_DATA0 ^ USBPID_DATA1;
-		usbTxLen1 = USBPID_NAK;					/* invalidate it */
+
+	if (interface == 0)
+	{
+		cli();
+		if (!usbInterruptIsReady()) {				/* a packet is still pending */
+			usbTxBuf1[0] ^= USBPID_DATA0 ^ USBPID_DATA1;
+			usbTxLen1 = USBPID_NAK;					/* invalidate it */
+		}
+		SREG = sreg;
+		usbSetInterrupt(data, len);				/* sees an empty buffer -> toggles */
 	}
-	SREG = sreg;
-	usbSetInterrupt(data, len);				/* sees an empty buffer -> toggles */
+	else
+	{
+		cli();
+		if (!usbInterruptIsReady3()) {
+			usbTxBuf3[0] ^= USBPID_DATA0 ^ USBPID_DATA1;
+			usbTxLen3 = USBPID_NAK;
+		}
+		SREG = sreg;
+		usbSetInterrupt3(data, len);
+	}
 }
 
 /* ------------------------------------------------------------------------- */
@@ -205,7 +229,6 @@ static uchar setupBuffer[sizeof(reportBuffer)];
 uchar	usbFunctionSetup(uchar data[8])
 {
 	usbRequest_t    *rq = (void *)data;
-	int i;
 
 	usbMsgPtr = setupBuffer;
 	
@@ -213,29 +236,22 @@ uchar	usbFunctionSetup(uchar data[8])
 		switch (rq->bRequest)
 		{
 			case USBRQ_HID_GET_REPORT:
-				/* wValue: ReportType (highbyte), ReportID (lowbyte) */
-				return curGamepad->buildReport(setupBuffer, rq->wValue.bytes[0]);
+				/* wIndex: interface number = joystick */
+				return curGamepad->buildReport(setupBuffer, rq->wIndex.bytes[0]+1);
 
 			case USBRQ_HID_SET_REPORT:
 				return USB_NO_MSG;  /* use usbFunctionWrite() to receive data from host */
 
 			case USBRQ_HID_GET_IDLE:
-				if (rq->wValue.bytes[0] > 0 && rq->wValue.bytes[0] <= MAX_REPORTS) {
-					usbMsgPtr = idleRates + (rq->wValue.bytes[0] - 1);
+				if (rq->wIndex.bytes[0] < NUM_INTERFACES) {
+					usbMsgPtr = idleRates + rq->wIndex.bytes[0];
 					return 1;
 				}
 				break;
 
 			case USBRQ_HID_SET_IDLE:
-				if (rq->wValue.bytes[0]==0) {
-					for (i=0; i<MAX_REPORTS; i++)
-						idleRates[i] = rq->wValue.bytes[1];
-				}
-				else {
-					if (rq->wValue.bytes[0] > 0 && rq->wValue.bytes[0] <= MAX_REPORTS) {
-						idleRates[rq->wValue.bytes[0]-1] = rq->wValue.bytes[1];
-					}
-				}
+				if (rq->wIndex.bytes[0] < NUM_INTERFACES)
+					idleRates[rq->wIndex.bytes[0]] = rq->wValue.bytes[1];
 				break;
 		}
 	}
@@ -284,7 +300,8 @@ __attribute__ ((OS_main)) int main(void)
 	}
 
 	// patch the config descriptor with the HID report descriptor size
-	my_usbDescriptorConfiguration[25] = rt_usbHidReportDescriptorSize;
+	for (i=0; i<NUM_INTERFACES; i++)
+		my_usbDescriptorConfiguration[25 + i*INTERFACE_LENGTH] = rt_usbHidReportDescriptorSize;
 
 	wdt_enable(WDTO_2S);
 	hardwareInit();
@@ -348,31 +365,19 @@ __attribute__ ((OS_main)) int main(void)
 			}
 		}
 
-		/* v3.4: no more blocking wait for the host to fetch the report.
-		 * With a single report, the pending report is simply replaced by
-		 * the newest one; with several report IDs on the same endpoint we
-		 * must not overwrite another ID, so we wait for an empty buffer
-		 * while the loop keeps running. */
-		if (must_report)
+		/* v3.4: no more blocking wait for the host to fetch the report: a pending
+		 * report is replaced by the newest one. Each joystick has its own
+		 * endpoint, so one never delays or overwrites the other. */
+		for (i=0; i<curGamepad->num_reports; i++)
 		{
-			for (i=0; i<curGamepad->num_reports; i++)
-			{
-				char len;
+			char len;
 
-				if ((must_report & (1<<i)) == 0)
-					continue;
+			if ((must_report & (1<<i)) == 0)
+				continue;
 
-				if (curGamepad->num_reports == 1) {
-					len = curGamepad->buildReport(reportBuffer, i+1);
-					usbSetInterruptLatest(reportBuffer, len);
-				} else if (usbInterruptIsReady()) {
-					len = curGamepad->buildReport(reportBuffer, i+1);
-					usbSetInterrupt(reportBuffer, len);
-				} else {
-					break;	/* retry on next loop iteration */
-				}
-				must_report &= ~(1<<i);
-			}
+			len = curGamepad->buildReport(reportBuffer, i+1);
+			usbSetInterruptLatest(reportBuffer, len, i);
+			must_report &= ~(1<<i);
 		}
 	}
 }

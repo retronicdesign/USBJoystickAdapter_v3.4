@@ -50,12 +50,43 @@ static uchar rt_usbDeviceDescriptorSize=0;
 
 char usbDescriptorConfiguration[] = { 0 }; // dummy
 
+/* v3.4.1: deux interfaces HID.
+ *   interface 0 (point d'acces 1) = joystick, sans "report ID": Mr.Switcher peut
+ *                                   lancer le bootloader
+ *   interface 1 (point d'acces 3) = les deux paddles, "report ID" 2 et 3 */
+#define NUM_INTERFACES		2
+#define INTERFACE_LENGTH	(9+9+7)
+
+#define HID_INTERFACE(number, endpoint) \
+    9,          /* sizeof(usbDescrInterface) */ \
+    USBDESCR_INTERFACE, \
+    number,     /* index of this interface */ \
+    0,          /* alternate setting for this interface */ \
+    1,          /* number of endpoint descriptors to follow */ \
+    USB_CFG_INTERFACE_CLASS, \
+    USB_CFG_INTERFACE_SUBCLASS, \
+    USB_CFG_INTERFACE_PROTOCOL, \
+    0,          /* string index for interface */ \
+    9,          /* sizeof(usbDescrHID) */ \
+    USBDESCR_HID, \
+    0x10, 0x01, /* BCD representation of HID version */ \
+    0x21,       /* target country code */ \
+    0x01,       /* number of HID Report Descriptor infos to follow */ \
+    0x22,       /* descriptor type: report */ \
+    0, 0,       /* total length of report descriptor, patched in main() */ \
+    7,          /* sizeof(usbDescrEndpoint) */ \
+    USBDESCR_ENDPOINT, \
+    0x80 | (endpoint),  /* IN endpoint */ \
+    0x03,       /* attrib: Interrupt endpoint */ \
+    8, 0,       /* maximum packet size */ \
+    USB_CFG_INTR_POLL_INTERVAL  /* in ms */
+
 uchar my_usbDescriptorConfiguration[] = {    /* USB configuration descriptor */
     9,          /* sizeof(usbDescriptorConfiguration): length of descriptor in bytes */
     USBDESCR_CONFIG,    /* descriptor type */
-    18 + 7 * USB_CFG_HAVE_INTRIN_ENDPOINT + 9, 0,
+    9 + NUM_INTERFACES*INTERFACE_LENGTH, 0,
                 /* total length of data returned (including inlined descriptors) */
-    1,          /* number of interfaces in this configuration */
+    NUM_INTERFACES,     /* number of interfaces in this configuration */
     1,          /* index of this configuration */
     0,          /* configuration name string index */
 #if USB_CFG_IS_SELF_POWERED
@@ -64,31 +95,8 @@ uchar my_usbDescriptorConfiguration[] = {    /* USB configuration descriptor */
     USBATTR_BUSPOWER,   /* attributes */
 #endif
     USB_CFG_MAX_BUS_POWER/2,            /* max USB current in 2mA units */
-/* interface descriptor follows inline: */
-    9,          /* sizeof(usbDescrInterface): length of descriptor in bytes */
-    USBDESCR_INTERFACE, /* descriptor type */
-    0,          /* index of this interface */
-    0,          /* alternate setting for this interface */
-    USB_CFG_HAVE_INTRIN_ENDPOINT,   /* endpoints excl 0: number of endpoint descriptors to follow */
-    USB_CFG_INTERFACE_CLASS,
-    USB_CFG_INTERFACE_SUBCLASS,
-    USB_CFG_INTERFACE_PROTOCOL,
-    0,          /* string index for interface */
-    9,          /* sizeof(usbDescrHID): length of descriptor in bytes */
-    USBDESCR_HID,   /* descriptor type: HID */
-    0x10, 0x01, /* BCD representation of HID version */
-    0x21,       /* target country code */
-    0x01,       /* number of HID Report (or other HID class) Descriptor infos to follow */
-    0x22,       /* descriptor type: report */
-    USB_CFG_HID_REPORT_DESCRIPTOR_LENGTH, 0,  /* total length of report descriptor */
-#if USB_CFG_HAVE_INTRIN_ENDPOINT    /* endpoint descriptor for endpoint 1 */
-    7,          /* sizeof(usbDescrEndpoint) */
-    USBDESCR_ENDPOINT,  /* descriptor type = endpoint */
-    0x81,       /* IN endpoint number 1 */
-    0x03,       /* attrib: Interrupt endpoint */
-    8, 0,       /* maximum packet size */
-    USB_CFG_INTR_POLL_INTERVAL, /* in ms */
-#endif
+    HID_INTERFACE(0, 1),                /* joystick */
+    HID_INTERFACE(1, USB_CFG_EP3_NUMBER)    /* paddles */
 };
 
 static Gamepad *curGamepad;
@@ -189,6 +197,10 @@ uchar	usbFunctionDescriptor(struct usbRequest *rq)
 				usbMsgPtr = rt_usbDeviceDescriptor;		
 				return rt_usbDeviceDescriptorSize;
 			case USBDESCR_HID_REPORT:
+				if (rq->wIndex.bytes[0] != 0) {		/* interface 1: paddles */
+					usbMsgPtr = (void*)paddles_usbHidReportDescriptor;
+					return paddles_usbHidReportDescriptorSize;
+				}
 				usbMsgPtr = rt_usbHidReportDescriptor;
 				return rt_usbHidReportDescriptorSize;
 			case USBDESCR_CONFIG:
@@ -214,28 +226,29 @@ uchar	usbFunctionSetup(uchar data[8])
 		{
 			case USBRQ_HID_GET_REPORT:
 				/* wValue: ReportType (highbyte), ReportID (lowbyte) */
-				return curGamepad->buildReport(setupBuffer, rq->wValue.bytes[0]);
+				/* the joystick (interface 0) has no report ID */
+				return curGamepad->buildReport(setupBuffer, (rq->wIndex.bytes[0]==0) ? 1 : rq->wValue.bytes[0]);
 
 			case USBRQ_HID_SET_REPORT:
 				return USB_NO_MSG;  /* use usbFunctionWrite() to receive data from host */
 
 			case USBRQ_HID_GET_IDLE:
-				if (rq->wValue.bytes[0] > 0 && rq->wValue.bytes[0] <= MAX_REPORTS) {
-					usbMsgPtr = idleRates + (rq->wValue.bytes[0] - 1);
+				i = (rq->wIndex.bytes[0]==0) ? 1 : rq->wValue.bytes[0];
+				if (i > 0 && i <= MAX_REPORTS) {
+					usbMsgPtr = idleRates + (i - 1);
 					return 1;
 				}
 				break;
 
 			case USBRQ_HID_SET_IDLE:
-				if (rq->wValue.bytes[0]==0) {
-					for (i=0; i<MAX_REPORTS; i++)
+				if (rq->wIndex.bytes[0]==0)				/* joystick */
+					idleRates[0] = rq->wValue.bytes[1];
+				else if (rq->wValue.bytes[0]==0) {		/* both paddles */
+					for (i=1; i<MAX_REPORTS; i++)
 						idleRates[i] = rq->wValue.bytes[1];
 				}
-				else {
-					if (rq->wValue.bytes[0] > 0 && rq->wValue.bytes[0] <= MAX_REPORTS) {
-						idleRates[rq->wValue.bytes[0]-1] = rq->wValue.bytes[1];
-					}
-				}
+				else if (rq->wValue.bytes[0] <= MAX_REPORTS)
+					idleRates[rq->wValue.bytes[0]-1] = rq->wValue.bytes[1];
 				break;
 		}
 	}
@@ -247,7 +260,8 @@ uchar	usbFunctionSetup(uchar data[8])
  */
 uchar   usbFunctionWrite(uchar *data, uchar len)
 {
-	/* This device uses report IDs, so the host may send the ID before the 0x5A */
+	/* The joystick has no report ID; the paddles do, so there the host may
+	 * send the ID before the 0x5A */
 	if(data[0]==0x5A || (len>1 && data[1]==0x5A))
 		jumptobootloader=1;
     return len;
@@ -286,6 +300,7 @@ __attribute__ ((OS_main)) int main(void)
 
 	// patch the config descriptor with the HID report descriptor size
 	my_usbDescriptorConfiguration[25] = rt_usbHidReportDescriptorSize;
+	my_usbDescriptorConfiguration[25 + INTERFACE_LENGTH] = paddles_usbHidReportDescriptorSize;
 
 	wdt_enable(WDTO_2S);
 	hardwareInit();
@@ -350,30 +365,27 @@ __attribute__ ((OS_main)) int main(void)
 		}
 
 		/* v3.4: no more blocking wait for the host to fetch the report.
-		 * With a single report, the pending report is simply replaced by
-		 * the newest one; with several report IDs on the same endpoint we
-		 * must not overwrite another ID, so we wait for an empty buffer
+		 * The joystick has its own endpoint: its pending report is simply
+		 * replaced by the newest one. The two paddles share the other endpoint
+		 * and must not overwrite each other, so they wait for an empty buffer
 		 * while the loop keeps running. */
-		if (must_report)
+		for (i=0; i<curGamepad->num_reports; i++)
 		{
-			for (i=0; i<curGamepad->num_reports; i++)
-			{
-				char len;
+			char len;
 
-				if ((must_report & (1<<i)) == 0)
-					continue;
+			if ((must_report & (1<<i)) == 0)
+				continue;
 
-				if (curGamepad->num_reports == 1) {
-					len = curGamepad->buildReport(reportBuffer, i+1);
-					usbSetInterruptLatest(reportBuffer, len);
-				} else if (usbInterruptIsReady()) {
-					len = curGamepad->buildReport(reportBuffer, i+1);
-					usbSetInterrupt(reportBuffer, len);
-				} else {
-					break;	/* retry on next loop iteration */
-				}
-				must_report &= ~(1<<i);
+			if (i == 0) {
+				len = curGamepad->buildReport(reportBuffer, i+1);
+				usbSetInterruptLatest(reportBuffer, len);
+			} else if (usbInterruptIsReady3()) {
+				len = curGamepad->buildReport(reportBuffer, i+1);
+				usbSetInterrupt3(reportBuffer, len);
+			} else {
+				break;	/* retry on next loop iteration */
 			}
+			must_report &= ~(1<<i);
 		}
 	}
 }
